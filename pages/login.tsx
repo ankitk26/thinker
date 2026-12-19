@@ -19,10 +19,16 @@ export default function LoginPage() {
     setPending(true);
     setError(null);
     try {
-      if (mode === "signin") {
-        await auth.signIn.email({ email, password });
-      } else {
-        await auth.signUp.email({ email, password, name: name || email.split("@")[0] });
+      const result =
+        mode === "signin"
+          ? await auth.signIn.email({ email, password })
+          : await auth.signUp.email({ email, password, name: name || email.split("@")[0] });
+      // Better Auth's client resolves with { error } instead of throwing.
+      const failure = (result as { error?: AuthError | null } | undefined)?.error;
+      if (failure) {
+        setError(friendly(failure));
+        setPending(false);
+        return;
       }
       await router.visit("/");
     } catch (error_) {
@@ -120,6 +126,31 @@ export default function LoginPage() {
       </main>
     </div>
   );
+}
+
+type AuthError = { message?: unknown; code?: unknown; status?: unknown };
+
+/** Turns Better Auth's raw error payloads into sentences people can act on. */
+function friendly(error: AuthError): string {
+  const message = typeof error.message === "string" ? error.message : "";
+  const code = typeof error.code === "string" ? error.code : "";
+
+  if (code === "INVALID_EMAIL_OR_PASSWORD" || /invalid email or password/i.test(message)) {
+    return "Wrong email or password. Try again, or create an account below.";
+  }
+  if (code === "USER_NOT_FOUND" || /user not found/i.test(message)) {
+    return "No account with that email yet. Switch to “Create account” to sign up.";
+  }
+  if (/already (exists|registered|an account)/i.test(message) || code === "USER_ALREADY_EXISTS") {
+    return "That email already has an account — sign in instead.";
+  }
+  if (/password/i.test(message) && /(8|short|length)/i.test(message)) {
+    return "Password must be at least 8 characters.";
+  }
+  if (typeof error.status === "number" && error.status >= 500) {
+    return "Something went wrong on our end. Try again in a moment.";
+  }
+  return message || "That didn't work. Check your email and password and try again.";
 }
 
 function pickMessage(err: unknown): string {
