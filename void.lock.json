@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "source": {},
+  "resolved": {
+    "account_id": "111fb96a1edafc0fbf78a757ae7911e3",
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "thinker-db",
+        "database_id": "f48b0534-c2fd-40a9-b3f9-42a5263a06a5",
+        "migrations_dir": "./db/migrations"
+      }
+    ],
+    "name": "thinker",
+    "compatibility_date": "2026-03-24"
+  },
+  "text": "{\n  \"account_id\": \"111fb96a1edafc0fbf78a757ae7911e3\",\n  \"d1_databases\": [\n    {\n      \"binding\": \"DB\",\n      \"database_name\": \"thinker-db\",\n      \"database_id\": \"f48b0534-c2fd-40a9-b3f9-42a5263a06a5\",\n      \"migrations_dir\": \"./db/migrations\"\n    }\n  ],\n  \"name\": \"thinker\",\n  \"compatibility_date\": \"2026-03-24\"\n}\n"
+}
