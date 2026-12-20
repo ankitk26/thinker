@@ -52,6 +52,20 @@ export default function LoginPage() {
     setError(null);
 
     try {
+      if (action === "dev" && devCredentials) {
+        // Local DB resets wipe the dev account. Sign up first and ignore the
+        // "already exists" error so the shortcut always works in dev.
+        try {
+          await auth.signUp.email({
+            email: devCredentials.email,
+            password: devCredentials.password,
+            name: devCredentials.email.split("@")[0],
+          });
+        } catch {
+          // The sign-in below reports the real error, if any.
+        }
+      }
+
       const result =
         action === "dev" && devCredentials
           ? await auth.signIn.email(devCredentials)
