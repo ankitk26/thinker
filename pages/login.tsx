@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { Separator } from "@/components/ui/separator";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { AppOverlays } from "../src/components/app-overlays";
 import "./style.css";
@@ -34,6 +35,9 @@ function parseAuthError(result: AuthResult): AuthError | null {
 
 const FALLBACK_ERROR = "That didn't work. Check your email and password and try again.";
 
+const DEV_EMAIL = "myselfankit51@gmail.com";
+const DEV_PASSWORD = "test1234";
+
 export default function LoginPage() {
   const router = useRouter();
   const [mode, setMode] = useState<"signin" | "signup">("signin");
@@ -54,6 +58,29 @@ export default function LoginPage() {
           ? await auth.signIn.email({ email, password })
           : await auth.signUp.email({ email, password, name: name || email.split("@")[0] });
 
+      const failure = parseAuthError(result);
+
+      if (failure) {
+        setError(friendly(failure));
+        setPending(false);
+
+        return;
+      }
+
+      await router.visit("/");
+    } catch (error_) {
+      const parsed = z.object({ message: z.string() }).safeParse(error_);
+      setError(parsed.success ? parsed.data.message : FALLBACK_ERROR);
+      setPending(false);
+    }
+  }
+
+  async function devLogin() {
+    setPending(true);
+    setError(null);
+
+    try {
+      const result = await auth.signIn.email({ email: DEV_EMAIL, password: DEV_PASSWORD });
       const failure = parseAuthError(result);
 
       if (failure) {
@@ -171,6 +198,23 @@ export default function LoginPage() {
                 </Button>
               </FieldGroup>
             </form>
+
+            {import.meta.env.DEV && (
+              <div className="flex flex-col gap-3">
+                <Separator />
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="w-full"
+                  onClick={() => {
+                    void devLogin();
+                  }}
+                  disabled={pending}
+                >
+                  Admin login (dev)
+                </Button>
+              </div>
+            )}
           </CardContent>
         </Card>
       </div>
