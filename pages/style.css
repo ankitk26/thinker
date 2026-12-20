@@ -609,29 +609,27 @@ button {
 
 /* ————— forms ————— */
 
-[data-slot="field"],
-[data-slot="password-input"] {
+[data-slot="field"] {
   display: grid;
   gap: 7px;
   min-width: 0;
 }
 
-[data-slot="field-label"],
-[data-slot="password-input"] [data-slot="field-label"] {
+[data-slot="field-label"] {
   font-size: var(--t-sm);
   font-weight: 500;
   color: var(--fg-2);
 }
 
 input,
-[data-slot="input"],
-[data-slot="password-input-control"] {
+[data-slot="input"] {
   font: inherit;
   color: var(--fg);
   background: var(--surface-2);
   border: 1px solid var(--line-2);
   border-radius: 10px;
   padding: 10px 13px;
+  height: 42px;
   min-width: 0;
   width: 100%;
   transition:
@@ -653,32 +651,66 @@ input,
   }
 }
 
-[data-slot="password-input"] {
-  position: relative;
-}
+/* password input: the ROOT is the box (as web.css intends), the input sits inside bare */
 
-[data-slot="password-input-toggle"] {
-  position: absolute;
-  right: 8px;
-  bottom: 8px;
-  border: none;
-  background: none;
-  color: var(--fg-3);
-  font-size: var(--t-xs);
-  font-weight: 500;
-  padding: 3px;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: color var(--t-fast);
+[data-slot="password-input"] {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 42px;
+  padding-inline: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  min-width: 0;
+  width: 100%;
+  transition:
+    border-color var(--t-fast),
+    box-shadow var(--t-fast);
 
   &:hover {
-    color: var(--fg);
+    border-color: color-mix(in srgb, var(--fg) 35%, transparent);
+  }
+
+  &:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(255, 107, 80, 0.22);
   }
 }
 
 [data-slot="password-input-control"] {
-  padding-right: 40px;
+  flex: 1;
+  height: 100%;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+}
+
+[data-slot="password-input-toggle"] {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  border: none;
+  background: none;
+  color: var(--fg-3);
+  cursor: pointer;
+  transition: color var(--t-fast);
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  &:hover {
+    color: var(--fg);
+  }
 }
 
 :focus-visible {
@@ -1223,13 +1255,6 @@ input:focus-visible,
   border: 1px solid var(--line);
   border-radius: 24px;
   padding: 32px 30px 30px;
-}
-
-.login-kicker {
-  font-family: var(--font-mono);
-  font-size: var(--t-xs);
-  color: var(--fg-3);
-  margin: 0 0 10px;
 }
 
 .login-title {

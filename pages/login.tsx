@@ -9,7 +9,6 @@ import {
   PasswordInputControl,
   PasswordInputToggle,
 } from "@ui-sdk/react/password-input";
-import { localDay } from "../src/lib/days";
 import { AppOverlays } from "../src/components/app-overlays";
 import "./style.css";
 
@@ -62,7 +61,6 @@ export default function LoginPage() {
         </section>
 
         <section className="login-card">
-          <p className="login-kicker">{localDay()}</p>
           <h1 className="login-title">{mode === "signin" ? "Welcome back" : "Start your log"}</h1>
           <p className="login-sub">
             {mode === "signin"
