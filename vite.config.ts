@@ -14,9 +14,12 @@ export default defineConfig({
   lint: {
     options: { typeAware: true, typeCheck: true },
     extends: [cloudflare],
+    jsPlugins: ["./lint/no-null-ternary.js"],
+    rules: { "thinker/no-null-ternary": "error" },
     env: cloudflare.env,
     ignorePatterns: [
       ...cloudflare.ignorePatterns,
+      "**/components/ui/**",
       "**/dist/**",
       "**/.void/**",
       "**/.wrangler/**",
@@ -24,7 +27,7 @@ export default defineConfig({
     ],
   },
   fmt: {
-    ignorePatterns: ["db/migrations/meta/**"],
+    ignorePatterns: ["db/migrations/meta/**", "**/components/ui/**"],
   },
   plugins: [tailwindcss(), voidPlugin(), voidReact({ react: { compiler: true } })],
 });
