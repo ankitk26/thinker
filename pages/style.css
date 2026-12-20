@@ -1,6 +1,41 @@
 @layer ui-sdk;
 
-@import url("https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap");
+/* OpenMono (SIL OFL 1.1) — self-hosted in /fonts; see OFL.txt next to the files. */
+@font-face {
+  font-family: "OpenMono";
+  src: url("/fonts/OpenMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-stretch: 100%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OpenMono";
+  src: url("/fonts/OpenMono-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-stretch: 100%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OpenMono";
+  src: url("/fonts/OpenMono-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-stretch: 100%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OpenMono";
+  src: url("/fonts/OpenMono-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-stretch: 100%;
+  font-style: normal;
+  font-display: swap;
+}
 
 @import "@ui-sdk/core/layer.css";
 @import "tailwindcss";
@@ -12,8 +47,8 @@
 
 :root {
   /* Fonts */
-  --font-display: "Satoshi", system-ui, sans-serif;
-  --font-body: "Satoshi", system-ui, sans-serif;
+  --font-display: "OpenMono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-body: "OpenMono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* ui-sdk theme */
   --ui-background: #0d0d0c;
@@ -32,7 +67,7 @@
   --ui-spacing: 4px;
   --ui-font-size: 15.5px;
   --ui-line-height: 1.55;
-  --ui-font-sans: "Satoshi", system-ui, sans-serif;
+  --ui-font-sans: "OpenMono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* shadcn design tokens */
   --background: #050505;

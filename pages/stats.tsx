@@ -1,5 +1,9 @@
 import { Link } from "@void/react";
 import { cn } from "cn";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
+import { GameLink } from "../components/ui/game-link";
 import type { Props } from "./stats.server";
 
 type GameRow = Props["games"][number];
@@ -85,13 +89,9 @@ export default function StatsPage({ games, plays }: Props) {
     <main className="mx-auto w-full max-w-6xl px-4 pb-16">
       <section className="flex flex-wrap items-baseline justify-between gap-2 pb-6 pt-8 sm:pt-10">
         <h1 className="font-heading text-3xl font-bold uppercase tracking-tight">Stats</h1>
-        <Link
-          href="/"
-          prefetch="hover"
-          className="text-sm font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
-        >
+        <Button variant="ghost" size="sm" render={<Link href="/" prefetch="hover" />}>
           Back to puzzle log
-        </Link>
+        </Button>
       </section>
 
       <p className="mb-4 text-xs text-muted-foreground">
@@ -100,22 +100,20 @@ export default function StatsPage({ games, plays }: Props) {
       </p>
 
       {rows.length === 0 ? (
-        <section className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-border px-6 py-14 text-center">
-          <h2 className="font-heading text-base font-medium tracking-tight">No games yet</h2>
-          <p className="text-sm text-muted-foreground">
-            Add games from your{" "}
-            <Link
-              href="/"
-              prefetch="hover"
-              className="underline underline-offset-4 hover:text-foreground"
-            >
-              Puzzle log
-            </Link>
-            .
-          </p>
-        </section>
+        <Empty className="rounded-xl border border-border px-6 py-14">
+          <EmptyHeader>
+            <EmptyTitle>No games yet</EmptyTitle>
+            <EmptyDescription>
+              Add games from your{" "}
+              <Link href="/" prefetch="hover">
+                Puzzle log
+              </Link>
+              .
+            </EmptyDescription>
+          </EmptyHeader>
+        </Empty>
       ) : (
-        <section className="overflow-hidden rounded-xl bg-card text-sm text-card-foreground ring-1 ring-foreground/10">
+        <Card className="gap-0 py-0">
           <table className="w-full table-fixed border-collapse text-left">
             <caption className="sr-only">All-time stats per game</caption>
             <colgroup>
@@ -149,16 +147,13 @@ export default function StatsPage({ games, plays }: Props) {
                 <tr key={game.id} className="border-b border-border/60 last:border-b-0">
                   <th scope="row" className="min-w-0 px-3 py-2 font-medium">
                     {game.url ? (
-                      <a
-                        href={game.url}
-                        target="_blank"
-                        rel="noreferrer"
+                      <GameLink
+                        name={game.name}
+                        url={game.url}
                         className="block max-w-full truncate underline-offset-4 hover:text-primary hover:underline"
-                        aria-label={`Play ${game.name}`}
-                        title={`Play ${game.name}`}
                       >
                         {game.name}
-                      </a>
+                      </GameLink>
                     ) : (
                       <span className="block max-w-full truncate">{game.name}</span>
                     )}
@@ -211,7 +206,7 @@ export default function StatsPage({ games, plays }: Props) {
               </tr>
             </tfoot>
           </table>
-        </section>
+        </Card>
       )}
     </main>
   );

@@ -4,6 +4,8 @@ import { useState } from "react";
 import { z } from "zod";
 import { GameController } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import type { Props } from "./discover.server";
 
 type CatalogGame = Props["games"][number];
@@ -42,13 +44,9 @@ export default function DiscoverPage({ games }: Props) {
     <main className="mx-auto w-full max-w-6xl px-4 pb-16">
       <section className="flex flex-wrap items-baseline justify-between gap-2 pb-6 pt-8 sm:pt-10">
         <h1 className="font-heading text-3xl font-bold uppercase tracking-tight">Discover</h1>
-        <Link
-          href="/"
-          prefetch="hover"
-          className="text-sm font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
-        >
+        <Button variant="ghost" size="sm" render={<Link href="/" prefetch="hover" />}>
           Back to puzzle log
-        </Link>
+        </Button>
       </section>
 
       <p className="mb-4 text-xs text-muted-foreground">
@@ -62,10 +60,12 @@ export default function DiscoverPage({ games }: Props) {
       )}
 
       {rows.length === 0 ? (
-        <section className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-border px-6 py-14 text-center">
-          <h2 className="font-heading text-base font-medium tracking-tight">Nothing here yet</h2>
-          <p className="text-sm text-muted-foreground">Check back soon for more games.</p>
-        </section>
+        <Empty className="rounded-xl border border-border px-6 py-14">
+          <EmptyHeader>
+            <EmptyTitle>Nothing here yet</EmptyTitle>
+            <EmptyDescription>Check back soon for more games.</EmptyDescription>
+          </EmptyHeader>
+        </Empty>
       ) : (
         <section className="grid gap-3 sm:grid-cols-2">
           {rows.map((game) => {
@@ -74,54 +74,55 @@ export default function DiscoverPage({ games }: Props) {
             const live = game.inLibrary && !game.deleted;
 
             return (
-              <article
-                key={game.id}
-                className="flex flex-col gap-4 rounded-xl bg-card p-4 text-card-foreground ring-1 ring-foreground/10"
-              >
-                <div className="flex items-start gap-3">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-muted text-foreground">
-                    {iconLink ? (
-                      <img src={game.icon ?? undefined} alt="" className="size-6 rounded-md" />
-                    ) : (
-                      <GameController className="size-5" aria-hidden="true" />
-                    )}
-                  </span>
-                  <div className="min-w-0">
-                    <h2 className="truncate font-medium">{game.name}</h2>
-                    <p className="text-xs leading-relaxed text-muted-foreground">
-                      {game.description}
-                    </p>
+              <Card key={game.id}>
+                <CardContent className="flex flex-1 flex-col gap-4">
+                  <div className="flex items-start gap-3">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-muted text-foreground">
+                      {iconLink ? (
+                        <img src={game.icon ?? undefined} alt="" className="size-6 rounded-md" />
+                      ) : (
+                        <GameController className="size-5" aria-hidden="true" />
+                      )}
+                    </span>
+                    <div className="min-w-0">
+                      <h2 className="truncate font-medium">{game.name}</h2>
+                      <p className="text-xs leading-relaxed text-muted-foreground">
+                        {game.description}
+                      </p>
+                    </div>
                   </div>
-                </div>
-                <div className="mt-auto flex items-center gap-2">
-                  <Button
-                    size="sm"
-                    variant={live ? "outline" : "default"}
-                    disabled={live || pendingId === game.id}
-                    aria-label={
-                      live ? `${game.name} is in your library` : `Add ${game.name} to your library`
-                    }
-                    onClick={() => {
-                      void addGame(game);
-                    }}
-                  >
-                    {live
-                      ? "In your library"
-                      : pendingId === game.id
-                        ? "Adding…"
-                        : "Add to library"}
-                  </Button>
-                  {game.url && (
+                  <div className="mt-auto flex items-center gap-2">
                     <Button
                       size="sm"
-                      variant="ghost"
-                      render={<a href={game.url} target="_blank" rel="noreferrer" />}
+                      variant={live ? "outline" : "default"}
+                      disabled={live || pendingId === game.id}
+                      aria-label={
+                        live
+                          ? `${game.name} is in your library`
+                          : `Add ${game.name} to your library`
+                      }
+                      onClick={() => {
+                        void addGame(game);
+                      }}
                     >
-                      Open game
+                      {live
+                        ? "In your library"
+                        : pendingId === game.id
+                          ? "Adding…"
+                          : "Add to library"}
                     </Button>
-                  )}
-                </div>
-              </article>
+                    {game.url && (
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        render={<a href={game.url} target="_blank" rel="noreferrer" />}
+                      >
+                        Open game
+                      </Button>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
             );
           })}
         </section>

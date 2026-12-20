@@ -22,6 +22,15 @@ import {
 import { Toggle, ToggleGroup } from "@ui-sdk/react/toggle";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@ui-sdk/react/tooltip";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { GameLink } from "../components/ui/game-link";
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
 import {
   Dialog,
   DialogClose,
@@ -343,30 +352,24 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
       )}
 
       {rows.length === 0 ? (
-        <section className="flex flex-col items-center gap-4 rounded-xl border border-dashed border-border px-6 py-14 text-center">
-          <span className="grid size-8 place-items-center rounded-lg bg-muted text-foreground">
-            <GameController className="size-4" aria-hidden="true" />
-          </span>
-          <div className="flex max-w-sm flex-col gap-2">
-            <h2 className="font-heading text-base font-medium tracking-tight">
-              Nothing to play yet
-            </h2>
-            <p className="text-sm leading-relaxed text-muted-foreground">
+        <Empty className="rounded-xl border border-border px-6 py-14">
+          <EmptyMedia variant="icon">
+            <GameController />
+          </EmptyMedia>
+          <EmptyHeader>
+            <EmptyTitle>Nothing to play yet</EmptyTitle>
+            <EmptyDescription>
               Use Add game to add the games you play — or pick popular ones from{" "}
-              <Link
-                href="/discover"
-                prefetch="hover"
-                className="underline underline-offset-4 hover:text-foreground"
-              >
+              <Link href="/discover" prefetch="hover">
                 Discover
               </Link>{" "}
               — then come back each day and mark them.
-            </p>
-          </div>
-        </section>
+            </EmptyDescription>
+          </EmptyHeader>
+        </Empty>
       ) : (
         <>
-          <section className="hidden overflow-hidden rounded-xl bg-card text-sm text-card-foreground ring-1 ring-foreground/10 sm:block">
+          <Card className="hidden gap-0 py-0 sm:block">
             <ScrollArea type="auto" className="w-full rounded-none border-0">
               <ScrollAreaViewport
                 role="region"
@@ -414,17 +417,18 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                             )}
                           >
                             {canEditDay(day) ? (
-                              <button
-                                type="button"
+                              <Button
+                                variant="ghost"
+                                size="icon-xs"
+                                className="mx-auto text-[10px]"
                                 onClick={() => {
                                   setEditingDay((current) => (current === day ? null : day));
                                 }}
                                 aria-label={`Edit results on ${monthLabel(selectedMonth)} ${day}`}
                                 title={`Edit results on ${monthLabel(selectedMonth)} ${day}`}
-                                className="mx-auto rounded-md px-1.5 py-1 outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50"
                               >
                                 {day}
-                              </button>
+                              </Button>
                             ) : (
                               day
                             )}
@@ -461,16 +465,13 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                               className="sticky left-0 z-10 border-r border-border/60 bg-card px-3 py-2 text-left font-medium"
                             >
                               {game.url ? (
-                                <a
-                                  href={game.url}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  aria-label={`Play ${game.name}`}
-                                  title={`Play ${game.name}`}
-                                  className="inline-flex max-w-full items-center rounded-sm outline-none transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/50"
+                                <GameLink
+                                  name={game.name}
+                                  url={game.url}
+                                  className="inline-flex max-w-full items-center rounded-sm transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
                                 >
                                   <span className="truncate">{game.name}</span>
-                                </a>
+                                </GameLink>
                               ) : (
                                 <span className="block truncate">{game.name}</span>
                               )}
@@ -566,14 +567,15 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
 
                               return (
                                 <td key={day} className="p-0 text-center">
-                                  <button
-                                    type="button"
+                                  <Button
+                                    variant="ghost"
+                                    size="icon-xs"
+                                    className="mx-auto"
                                     onClick={() => {
                                       setEditingDay(day);
                                     }}
                                     aria-label={`Edit ${game.name} on ${monthLabel(selectedMonth)} ${day}`}
                                     title={`${game.name}, ${monthLabel(selectedMonth)} ${day}: ${statusLabel(status)} — click to edit`}
-                                    className="mx-auto flex size-6 items-center justify-center rounded-md outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50"
                                   >
                                     {status === "completed" ? (
                                       <Check
@@ -593,7 +595,7 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                                         aria-hidden="true"
                                       />
                                     )}
-                                  </button>
+                                  </Button>
                                 </td>
                               );
                             })}
@@ -635,13 +637,13 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                 <ScrollAreaThumb />
               </ScrollAreaScrollbar>
             </ScrollArea>
-          </section>
+          </Card>
 
           {/* Mobile agenda: days as rows, one compact column per game — nothing scrolls
             sideways. Tap a day to edit it; today is first and highlighted. */}
-          <section
+          <Card
             aria-label={`${monthLabel(selectedMonth)} results, one day per row`}
-            className="overflow-hidden rounded-xl bg-card text-sm text-card-foreground ring-1 ring-foreground/10 sm:hidden"
+            className="gap-0 py-0 sm:hidden"
           >
             <div className="flex items-center gap-1.5 border-b border-border/60 bg-muted/70 px-3 py-2">
               <span className="w-9 shrink-0 text-[10px] font-medium text-muted-foreground">
@@ -690,20 +692,20 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                     )}
                   >
                     {canEditDay(day) ? (
-                      <button
-                        type="button"
+                      <Button
+                        variant="ghost"
+                        className="h-auto w-full justify-start gap-1.5 rounded-none px-3 py-2.5 text-left hover:bg-muted/50"
                         onClick={() => {
                           setEditingDay((current) => (current === day ? null : day));
                         }}
                         aria-expanded={editing}
                         aria-label={`${headerLabel} — tap to edit results`}
-                        className="flex w-full items-center gap-1.5 px-3 py-2.5 text-left outline-none transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring/50"
                       >
                         <span className="w-9 shrink-0 text-xs font-semibold tabular-nums text-muted-foreground">
                           {day}
                         </span>
                         {icons}
-                      </button>
+                      </Button>
                     ) : (
                       <div
                         aria-label={headerLabel}
@@ -762,7 +764,7 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                 );
               })}
             </ul>
-          </section>
+          </Card>
         </>
       )}
     </main>
