@@ -1,8 +1,19 @@
 import { Link, useRouter } from "@void/react";
 import { useMemo, useState } from "react";
 import { fetch } from "void/client";
-import { Checkbox, CheckboxIndicator } from "@ui-sdk/react/checkbox";
-import { GameController } from "@phosphor-icons/react";
+import { Check, GameController, X } from "@phosphor-icons/react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import type { Props } from "./index.server";
 import { Nav } from "../src/components/nav";
 import { AppOverlays } from "../src/components/app-overlays";
@@ -11,7 +22,7 @@ import "./style.css";
 
 type PlayStatus = "completed" | "played" | null;
 
-export default function TodayPage({ user, sites, games, plays }: Props) {
+export default function TodayPage({ user, games, plays }: Props) {
   const router = useRouter();
   const today = localDay();
   const [overrides, setOverrides] = useState<Record<string, PlayStatus>>({});
@@ -19,11 +30,13 @@ export default function TodayPage({ user, sites, games, plays }: Props) {
 
   const statusByGame = useMemo(() => {
     const map = new Map<string, PlayStatus>();
+
     for (const play of plays) {
       if (play.day === today) {
         map.set(play.gameId, play.status);
       }
     }
+
     return map;
   }, [plays, today]);
 
@@ -34,18 +47,21 @@ export default function TodayPage({ user, sites, games, plays }: Props) {
   async function setPlay(gameId: string, status: PlayStatus) {
     setOverrides((o) => ({ ...o, [gameId]: status }));
     setSaveError(false);
+
     try {
       await fetch("/api/plays", { method: "PUT", body: { gameId, day: today, status } });
       await router.refresh();
       setOverrides((o) => {
         const next = { ...o };
         delete next[gameId];
+
         return next;
       });
     } catch {
       setOverrides((o) => {
         const next = { ...o };
         delete next[gameId];
+
         return next;
       });
       setSaveError(true);
@@ -62,93 +78,131 @@ export default function TodayPage({ user, sites, games, plays }: Props) {
   const [dateLabel] = useState(() => longDate(new Date()));
 
   return (
-    <div className="app-shell">
+    <div className="min-h-svh bg-background text-foreground">
       <AppOverlays />
       <Nav userName={user.name} />
 
-      <main className="page-body">
-        <section className="hero">
-          <p className="hero-kicker">{dateLabel}</p>
-          <h1 className="hero-title">{allDone ? "All done" : "Today"}</h1>
-          <div className="hero-stats">
-            <div className="hero-stat">
-              <span className="hero-stat-num accent">
+      <main className="mx-auto w-full max-w-3xl px-4 pb-16">
+        <section className="flex flex-col gap-2 py-10">
+          <p className="text-xs text-muted-foreground">{dateLabel}</p>
+          <h1 className="font-heading text-3xl font-bold uppercase tracking-tight">
+            {allDone ? "All done" : "Today"}
+          </h1>
+          <div className="flex gap-6 pt-2">
+            <div className="flex flex-col gap-1">
+              <span className="text-2xl font-bold tabular-nums text-primary">
                 {doneToday}
-                <span className="hero-stat-of">/{total}</span>
+                <span className="text-sm text-muted-foreground">/{total}</span>
               </span>
-              <span className="hero-stat-label">done</span>
+              <span className="text-xs text-muted-foreground">done</span>
             </div>
-            <div className="hero-stat">
-              <span className="hero-stat-num">{streak}</span>
-              <span className="hero-stat-label">day streak</span>
+            <div className="flex flex-col gap-1">
+              <span className="text-2xl font-bold tabular-nums">{streak}</span>
+              <span className="text-xs text-muted-foreground">day streak</span>
             </div>
           </div>
         </section>
 
-        {saveError ? (
-          <p className="form-alert save-error" role="alert">
+        {saveError && (
+          <p className="mb-4 text-sm text-destructive" role="alert">
             Couldn&apos;t save that. Try again.
           </p>
-        ) : null}
+        )}
+
         {games.length === 0 ? (
-          <section className="panel empty-panel">
-            <h2 className="panel-title">Nothing to play yet</h2>
-            <p className="panel-text">
-              Add the games you play — like Wordle or Bandle — then come back each day and check
-              them off.
-            </p>
-            <Link href="/manage" className="btn" data-variant="solid">
-              Add your first game
-            </Link>
-          </section>
+          <Empty className="border">
+            <EmptyHeader>
+              <EmptyMedia variant="icon">
+                <GameController />
+              </EmptyMedia>
+              <EmptyTitle>Nothing to play yet</EmptyTitle>
+              <EmptyDescription>
+                Add the games you play — like Wordle or Bandle — then come back each day and mark
+                them.
+              </EmptyDescription>
+            </EmptyHeader>
+            <EmptyContent>
+              <Button render={<Link href="/manage" />}>Add your first game</Button>
+            </EmptyContent>
+          </Empty>
         ) : (
-          <ul className="game-list">
-            {games.map((game) => {
-              const status = statusFor(game.id);
-              const done = status === "completed";
-              return (
-                <li className="game-row" key={game.id}>
-                  <Checkbox
-                    className="done-toggle"
-                    aria-label={`Mark ${game.name} as done`}
-                    checked={done}
-                    onCheckedChange={(next) => {
-                      // Checked = played and won. Unchecked = played but failed; the play still counts.
-                      void setPlay(game.id, next === true ? "completed" : "played");
-                    }}
-                  >
-                    <CheckboxIndicator />
-                  </Checkbox>
-                  <span className="game-meta">
-                    <button
-                      type="button"
-                      className="game-name"
-                      aria-pressed={done}
-                      onClick={() => {
-                        void setPlay(game.id, done ? null : "completed");
-                      }}
-                    >
-                      {game.name}
-                    </button>
-                  </span>
-                  {game.url ? (
-                    <a
-                      className="btn play-now"
-                      href={game.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`Play ${game.name} now`}
-                    >
-                      <GameController weight="regular" size={14} />
-                      Play now
-                    </a>
-                  ) : (
-                    <span className="play-now play-now-empty" aria-hidden="true" />
-                  )}
-                </li>
-              );
-            })}
-          </ul>
+          <Card>
+            <CardContent className="p-0">
+              <ul className="divide-y">
+                {games.map((game) => {
+                  const status = statusFor(game.id);
+
+                  return (
+                    <li className="flex items-center gap-3 p-4" key={game.id}>
+                      <span className="min-w-0 flex-1 truncate font-medium">{game.name}</span>
+                      <ToggleGroup
+                        aria-label={`${game.name} result`}
+                        value={status ? [status] : []}
+                        onValueChange={(value) => {
+                          // An empty group means the game wasn't played at all.
+                          const next =
+                            value[0] === "completed" || value[0] === "played" ? value[0] : null;
+
+                          void setPlay(game.id, next);
+                        }}
+                        variant="outline"
+                        size="sm"
+                      >
+                        <Tooltip>
+                          <TooltipTrigger
+                            render={
+                              <ToggleGroupItem
+                                value="completed"
+                                className="rounded-full data-[pressed]:border-primary! data-[pressed]:bg-primary! data-[pressed]:text-primary-foreground! data-[pressed]:hover:bg-primary! data-[pressed]:hover:text-primary-foreground!"
+                                aria-label={`${game.name}: played and succeeded`}
+                              />
+                            }
+                          >
+                            <Check weight="bold" />
+                          </TooltipTrigger>
+                          <TooltipContent>Played &amp; succeeded</TooltipContent>
+                        </Tooltip>
+                        <Tooltip>
+                          <TooltipTrigger
+                            render={
+                              <ToggleGroupItem
+                                value="played"
+                                className="rounded-full data-[pressed]:border-foreground! data-[pressed]:bg-foreground! data-[pressed]:text-background! data-[pressed]:hover:bg-foreground! data-[pressed]:hover:text-background!"
+                                aria-label={`${game.name}: played and failed`}
+                              />
+                            }
+                          >
+                            <X weight="bold" />
+                          </TooltipTrigger>
+                          <TooltipContent>Played &amp; failed</TooltipContent>
+                        </Tooltip>
+                      </ToggleGroup>
+                      {game.url ? (
+                        <Tooltip>
+                          <TooltipTrigger
+                            render={
+                              <Button
+                                render={<a href={game.url} target="_blank" rel="noreferrer" />}
+                                variant="outline"
+                                size="icon-sm"
+                                className="rounded-full text-primary"
+                                aria-label={`Play ${game.name} now`}
+                              />
+                            }
+                          >
+                            <GameController weight="regular" />
+                          </TooltipTrigger>
+                          <TooltipContent>Play game</TooltipContent>
+                        </Tooltip>
+                      ) : (
+                        <span className="size-7" aria-hidden="true" />
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </CardContent>
+          </Card>
         )}
       </main>
     </div>
@@ -159,10 +213,12 @@ function computeStreak(daySet: Set<string>): number {
   const today = localDay();
   let cursor = daySet.has(today) ? today : shiftDay(today, -1);
   let streak = 0;
+
   while (daySet.has(cursor)) {
     streak += 1;
     cursor = shiftDay(cursor, -1);
   }
+
   return streak;
 }
 
@@ -170,5 +226,6 @@ function shiftDay(day: string, deltaDays: number): string {
   const [y, m, d] = day.split("-").map(Number);
   const date = new Date(y, (m ?? 1) - 1, d);
   date.setDate(date.getDate() + deltaDays);
+
   return localDay(date);
 }

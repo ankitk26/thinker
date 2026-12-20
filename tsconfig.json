@@ -8,7 +8,15 @@
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "types": ["void/env"]
+    "types": ["void/env"],
+    "paths": {
+      "@/*": ["./*"],
+      "void/db": ["./.void/db.d.ts"],
+      "void/routes": ["./.void/routes.d.ts"],
+      "@schema": ["./db/schema.ts"],
+      "@schema/*": ["./db/schema/*"],
+      "@auth-schema": ["./.void/better-auth-schema.ts"]
+    }
   },
   "include": ["src", "pages", "routes", "middleware", "crons", "queues", "workflows", "db"]
 }

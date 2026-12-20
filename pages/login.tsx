@@ -1,18 +1,38 @@
 import { useRouter } from "@void/react";
 import { useState } from "react";
 import { auth } from "void/client";
+import { z } from "zod";
 import { Eye, EyeSlash } from "@phosphor-icons/react";
-import { Field, FieldLabel } from "@ui-sdk/react/field";
-import { Input } from "@ui-sdk/react/input";
 import {
   PasswordInput,
   PasswordInputControl,
   PasswordInputToggle,
 } from "@ui-sdk/react/password-input";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { AppOverlays } from "../src/components/app-overlays";
 import "./style.css";
 
-type AuthError = { message?: unknown; code?: unknown; status?: unknown };
+const authErrorSchema = z.object({
+  message: z.string().optional(),
+  code: z.string().optional(),
+  status: z.number().optional(),
+});
+
+type AuthError = z.infer<typeof authErrorSchema>;
+
+type AuthResult = Awaited<ReturnType<typeof auth.signIn.email>>;
+
+function parseAuthError(result: AuthResult): AuthError | null {
+  const parsed = z.object({ error: authErrorSchema.nullable().optional() }).safeParse(result);
+
+  return parsed.success ? (parsed.data.error ?? null) : null;
+}
+
+const FALLBACK_ERROR = "That didn't work. Check your email and password and try again.";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -27,155 +47,160 @@ export default function LoginPage() {
     event.preventDefault();
     setPending(true);
     setError(null);
+
     try {
       const result =
         mode === "signin"
           ? await auth.signIn.email({ email, password })
           : await auth.signUp.email({ email, password, name: name || email.split("@")[0] });
-      const failure = (result as { error?: AuthError | null } | undefined)?.error;
+
+      const failure = parseAuthError(result);
+
       if (failure) {
         setError(friendly(failure));
         setPending(false);
+
         return;
       }
+
       await router.visit("/");
     } catch (error_) {
-      setError(pickMessage(error_));
+      const parsed = z.object({ message: z.string() }).safeParse(error_);
+      setError(parsed.success ? parsed.data.message : FALLBACK_ERROR);
       setPending(false);
     }
   }
 
   return (
-    <div className="app-shell login-shell">
+    <div className="flex min-h-svh items-center justify-center bg-background px-4 py-12 text-foreground">
       <AppOverlays />
-      <main className="login-body">
-        <section className="login-hero" aria-hidden="true">
-          <p className="login-brand">
-            Thinker<span className="brand-dot">.</span>
+      <div className="flex w-full max-w-4xl flex-col items-center gap-10 md:flex-row md:items-center">
+        <section className="flex-1 space-y-3" aria-hidden="true">
+          <p className="font-heading text-4xl font-bold tracking-tight">
+            Thinker<span className="text-primary">.</span>
           </p>
-          <p className="login-line">
+          <p className="text-lg text-muted-foreground">
             Every puzzle you play,
             <br />
             one honest log.
           </p>
         </section>
 
-        <section className="login-card">
-          <h1 className="login-title">{mode === "signin" ? "Welcome back" : "Start your log"}</h1>
-          <p className="login-sub">
-            {mode === "signin"
-              ? "Sign in to keep your streak honest."
-              : "An account for your daily puzzles. No feed, no noise — just your log."}
-          </p>
-
-          <div className="mode-tabs" role="tablist">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === "signin"}
-              className={mode === "signin" ? "is-active" : ""}
-              onClick={() => setMode("signin")}
+        <Card className="w-full max-w-sm">
+          <CardHeader>
+            <CardTitle>{mode === "signin" ? "Welcome back" : "Start your log"}</CardTitle>
+            <CardDescription>
+              {mode === "signin"
+                ? "Sign in to keep your streak honest."
+                : "An account for your daily puzzles. No feed, no noise — just your log."}
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-6">
+            <ToggleGroup
+              value={[mode]}
+              onValueChange={(value) => {
+                if (value[0] === "signin" || value[0] === "signup") {
+                  setMode(value[0]);
+                }
+              }}
+              deselectable={false}
+              variant="outline"
+              className="w-full"
+              aria-label="Authentication mode"
             >
-              Sign in
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === "signup"}
-              className={mode === "signup" ? "is-active" : ""}
-              onClick={() => setMode("signup")}
+              <ToggleGroupItem value="signin" className="flex-1">
+                Sign in
+              </ToggleGroupItem>
+              <ToggleGroupItem value="signup" className="flex-1">
+                Create account
+              </ToggleGroupItem>
+            </ToggleGroup>
+
+            <form
+              onSubmit={(event) => {
+                void submit(event);
+              }}
             >
-              Create account
-            </button>
-          </div>
-
-          <form
-            className="login-form"
-            onSubmit={(event) => {
-              void submit(event);
-            }}
-          >
-            {mode === "signup" ? (
-              <Field>
-                <FieldLabel>Name</FieldLabel>
-                <Input
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  autoComplete="name"
-                  placeholder="Ada"
-                />
-              </Field>
-            ) : null}
-            <Field>
-              <FieldLabel>Email</FieldLabel>
-              <Input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                autoComplete="email"
-                placeholder="you@example.com"
-              />
-            </Field>
-            <Field>
-              <FieldLabel>Password</FieldLabel>
-              <PasswordInput
-                value={password}
-                required
-                autoComplete={mode === "signin" ? "current-password" : "new-password"}
-                onValueChange={(value) => setPassword(value)}
-              >
-                <PasswordInputControl placeholder="At least 8 characters" />
-                <PasswordInputToggle className="password-toggle" aria-label="Show password">
-                  {(state) => (state.visible ? <EyeSlash size={14} /> : <Eye size={14} />)}
-                </PasswordInputToggle>
-              </PasswordInput>
-            </Field>
-
-            {error ? (
-              <p className="form-alert" role="alert">
-                {error}
-              </p>
-            ) : null}
-
-            <button type="submit" className="btn btn-block" data-variant="solid" disabled={pending}>
-              {pending ? "One moment…" : mode === "signin" ? "Sign in" : "Create account"}
-            </button>
-          </form>
-        </section>
-      </main>
+              <FieldGroup>
+                {mode === "signup" && (
+                  <Field>
+                    <FieldLabel>Name</FieldLabel>
+                    <Input
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      autoComplete="name"
+                      placeholder="Ada"
+                    />
+                  </Field>
+                )}
+                <Field>
+                  <FieldLabel>Email</FieldLabel>
+                  <Input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    autoComplete="email"
+                    placeholder="you@example.com"
+                  />
+                </Field>
+                <Field>
+                  <FieldLabel>Password</FieldLabel>
+                  <PasswordInput
+                    value={password}
+                    required
+                    autoComplete={mode === "signin" ? "current-password" : "new-password"}
+                    onValueChange={(value) => setPassword(value)}
+                    className="flex h-8 w-full items-center gap-1 rounded-lg border border-input px-2.5 py-1 text-sm shadow-xs transition-colors focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50"
+                  >
+                    <PasswordInputControl
+                      placeholder="At least 8 characters"
+                      className="h-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground"
+                    />
+                    <PasswordInputToggle
+                      className="shrink-0 text-muted-foreground hover:text-foreground"
+                      aria-label="Show password"
+                    >
+                      {(state) => (state.visible ? <EyeSlash size={14} /> : <Eye size={14} />)}
+                    </PasswordInputToggle>
+                  </PasswordInput>
+                </Field>
+                {error && <FieldError>{error}</FieldError>}
+                <Button type="submit" className="w-full" disabled={pending}>
+                  {pending ? "One moment…" : mode === "signin" ? "Sign in" : "Create account"}
+                </Button>
+              </FieldGroup>
+            </form>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 }
 
 function friendly(error: AuthError): string {
-  const message = typeof error.message === "string" ? error.message : "";
-  const code = typeof error.code === "string" ? error.code : "";
+  const message = error.message ?? "";
+  const code = error.code ?? "";
 
   if (code === "INVALID_EMAIL_OR_PASSWORD" || /invalid email or password/i.test(message)) {
     return "Wrong email or password. Try again, or create an account below.";
   }
+
   if (code === "USER_NOT_FOUND" || /user not found/i.test(message)) {
     return "No account with that email yet. Switch to “Create account” to sign up.";
   }
+
   if (/already (exists|registered|an account)/i.test(message) || code === "USER_ALREADY_EXISTS") {
     return "That email already has an account — sign in instead.";
   }
+
   if (/password/i.test(message) && /(8|short|length)/i.test(message)) {
     return "Password must be at least 8 characters.";
   }
-  if (typeof error.status === "number" && error.status >= 500) {
+
+  if (error.status !== undefined && error.status >= 500) {
     return "Something went wrong on our end. Try again in a moment.";
   }
-  return message || "That didn't work. Check your email and password and try again.";
-}
 
-function pickMessage(err: unknown): string {
-  if (err && typeof err === "object" && "message" in err) {
-    const message = String((err as { message?: unknown }).message ?? "");
-    if (message) {
-      return message;
-    }
-  }
-  return "That didn't work. Check your email and password and try again.";
+  return message || FALLBACK_ERROR;
 }

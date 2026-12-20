@@ -1,6 +1,7 @@
 import { Link, useRouter } from "@void/react";
 import { auth } from "void/client";
 import type { ReactNode } from "react";
+import { Button } from "@/components/ui/button";
 
 type NavItem = { href: "/" | "/history" | "/manage"; label: string };
 
@@ -19,39 +20,43 @@ export function Nav({ userName, children }: { userName?: string; children?: Reac
   }
 
   return (
-    <header className="topbar">
-      <div className="topbar-inner">
-        <Link href="/" className="brand" reloadDocument>
-          Thinker
-          <span className="brand-dot" aria-hidden="true">
-            .
-          </span>
+    <header className="sticky top-0 z-10 border-b bg-background/95 backdrop-blur">
+      <div className="mx-auto flex w-full max-w-3xl items-center gap-2 px-4 py-3">
+        <Link href="/" reloadDocument className="font-heading text-base font-bold">
+          Thinker<span className="text-primary">.</span>
         </Link>
-        <nav className="nav-tabs" aria-label="Main">
+        <nav className="flex flex-1 items-center gap-1" aria-label="Main">
           {ITEMS.map((item) => (
-            <Link key={item.href} href={item.href} className="nav-link" activeMatch="prefix">
+            <Button
+              key={item.href}
+              render={<Link href={item.href} activeMatch="prefix" />}
+              variant="ghost"
+              size="sm"
+              className="data-[void-active]:bg-muted data-[void-active]:text-foreground"
+            >
               {item.label}
-            </Link>
+            </Button>
           ))}
         </nav>
-        <div className="topbar-user">
-          {userName ? (
-            <>
-              <span className="user-chip" title={userName}>
-                {userName}
-              </span>
-              <button
-                type="button"
-                className="btn btn-ghost btn-small"
-                onClick={() => {
-                  void signOut();
-                }}
-              >
-                Sign out
-              </button>
-            </>
-          ) : null}
-        </div>
+        {userName && (
+          <div className="flex items-center gap-2">
+            <span
+              className="hidden max-w-32 truncate text-xs text-muted-foreground sm:inline"
+              title={userName}
+            >
+              {userName}
+            </span>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => {
+                void signOut();
+              }}
+            >
+              Sign out
+            </Button>
+          </div>
+        )}
       </div>
       {children}
     </header>

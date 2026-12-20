@@ -1,17 +1,21 @@
 import { Link, useRouter } from "@void/react";
 import { useState } from "react";
 import { fetch } from "void/client";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import {
   Dialog,
-  DialogBackdrop,
   DialogClose,
   DialogContent,
   DialogDescription,
+  DialogFooter,
+  DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@ui-sdk/react/dialog";
-import { Field, FieldLabel } from "@ui-sdk/react/field";
-import { Input } from "@ui-sdk/react/input";
+} from "@/components/ui/dialog";
+import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
+import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 import type { Props } from "./manage.server";
 import { Nav } from "../src/components/nav";
 import { AppOverlays } from "../src/components/app-overlays";
@@ -30,6 +34,7 @@ export default function ManagePage({ user, games }: Props) {
   async function run(key: string, work: () => Promise<void>) {
     setBusy(key);
     setError(null);
+
     try {
       await work();
       await router.refresh();
@@ -42,9 +47,11 @@ export default function ManagePage({ user, games }: Props) {
 
   async function addGame(event: React.FormEvent) {
     event.preventDefault();
+
     if (!gameName.trim()) {
       return;
     }
+
     const name = gameName.trim();
     const url = gameUrl.trim();
     await run("game", async () => {
@@ -56,6 +63,7 @@ export default function ManagePage({ user, games }: Props) {
     setGameName("");
     setGameUrl("");
   }
+
   async function deleteGame(game: GameRow) {
     const ok = await confirm({
       title: `Delete ${game.name}?`,
@@ -63,101 +71,108 @@ export default function ManagePage({ user, games }: Props) {
       confirmLabel: "Delete",
       cancelLabel: "Cancel",
     });
+
     if (!ok) {
       return;
     }
+
     await run(`game:${game.id}`, async () => {
       await fetch(`/api/games/[id]`, { params: { id: game.id }, method: "DELETE" });
     });
   }
 
   return (
-    <div className="app-shell">
+    <div className="min-h-svh bg-background text-foreground">
       <AppOverlays />
       <Nav userName={user.name} />
 
-      <main className="page-body">
-        <section className="hero">
-          <h1 className="hero-title">Manage games</h1>
+      <main className="mx-auto w-full max-w-3xl px-4 pb-16">
+        <section className="py-10">
+          <h1 className="font-heading text-3xl font-bold uppercase tracking-tight">Manage games</h1>
         </section>
 
-        <form
-          className="panel add-site-panel"
-          onSubmit={(event) => {
-            void addGame(event);
-          }}
-        >
-          <div className="add-site-fields">
-            <Field>
-              <FieldLabel>Game name</FieldLabel>
-              <Input
-                value={gameName}
-                onChange={(e) => setGameName(e.target.value)}
-                placeholder="Wordle"
-                required
-                maxLength={80}
-              />
-            </Field>
-            <Field>
-              <FieldLabel>Link</FieldLabel>
-              <Input
-                value={gameUrl}
-                onChange={(e) => setGameUrl(e.target.value)}
-                placeholder="https://nytimes.com/games/wordle"
-                type="url"
-                maxLength={300}
-              />
-            </Field>
-            <button
-              type="submit"
-              className="btn add-site-btn"
-              data-variant="solid"
-              disabled={busy === "game"}
+        <Card className="mb-4">
+          <CardContent className="pt-6">
+            <form
+              onSubmit={(event) => {
+                void addGame(event);
+              }}
             >
-              {busy === "game" ? "Adding…" : "Add game"}
-            </button>
-          </div>
-          {error ? (
-            <p className="form-alert" role="alert">
-              {error}
-            </p>
-          ) : null}
-        </form>
+              <FieldGroup className="sm:flex-row sm:items-end">
+                <Field className="min-w-0 flex-1">
+                  <FieldLabel>Game name</FieldLabel>
+                  <Input
+                    value={gameName}
+                    onChange={(e) => setGameName(e.target.value)}
+                    placeholder="Wordle"
+                    required
+                    maxLength={80}
+                  />
+                </Field>
+                <Field className="min-w-0 flex-1">
+                  <FieldLabel>Link</FieldLabel>
+                  <Input
+                    value={gameUrl}
+                    onChange={(e) => setGameUrl(e.target.value)}
+                    placeholder="https://nytimes.com/games/wordle"
+                    type="url"
+                    maxLength={300}
+                  />
+                </Field>
+                <Button type="submit" disabled={busy === "game"}>
+                  {busy === "game" ? "Adding…" : "Add game"}
+                </Button>
+              </FieldGroup>
+              {error && <FieldError className="mt-4">{error}</FieldError>}
+            </form>
+          </CardContent>
+        </Card>
 
         {games.length === 0 ? (
-          <section className="panel empty-panel">
-            <h2 className="panel-title">No games yet</h2>
-            <p className="panel-text">Add your first game above.</p>
-          </section>
+          <Empty className="border">
+            <EmptyHeader>
+              <EmptyTitle>No games yet</EmptyTitle>
+              <EmptyDescription>Add your first game above.</EmptyDescription>
+            </EmptyHeader>
+          </Empty>
         ) : (
-          <section className="panel game-list-panel">
-            <ul className="manage-game-list">
-              {games.map((game) => (
-                <li className="manage-game-row" key={game.id}>
-                  <span className="game-name">{game.name}</span>
-                  <span className="manage-game-url" title={game.url ?? ""}>
-                    {game.url ?? "no link"}
-                  </span>
-                  <div className="site-tools">
-                    <GameDialog game={game} />
-                    <button
-                      type="button"
-                      className="btn btn-ghost btn-tiny"
-                      onClick={() => {
-                        void deleteGame(game);
-                      }}
+          <Card>
+            <CardContent className="p-0">
+              <ul className="divide-y">
+                {games.map((game) => (
+                  <li className="flex items-center gap-3 p-4" key={game.id}>
+                    <span className="min-w-0 flex-1 truncate font-medium">{game.name}</span>
+                    <span
+                      className="hidden max-w-64 truncate text-xs text-muted-foreground sm:inline"
+                      title={game.url ?? ""}
                     >
-                      Delete
-                    </button>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </section>
+                      {game.url ?? "no link"}
+                    </span>
+                    <div className="flex shrink-0 gap-1">
+                      <GameDialog game={game} />
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => {
+                          void deleteGame(game);
+                        }}
+                      >
+                        Delete
+                      </Button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
         )}
 
-        <p className="page-foot">
-          Ready to play? Head back to <Link href="/">Today</Link>.
+        <p className="mt-12 text-center text-sm text-muted-foreground">
+          Ready to play? Head back to{" "}
+          <Link href="/" className="underline underline-offset-4">
+            Today
+          </Link>
+          .
         </p>
       </main>
     </div>
@@ -172,16 +187,15 @@ function GameDialog({ game }: { game: GameRow }) {
 
   return (
     <Dialog>
-      <DialogTrigger className="btn btn-ghost btn-tiny" aria-label={`Edit ${game.name}`}>
+      <DialogTrigger render={<Button variant="ghost" size="sm" aria-label={`Edit ${game.name}`} />}>
         Edit
       </DialogTrigger>
-      <DialogBackdrop />
-      <DialogContent className="app-dialog">
-        <div className="dialog-stack">
+      <DialogContent>
+        <DialogHeader>
           <DialogTitle>Edit game</DialogTitle>
           <DialogDescription>Rename it or point at the right page.</DialogDescription>
-        </div>
-        <div className="dialog-stack">
+        </DialogHeader>
+        <FieldGroup>
           <Field>
             <FieldLabel>Name</FieldLabel>
             <Input value={name} onChange={(e) => setName(e.target.value)} maxLength={80} />
@@ -195,21 +209,18 @@ function GameDialog({ game }: { game: GameRow }) {
               maxLength={300}
             />
           </Field>
-          {saveError ? (
-            <p className="form-alert" role="alert">
-              {saveError}
-            </p>
-          ) : null}
-        </div>
-        <div className="dialog-row">
-          <DialogClose>Cancel</DialogClose>
+        </FieldGroup>
+        {saveError && <FieldError>{saveError}</FieldError>}
+        <DialogFooter>
+          <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
           <DialogClose
-            data-variant="solid"
+            render={<Button />}
             action={async () => {
               if (!name.trim()) {
                 setSaveError("Name can't be empty.");
                 throw new Error("Name is required");
               }
+
               setSaveError(null);
               await fetch(`/api/games/[id]`, {
                 params: { id: game.id },
@@ -221,7 +232,7 @@ function GameDialog({ game }: { game: GameRow }) {
           >
             Save changes
           </DialogClose>
-        </div>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );
