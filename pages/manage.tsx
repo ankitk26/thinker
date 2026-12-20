@@ -17,14 +17,11 @@ import {
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import type { Props } from "./manage.server";
-import { Nav } from "../src/components/nav";
-import { AppOverlays } from "../src/components/app-overlays";
 import { confirm } from "../src/components/overlays";
-import "./style.css";
 
 type GameRow = Props["games"][number];
 
-export default function ManagePage({ userName, games }: Props) {
+export default function ManagePage({ games }: Props) {
   const [rows, setRows] = useState(games);
   const [error, setError] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
@@ -60,85 +57,80 @@ export default function ManagePage({ userName, games }: Props) {
   }
 
   return (
-    <div className="min-h-svh bg-background text-foreground">
-      <AppOverlays />
-      <Nav userName={userName} />
+    <main className="mx-auto w-full max-w-6xl px-4 pb-16">
+      <section className="flex flex-wrap items-baseline justify-between gap-2 pb-6 pt-8 sm:pt-10">
+        <h1 className="font-heading text-3xl font-bold uppercase tracking-tight">Manage games</h1>
+        <Link
+          href="/"
+          prefetch="hover"
+          className="text-sm font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+        >
+          Back to puzzle log
+        </Link>
+      </section>
 
-      <main className="mx-auto w-full max-w-3xl px-4 pb-16">
-        <section className="flex flex-wrap items-baseline justify-between gap-2 pb-6 pt-8 sm:pt-10">
-          <h1 className="font-heading text-3xl font-bold uppercase tracking-tight">Manage games</h1>
-          <Link
-            href="/"
-            prefetch="hover"
-            className="text-sm font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
-          >
-            Back to puzzle log
-          </Link>
-        </section>
-
-        {error && (
-          <p className="mb-4 text-sm text-destructive" role="alert">
-            {error}
-          </p>
-        )}
-
-        <p className="mb-4 text-xs text-muted-foreground">
-          When you delete a game it leaves your log right away, but its progress is kept for 30 days
-          — add it back within that window to restore it. After 30 days, its history is permanently
-          deleted.
+      {error && (
+        <p className="mb-4 text-sm text-destructive" role="alert">
+          {error}
         </p>
+      )}
 
-        {rows.length === 0 ? (
-          <section className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-border px-6 py-14 text-center">
-            <h2 className="font-heading text-base font-medium tracking-tight">No games yet</h2>
-            <p className="text-sm text-muted-foreground">
-              Add games from your{" "}
-              <Link
-                href="/"
-                prefetch="hover"
-                className="underline underline-offset-4 hover:text-foreground"
-              >
-                Puzzle log
-              </Link>
-              .
-            </p>
-          </section>
-        ) : (
-          <Card>
-            <CardContent className="p-0">
-              <ul className="divide-y">
-                {rows.map((game) => (
-                  <li key={game.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate font-medium">{game.name}</p>
-                      <p className="truncate text-xs text-muted-foreground">
-                        {game.url ?? "No link"}
-                      </p>
-                    </div>
-                    <div className="flex shrink-0 items-center gap-1 self-end sm:self-auto">
-                      <EditGameDialog game={game} onSaved={updateGame} />
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="text-muted-foreground hover:text-destructive"
-                        aria-label={`Delete ${game.name}`}
-                        disabled={deletingId === game.id}
-                        onClick={() => {
-                          void deleteGame(game);
-                        }}
-                      >
-                        <Trash className="size-3.5" aria-hidden="true" />
-                        <span>Delete</span>
-                      </Button>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
-        )}
-      </main>
-    </div>
+      <p className="mb-4 text-xs text-muted-foreground">
+        When you delete a game it leaves your log right away, but its progress is kept for 30 days —
+        add it back within that window to restore it. After 30 days, its history is permanently
+        deleted.
+      </p>
+
+      {rows.length === 0 ? (
+        <section className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-border px-6 py-14 text-center">
+          <h2 className="font-heading text-base font-medium tracking-tight">No games yet</h2>
+          <p className="text-sm text-muted-foreground">
+            Add games from your{" "}
+            <Link
+              href="/"
+              prefetch="hover"
+              className="underline underline-offset-4 hover:text-foreground"
+            >
+              Puzzle log
+            </Link>
+            .
+          </p>
+        </section>
+      ) : (
+        <Card>
+          <CardContent className="p-0">
+            <ul className="divide-y">
+              {rows.map((game) => (
+                <li key={game.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-medium">{game.name}</p>
+                    <p className="truncate text-xs text-muted-foreground">
+                      {game.url ?? "No link"}
+                    </p>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-1 self-end sm:self-auto">
+                    <EditGameDialog game={game} onSaved={updateGame} />
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="text-muted-foreground hover:text-destructive"
+                      aria-label={`Delete ${game.name}`}
+                      disabled={deletingId === game.id}
+                      onClick={() => {
+                        void deleteGame(game);
+                      }}
+                    >
+                      <Trash className="size-3.5" aria-hidden="true" />
+                      <span>Delete</span>
+                    </Button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
+      )}
+    </main>
   );
 }
 

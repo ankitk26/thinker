@@ -14,8 +14,6 @@ import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { AppOverlays } from "../src/components/app-overlays";
-import "./style.css";
 
 const authErrorSchema = z.object({
   message: z.string().optional(),
@@ -27,8 +25,18 @@ type AuthError = z.infer<typeof authErrorSchema>;
 
 const FALLBACK_ERROR = "That didn't work. Check your email and password and try again.";
 
-const DEV_EMAIL = "myselfankit51@gmail.com";
-const DEV_PASSWORD = "test1234";
+// Dev-only sign-in shortcut. The credentials come from the local .env
+// (VITE_DEV_LOGIN_*), never from code, so nothing ships in the production
+// bundle. The button only appears when both values are set.
+const devCredentials =
+  import.meta.env.DEV &&
+  import.meta.env.VITE_DEV_LOGIN_EMAIL &&
+  import.meta.env.VITE_DEV_LOGIN_PASSWORD
+    ? {
+        email: import.meta.env.VITE_DEV_LOGIN_EMAIL,
+        password: import.meta.env.VITE_DEV_LOGIN_PASSWORD,
+      }
+    : null;
 
 export default function LoginPage() {
   const router = useRouter();
@@ -45,8 +53,8 @@ export default function LoginPage() {
 
     try {
       const result =
-        action === "dev"
-          ? await auth.signIn.email({ email: DEV_EMAIL, password: DEV_PASSWORD })
+        action === "dev" && devCredentials
+          ? await auth.signIn.email(devCredentials)
           : action === "signin"
             ? await auth.signIn.email({ email, password })
             : await auth.signUp.email({ email, password, name: name || email.split("@")[0] });
@@ -80,7 +88,6 @@ export default function LoginPage() {
 
   return (
     <div className="flex min-h-svh items-start justify-center bg-background px-4 pb-12 pt-16 text-foreground sm:pt-24">
-      <AppOverlays />
       <div className="flex w-full max-w-sm flex-col items-center gap-8">
         <p className="font-heading text-4xl font-bold tracking-tight">
           Thinker<span className="text-primary">.</span>
@@ -177,7 +184,7 @@ export default function LoginPage() {
               </FieldGroup>
             </form>
 
-            {import.meta.env.DEV && (
+            {devCredentials && (
               <div className="flex flex-col gap-3">
                 <Separator />
                 <Button

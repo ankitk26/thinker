@@ -7,10 +7,21 @@ import { z } from "zod";
 
 type GamePatch = Partial<Pick<typeof games.$inferInsert, "name" | "url">>;
 
+const urlSchema = z
+  .string()
+  .trim()
+  .max(300)
+  // Rendered as an <a href> in the app; only http(s) links are accepted so
+  // javascript:/data: URLs can't be stored. Empty string clears the link.
+  .refine(
+    (value) => value === "" || /^https?:\/\//i.test(value),
+    "Link must start with http:// or https://",
+  );
+
 export const PATCH = defineHandler.withValidator({
   body: z.object({
     name: z.string().trim().min(1).max(80).optional(),
-    url: z.string().trim().max(300).optional(),
+    url: urlSchema.optional(),
   }),
 })(async (c, { body }) => {
   const user = requireAuth(c);

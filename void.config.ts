@@ -17,7 +17,23 @@ export default defineConfig({
   },
   routing: {
     typedRoutes: true,
+    headers: {
+      // Site-wide browser hardening on every response (pages, API, assets).
+      // Signed-in Cache-Control stays with Void's built-in no-store defaults.
+      "/*": [
+        "X-Frame-Options: DENY",
+        "Content-Security-Policy: frame-ancestors 'none'",
+        "X-Content-Type-Options: nosniff",
+        "Referrer-Policy: strict-origin-when-cross-origin",
+        "Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()",
+        "Strict-Transport-Security: max-age=31536000",
+      ],
+    },
   },
+  // Strict nonce-based CSP on every page Void renders. Starts in
+  // report-only mode: run void dev, click through, then remove reportOnly
+  // once the logs stop showing violations. See guide/pages-routing/csp.
+  csp: { reportOnly: true },
   cloudflare: {
     account_id: "111fb96a1edafc0fbf78a757ae7911e3",
   },

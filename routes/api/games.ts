@@ -7,7 +7,17 @@ import { z } from "zod";
 
 const bodySchema = z.object({
   name: z.string().trim().min(1).max(80),
-  url: z.string().trim().max(300).optional(),
+  // Rendered as an <a href> in the app; only http(s) links are accepted so
+  // javascript:/data: URLs can't be stored.
+  url: z
+    .string()
+    .trim()
+    .max(300)
+    .refine(
+      (value) => value === "" || /^https?:\/\//i.test(value),
+      "Link must start with http:// or https://",
+    )
+    .optional(),
 });
 
 export const POST = defineHandler.withValidator({ body: bodySchema })(async (c, { body }) => {

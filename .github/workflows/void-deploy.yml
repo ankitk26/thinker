@@ -16,25 +16,32 @@ concurrency:
 permissions:
   contents: read
 
+# Actions are pinned to exact commits (not floating major tags) so a
+# compromised or repointed tag can't run code in this pipeline.
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       # Full history so the db-diff step can compare the pushed range.
-      - uses: actions/checkout@v6
+      # actions/checkout@v6.1.0
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           fetch-depth: 0
       # Reads the pinned pnpm@12.30.1 from package.json's packageManager field.
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v6
+      # pnpm/action-setup@v6.1.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      # actions/setup-node@v6.5.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: 24
           cache: pnpm
       # node_modules is restored wholesale when the lockfile hasn't changed;
       # a lockfile change falls back to the previous cache and patches it.
+      # actions/cache@v4.3.0
       - name: Cache node_modules
         id: modules
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: node_modules
           key: node-modules-${{ runner.os }}-node24-${{ hashFiles('pnpm-lock.yaml') }}
@@ -48,6 +55,11 @@ jobs:
       - name: Regenerate void artifacts
         if: steps.modules.outputs.cache-hit == 'true'
         run: pnpm exec void prepare
+      # Gate the deploy: nothing broken (format, lint, types, tests) ships.
+      - name: Verify
+        run: |
+          pnpm check
+          pnpm exec vp test
       # Migrations run inside the deploy: `void db migrate --remote` needs
       # .void/project.json (gitignored), so it can't run standalone in CI.
       - name: Deploy

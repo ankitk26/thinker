@@ -13,7 +13,7 @@ export function Nav({ userName }: { userName: string }) {
 
   return (
     <header className="sticky top-0 z-10 border-b bg-background/95 backdrop-blur">
-      <div className="mx-auto flex w-full max-w-6xl items-center gap-1.5 px-3 py-3 sm:gap-2 sm:px-4">
+      <div className="mx-auto flex w-full max-w-6xl items-center gap-1.5 px-4 py-3 sm:gap-2">
         <Link href="/" prefetch="hover" className="font-heading text-sm font-bold sm:text-base">
           Thinker<span className="text-primary">.</span>
         </Link>

@@ -195,7 +195,6 @@ export async function loadHomeData(c: RequestContext) {
   ]);
 
   return {
-    userName: user.name,
     games: allGames,
     plays: allPlays,
     earliestEditableDay: await earliestEditableDay(user.id),
@@ -208,5 +207,5 @@ export async function loadManageData(c: RequestContext) {
   await purgeExpiredDeletedGames(user.id);
   await ensureDevData(user.id);
 
-  return { userName: user.name, games: await selectGames(user.id) };
+  return { games: await selectGames(user.id) };
 }
