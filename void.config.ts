@@ -8,6 +8,9 @@ export default defineConfig({
   routing: {
     typedRoutes: true,
   },
+  cloudflare: {
+    account_id: "111fb96a1edafc0fbf78a757ae7911e3",
+  },
   worker: {
     compatibility_date: "2026-03-24",
   },
