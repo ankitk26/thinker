@@ -340,8 +340,7 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
 
       {selectedMonth <= earliestMonth && (
         <p className="pb-4 text-xs text-muted-foreground">
-          You can add or edit logs from {prettyCutoffDay(earliestEditableDay)} onward — earlier days
-          are read-only.
+          You can add or edit logs from {prettyCutoffDay(earliestEditableDay)} onward.
         </p>
       )}
 
