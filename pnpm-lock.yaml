@@ -51,6 +51,9 @@ importers:
       '@cloudflare/oxlint-config':
         specifier: ^0.3.0
         version: 0.3.0(oxlint@1.98.0(vite-plus@1.11.0(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.1)))(tsrs@7.1.0-rc.5)(vite-plus@1.11.0(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.1))
+      '@oxlint/plugins':
+        specifier: 1.98.0
+        version: 1.98.0
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(@voidzero-dev/vite-plus-core@8.4.4000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.1))
@@ -66,6 +69,9 @@ importers:
       oxc-transform-react:
         specifier: '>=0.152.0 <0.157.0'
         version: 0.156.0
+      oxlint:
+        specifier: 1.98.0
+        version: 1.98.0(vite-plus@1.11.0(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.1))
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5

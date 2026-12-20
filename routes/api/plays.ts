@@ -13,10 +13,12 @@ const bodySchema = z.object({
 
 export const PUT = defineHandler.withValidator({ body: bodySchema })(async (c, { body }) => {
   const user = requireAuth(c);
+
   const [game] = await db
     .select()
     .from(games)
     .where(and(eq(games.id, body.gameId), eq(games.userId, user.id)));
+
   if (!game) {
     return c.notFound();
   }
@@ -27,6 +29,7 @@ export const PUT = defineHandler.withValidator({ body: bodySchema })(async (c, {
       .where(
         and(eq(plays.userId, user.id), eq(plays.gameId, body.gameId), eq(plays.day, body.day)),
       );
+
     return { ok: true, status: null };
   }
 
@@ -43,5 +46,6 @@ export const PUT = defineHandler.withValidator({ body: bodySchema })(async (c, {
       target: [plays.userId, plays.gameId, plays.day],
       set: { status: body.status, updatedAt: sql`(datetime('now'))` },
     });
+
   return { ok: true, status: body.status };
 });
