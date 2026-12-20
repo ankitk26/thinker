@@ -1,3 +1,4 @@
+-- void:allow-destructive
 DROP TABLE `game_sites`;--> statement-breakpoint
 PRAGMA foreign_keys=OFF;--> statement-breakpoint
 CREATE TABLE `__new_games` (

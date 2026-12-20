@@ -85,6 +85,20 @@ body {
   min-height: 100svh;
 }
 
+html {
+  scrollbar-color: color-mix(in oklab, var(--foreground) 22%, transparent) transparent;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--primary) 32%, transparent);
+  color: var(--foreground);
+}
+
+input,
+textarea {
+  caret-color: var(--primary);
+}
+
 @theme inline {
   --font-heading: var(--font-display);
   --font-sans: var(--font-body);

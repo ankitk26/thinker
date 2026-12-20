@@ -2,6 +2,16 @@
 import { defineConfig } from "void/config";
 
 export default defineConfig({
+  head: {
+    title: "Thinker",
+    htmlAttrs: { lang: "en" },
+    meta: [
+      { charset: "utf8" },
+      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "theme-color", content: "#050505" },
+      { name: "description", content: "A daily log for the puzzles you play." },
+    ],
+  },
   auth: {
     providers: ["email"],
   },

@@ -1,5 +1,6 @@
-import { Link, useRouter } from "@void/react";
+import { Link } from "@void/react";
 import { useState } from "react";
+import { PencilSimple, Trash } from "@phosphor-icons/react";
 import { fetch } from "void/client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -13,7 +14,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import type { Props } from "./manage.server";
@@ -24,50 +24,16 @@ import "./style.css";
 
 type GameRow = Props["games"][number];
 
-export default function ManagePage({ user, games }: Props) {
-  const router = useRouter();
-  const [gameName, setGameName] = useState("");
-  const [gameUrl, setGameUrl] = useState("");
-  const [busy, setBusy] = useState<string | null>(null);
+export default function ManagePage({ userName, games }: Props) {
+  const [rows, setRows] = useState(games);
   const [error, setError] = useState<string | null>(null);
-
-  async function run(key: string, work: () => Promise<void>) {
-    setBusy(key);
-    setError(null);
-
-    try {
-      await work();
-      await router.refresh();
-    } catch {
-      setError("That didn't work. Try again.");
-    } finally {
-      setBusy(null);
-    }
-  }
-
-  async function addGame(event: React.FormEvent) {
-    event.preventDefault();
-
-    if (!gameName.trim()) {
-      return;
-    }
-
-    const name = gameName.trim();
-    const url = gameUrl.trim();
-    await run("game", async () => {
-      await fetch("/api/games", {
-        method: "POST",
-        body: { name, url: url || undefined },
-      });
-    });
-    setGameName("");
-    setGameUrl("");
-  }
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   async function deleteGame(game: GameRow) {
     const ok = await confirm({
       title: `Delete ${game.name}?`,
-      description: "Its play history goes with it. This can't be undone.",
+      description:
+        "It disappears from your puzzle log right away, but its history is kept for 30 days. Add it back within 30 days and the history returns — after that, all its progress is permanently deleted.",
       confirmLabel: "Delete",
       cancelLabel: "Cancel",
     });
@@ -76,88 +42,93 @@ export default function ManagePage({ user, games }: Props) {
       return;
     }
 
-    await run(`game:${game.id}`, async () => {
+    setDeletingId(game.id);
+    setError(null);
+
+    try {
       await fetch(`/api/games/[id]`, { params: { id: game.id }, method: "DELETE" });
-    });
+      setRows((prev) => prev.filter((row) => row.id !== game.id));
+    } catch {
+      setError("Couldn't delete that game. Try again.");
+    } finally {
+      setDeletingId(null);
+    }
+  }
+
+  function updateGame(updated: GameRow) {
+    setRows((prev) => prev.map((row) => (row.id === updated.id ? updated : row)));
   }
 
   return (
     <div className="min-h-svh bg-background text-foreground">
       <AppOverlays />
-      <Nav userName={user.name} />
+      <Nav userName={userName} />
 
       <main className="mx-auto w-full max-w-3xl px-4 pb-16">
-        <section className="py-10">
+        <section className="flex flex-wrap items-baseline justify-between gap-2 pb-6 pt-8 sm:pt-10">
           <h1 className="font-heading text-3xl font-bold uppercase tracking-tight">Manage games</h1>
+          <Link
+            href="/"
+            prefetch="hover"
+            className="text-sm font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+          >
+            Back to puzzle log
+          </Link>
         </section>
 
-        <Card className="mb-4">
-          <CardContent className="pt-6">
-            <form
-              onSubmit={(event) => {
-                void addGame(event);
-              }}
-            >
-              <FieldGroup className="sm:flex-row sm:items-end">
-                <Field className="min-w-0 flex-1">
-                  <FieldLabel>Game name</FieldLabel>
-                  <Input
-                    value={gameName}
-                    onChange={(e) => setGameName(e.target.value)}
-                    placeholder="Wordle"
-                    required
-                    maxLength={80}
-                  />
-                </Field>
-                <Field className="min-w-0 flex-1">
-                  <FieldLabel>Link</FieldLabel>
-                  <Input
-                    value={gameUrl}
-                    onChange={(e) => setGameUrl(e.target.value)}
-                    placeholder="https://nytimes.com/games/wordle"
-                    type="url"
-                    maxLength={300}
-                  />
-                </Field>
-                <Button type="submit" disabled={busy === "game"}>
-                  {busy === "game" ? "Adding…" : "Add game"}
-                </Button>
-              </FieldGroup>
-              {error && <FieldError className="mt-4">{error}</FieldError>}
-            </form>
-          </CardContent>
-        </Card>
+        {error && (
+          <p className="mb-4 text-sm text-destructive" role="alert">
+            {error}
+          </p>
+        )}
 
-        {games.length === 0 ? (
-          <Empty className="border">
-            <EmptyHeader>
-              <EmptyTitle>No games yet</EmptyTitle>
-              <EmptyDescription>Add your first game above.</EmptyDescription>
-            </EmptyHeader>
-          </Empty>
+        <p className="mb-4 text-xs text-muted-foreground">
+          When you delete a game it leaves your log right away, but its progress is kept for 30 days
+          — add it back within that window to restore it. After 30 days, its history is permanently
+          deleted.
+        </p>
+
+        {rows.length === 0 ? (
+          <section className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-border px-6 py-14 text-center">
+            <h2 className="font-heading text-base font-medium tracking-tight">No games yet</h2>
+            <p className="text-sm text-muted-foreground">
+              Add games from your{" "}
+              <Link
+                href="/"
+                prefetch="hover"
+                className="underline underline-offset-4 hover:text-foreground"
+              >
+                Puzzle log
+              </Link>
+              .
+            </p>
+          </section>
         ) : (
           <Card>
             <CardContent className="p-0">
               <ul className="divide-y">
-                {games.map((game) => (
-                  <li className="flex items-center gap-3 p-4" key={game.id}>
-                    <span className="min-w-0 flex-1 truncate font-medium">{game.name}</span>
-                    <span
-                      className="hidden max-w-64 truncate text-xs text-muted-foreground sm:inline"
-                      title={game.url ?? ""}
-                    >
-                      {game.url ?? "no link"}
-                    </span>
-                    <div className="flex shrink-0 gap-1">
-                      <GameDialog game={game} />
+                {rows.map((game) => (
+                  <li key={game.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate font-medium">{game.name}</p>
+                      <p className="truncate text-xs text-muted-foreground">
+                        {game.url ?? "No link"}
+                      </p>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-1 self-end sm:self-auto">
+                      <EditGameDialog game={game} onSaved={updateGame} />
                       <Button
                         variant="ghost"
                         size="sm"
+                        className="text-muted-foreground hover:text-destructive"
+                        aria-label={`Delete ${game.name}`}
+                        disabled={deletingId === game.id}
                         onClick={() => {
                           void deleteGame(game);
                         }}
                       >
-                        Delete
+                        <Trash className="size-3.5" aria-hidden="true" />
+                        <span>Delete</span>
                       </Button>
                     </div>
                   </li>
@@ -166,73 +137,118 @@ export default function ManagePage({ user, games }: Props) {
             </CardContent>
           </Card>
         )}
-
-        <p className="mt-12 text-center text-sm text-muted-foreground">
-          Ready to play? Head back to{" "}
-          <Link href="/" className="underline underline-offset-4">
-            Today
-          </Link>
-          .
-        </p>
       </main>
     </div>
   );
 }
 
-function GameDialog({ game }: { game: GameRow }) {
-  const router = useRouter();
+function EditGameDialog({ game, onSaved }: { game: GameRow; onSaved: (game: GameRow) => void }) {
+  const [open, setOpen] = useState(false);
   const [name, setName] = useState(game.name);
   const [url, setUrl] = useState(game.url ?? "");
-  const [saveError, setSaveError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+
+  async function submit(event: React.FormEvent) {
+    event.preventDefault();
+    const trimmedName = name.trim();
+
+    if (!trimmedName) {
+      setError("Name can't be empty.");
+
+      return;
+    }
+
+    setSaving(true);
+    setError(null);
+
+    try {
+      const { game: updated } = await fetch(`/api/games/[id]`, {
+        params: { id: game.id },
+        method: "PATCH",
+        body: { name: trimmedName, url: url.trim() },
+      });
+
+      onSaved(updated);
+      setOpen(false);
+    } catch {
+      setError("Couldn't save those changes. Try again.");
+    } finally {
+      setSaving(false);
+    }
+  }
 
   return (
-    <Dialog>
-      <DialogTrigger render={<Button variant="ghost" size="sm" aria-label={`Edit ${game.name}`} />}>
-        Edit
+    <Dialog
+      open={open}
+      onOpenChange={(next) => {
+        setOpen(next);
+
+        if (!next) {
+          setName(game.name);
+          setUrl(game.url ?? "");
+          setError(null);
+        }
+      }}
+    >
+      <DialogTrigger
+        render={
+          <Button
+            variant="ghost"
+            size="sm"
+            className="text-muted-foreground hover:text-foreground"
+            aria-label={`Edit ${game.name}`}
+          />
+        }
+      >
+        <PencilSimple className="size-3.5" aria-hidden="true" />
+        <span>Edit</span>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Edit game</DialogTitle>
-          <DialogDescription>Rename it or point at the right page.</DialogDescription>
+          <DialogDescription>Rename it or update its link.</DialogDescription>
         </DialogHeader>
-        <FieldGroup>
-          <Field>
-            <FieldLabel>Name</FieldLabel>
-            <Input value={name} onChange={(e) => setName(e.target.value)} maxLength={80} />
-          </Field>
-          <Field>
-            <FieldLabel>Link</FieldLabel>
-            <Input
-              value={url}
-              onChange={(e) => setUrl(e.target.value)}
-              type="url"
-              maxLength={300}
-            />
-          </Field>
-        </FieldGroup>
-        {saveError && <FieldError>{saveError}</FieldError>}
-        <DialogFooter>
-          <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
-          <DialogClose
-            render={<Button />}
-            action={async () => {
-              if (!name.trim()) {
-                setSaveError("Name can't be empty.");
-                throw new Error("Name is required");
-              }
-
-              setSaveError(null);
-              await fetch(`/api/games/[id]`, {
-                params: { id: game.id },
-                method: "PATCH",
-                body: { name: name.trim(), url: url.trim() },
-              });
-              await router.refresh();
-            }}
-          >
-            Save changes
-          </DialogClose>
-        </DialogFooter>
+        <form
+          onSubmit={(event) => {
+            void submit(event);
+          }}
+          className="flex flex-col gap-4"
+        >
+          <FieldGroup>
+            <Field>
+              <FieldLabel>Name</FieldLabel>
+              <Input
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                placeholder="Wordle"
+                required
+                maxLength={80}
+                className="h-9 sm:h-8"
+              />
+            </Field>
+            <Field>
+              <FieldLabel>Link</FieldLabel>
+              <Input
+                value={url}
+                onChange={(event) => setUrl(event.target.value)}
+                placeholder="https://nytimes.com/games/wordle"
+                type="url"
+                maxLength={300}
+                className="h-9 sm:h-8"
+              />
+            </Field>
+          </FieldGroup>
+          {error && <FieldError>{error}</FieldError>}
+          <DialogFooter>
+            <DialogClose render={<Button type="button" variant="outline" className="h-9 sm:h-8" />}>
+              Cancel
+            </DialogClose>
+            <Button type="submit" className="h-9 sm:h-8" disabled={saving}>
+              {saving ? "Saving…" : "Save changes"}
+            </Button>
+          </DialogFooter>
+        </form>
       </DialogContent>
     </Dialog>
   );

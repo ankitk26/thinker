@@ -25,14 +25,6 @@ const authErrorSchema = z.object({
 
 type AuthError = z.infer<typeof authErrorSchema>;
 
-type AuthResult = Awaited<ReturnType<typeof auth.signIn.email>>;
-
-function parseAuthError(result: AuthResult): AuthError | null {
-  const parsed = z.object({ error: authErrorSchema.nullable().optional() }).safeParse(result);
-
-  return parsed.success ? (parsed.data.error ?? null) : null;
-}
-
 const FALLBACK_ERROR = "That didn't work. Check your email and password and try again.";
 
 const DEV_EMAIL = "myselfankit51@gmail.com";
@@ -47,18 +39,20 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
 
-  async function submit(event: React.FormEvent) {
-    event.preventDefault();
+  async function runAuth(action: "signin" | "signup" | "dev") {
     setPending(true);
     setError(null);
 
     try {
       const result =
-        mode === "signin"
-          ? await auth.signIn.email({ email, password })
-          : await auth.signUp.email({ email, password, name: name || email.split("@")[0] });
+        action === "dev"
+          ? await auth.signIn.email({ email: DEV_EMAIL, password: DEV_PASSWORD })
+          : action === "signin"
+            ? await auth.signIn.email({ email, password })
+            : await auth.signUp.email({ email, password, name: name || email.split("@")[0] });
 
-      const failure = parseAuthError(result);
+      const parsed = z.object({ error: authErrorSchema.nullable().optional() }).safeParse(result);
+      const failure = parsed.success ? (parsed.data.error ?? null) : null;
 
       if (failure) {
         setError(friendly(failure));
@@ -75,51 +69,30 @@ export default function LoginPage() {
     }
   }
 
-  async function devLogin() {
-    setPending(true);
-    setError(null);
+  function submit(event: React.FormEvent) {
+    event.preventDefault();
+    void runAuth(mode);
+  }
 
-    try {
-      const result = await auth.signIn.email({ email: DEV_EMAIL, password: DEV_PASSWORD });
-      const failure = parseAuthError(result);
-
-      if (failure) {
-        setError(friendly(failure));
-        setPending(false);
-
-        return;
-      }
-
-      await router.visit("/");
-    } catch (error_) {
-      const parsed = z.object({ message: z.string() }).safeParse(error_);
-      setError(parsed.success ? parsed.data.message : FALLBACK_ERROR);
-      setPending(false);
-    }
+  function devLogin() {
+    void runAuth("dev");
   }
 
   return (
-    <div className="flex min-h-svh items-center justify-center bg-background px-4 py-12 text-foreground">
+    <div className="flex min-h-svh items-start justify-center bg-background px-4 pb-12 pt-16 text-foreground sm:pt-24">
       <AppOverlays />
-      <div className="flex w-full max-w-4xl flex-col items-center gap-10 md:flex-row md:items-center">
-        <section className="flex-1 space-y-3" aria-hidden="true">
-          <p className="font-heading text-4xl font-bold tracking-tight">
-            Thinker<span className="text-primary">.</span>
-          </p>
-          <p className="text-lg text-muted-foreground">
-            Every puzzle you play,
-            <br />
-            one honest log.
-          </p>
-        </section>
+      <div className="flex w-full max-w-sm flex-col items-center gap-8">
+        <p className="font-heading text-4xl font-bold tracking-tight">
+          Thinker<span className="text-primary">.</span>
+        </p>
 
-        <Card className="w-full max-w-sm">
+        <Card className="w-full">
           <CardHeader>
             <CardTitle>{mode === "signin" ? "Welcome back" : "Start your log"}</CardTitle>
             <CardDescription>
               {mode === "signin"
                 ? "Sign in to keep your streak honest."
-                : "An account for your daily puzzles. No feed, no noise — just your log."}
+                : "Create your daily puzzle log."}
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-6">
@@ -128,6 +101,7 @@ export default function LoginPage() {
               onValueChange={(value) => {
                 if (value[0] === "signin" || value[0] === "signup") {
                   setMode(value[0]);
+                  setError(null);
                 }
               }}
               deselectable={false}
@@ -135,19 +109,21 @@ export default function LoginPage() {
               className="w-full"
               aria-label="Authentication mode"
             >
-              <ToggleGroupItem value="signin" className="flex-1">
+              <ToggleGroupItem
+                value="signin"
+                className="h-9 flex-1 data-[pressed]:border-primary/40! data-[pressed]:bg-primary/15! data-[pressed]:text-primary! data-[pressed]:hover:bg-primary/20! sm:h-8"
+              >
                 Sign in
               </ToggleGroupItem>
-              <ToggleGroupItem value="signup" className="flex-1">
+              <ToggleGroupItem
+                value="signup"
+                className="h-9 flex-1 data-[pressed]:border-primary/40! data-[pressed]:bg-primary/15! data-[pressed]:text-primary! data-[pressed]:hover:bg-primary/20! sm:h-8"
+              >
                 Create account
               </ToggleGroupItem>
             </ToggleGroup>
 
-            <form
-              onSubmit={(event) => {
-                void submit(event);
-              }}
-            >
+            <form onSubmit={submit}>
               <FieldGroup>
                 {mode === "signup" && (
                   <Field>
@@ -157,6 +133,7 @@ export default function LoginPage() {
                       onChange={(e) => setName(e.target.value)}
                       autoComplete="name"
                       placeholder="Ada"
+                      className="h-9 sm:h-8"
                     />
                   </Field>
                 )}
@@ -169,6 +146,7 @@ export default function LoginPage() {
                     onChange={(e) => setEmail(e.target.value)}
                     autoComplete="email"
                     placeholder="you@example.com"
+                    className="h-9 sm:h-8"
                   />
                 </Field>
                 <Field>
@@ -178,22 +156,22 @@ export default function LoginPage() {
                     required
                     autoComplete={mode === "signin" ? "current-password" : "new-password"}
                     onValueChange={(value) => setPassword(value)}
-                    className="flex h-8 w-full items-center gap-1 rounded-lg border border-input px-2.5 py-1 text-sm shadow-xs transition-colors focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50"
+                    className="flex h-9 w-full items-center gap-1 rounded-lg border border-input px-2.5 py-1 text-base shadow-xs transition-colors focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 sm:h-8 md:text-sm"
                   >
                     <PasswordInputControl
                       placeholder="At least 8 characters"
-                      className="h-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground"
+                      className="h-full min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground md:text-sm"
                     />
                     <PasswordInputToggle
-                      className="shrink-0 text-muted-foreground hover:text-foreground"
+                      className="shrink-0 rounded-md p-1 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       aria-label="Show password"
                     >
-                      {(state) => (state.visible ? <EyeSlash size={14} /> : <Eye size={14} />)}
+                      {(state) => (state.visible ? <EyeSlash size={16} /> : <Eye size={16} />)}
                     </PasswordInputToggle>
                   </PasswordInput>
                 </Field>
                 {error && <FieldError>{error}</FieldError>}
-                <Button type="submit" className="w-full" disabled={pending}>
+                <Button type="submit" className="h-9 w-full sm:h-8" disabled={pending}>
                   {pending ? "One moment…" : mode === "signin" ? "Sign in" : "Create account"}
                 </Button>
               </FieldGroup>
@@ -205,10 +183,8 @@ export default function LoginPage() {
                 <Button
                   type="button"
                   variant="outline"
-                  className="w-full"
-                  onClick={() => {
-                    void devLogin();
-                  }}
+                  className="h-9 w-full sm:h-8"
+                  onClick={devLogin}
                   disabled={pending}
                 >
                   Admin login (dev)

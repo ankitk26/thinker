@@ -1,17 +1,9 @@
 import { Link, useRouter } from "@void/react";
 import { auth } from "void/client";
-import type { ReactNode } from "react";
+import { SignOut } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 
-type NavItem = { href: "/" | "/history" | "/manage"; label: string };
-
-const ITEMS: Array<NavItem> = [
-  { href: "/", label: "Today" },
-  { href: "/history", label: "History" },
-  { href: "/manage", label: "Manage" },
-];
-
-export function Nav({ userName, children }: { userName?: string; children?: ReactNode }) {
+export function Nav({ userName }: { userName: string }) {
   const router = useRouter();
 
   async function signOut() {
@@ -21,44 +13,40 @@ export function Nav({ userName, children }: { userName?: string; children?: Reac
 
   return (
     <header className="sticky top-0 z-10 border-b bg-background/95 backdrop-blur">
-      <div className="mx-auto flex w-full max-w-3xl items-center gap-2 px-4 py-3">
-        <Link href="/" reloadDocument className="font-heading text-base font-bold">
+      <div className="mx-auto flex w-full max-w-6xl items-center gap-1.5 px-3 py-3 sm:gap-2 sm:px-4">
+        <Link href="/" prefetch="hover" className="font-heading text-sm font-bold sm:text-base">
           Thinker<span className="text-primary">.</span>
         </Link>
-        <nav className="flex flex-1 items-center gap-1" aria-label="Main">
-          {ITEMS.map((item) => (
-            <Button
-              key={item.href}
-              render={<Link href={item.href} activeMatch="prefix" />}
-              variant="ghost"
-              size="sm"
-              className="data-[void-active]:bg-muted data-[void-active]:text-foreground"
-            >
-              {item.label}
-            </Button>
-          ))}
-        </nav>
-        {userName && (
-          <div className="flex items-center gap-2">
-            <span
-              className="hidden max-w-32 truncate text-xs text-muted-foreground sm:inline"
-              title={userName}
-            >
-              {userName}
-            </span>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => {
-                void signOut();
-              }}
-            >
-              Sign out
-            </Button>
-          </div>
-        )}
+        <div className="ml-auto flex items-center gap-1 sm:gap-2">
+          <Button
+            render={<Link href="/manage" activeMatch="prefix" prefetch="hover" />}
+            variant="ghost"
+            size="sm"
+            className="px-2 data-[void-active]:bg-muted data-[void-active]:text-foreground sm:px-2.5"
+          >
+            Manage
+          </Button>
+          <span
+            className="hidden max-w-32 truncate text-xs text-muted-foreground sm:inline"
+            title={userName}
+          >
+            {userName}
+          </span>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="px-2 sm:px-2.5"
+            aria-label="Sign out"
+            title="Sign out"
+            onClick={() => {
+              void signOut();
+            }}
+          >
+            <SignOut className="size-4 sm:hidden" aria-hidden="true" />
+            <span className="hidden sm:inline">Sign out</span>
+          </Button>
+        </div>
       </div>
-      {children}
     </header>
   );
 }

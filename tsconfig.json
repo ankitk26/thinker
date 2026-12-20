@@ -18,5 +18,5 @@
       "@auth-schema": ["./.void/better-auth-schema.ts"]
     }
   },
-  "include": ["src", "pages", "routes", "middleware", "crons", "queues", "workflows", "db"]
+  "include": ["src", "pages", "routes", "middleware", "crons", "queues", "workflows", "db", "tests"]
 }

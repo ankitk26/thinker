@@ -15,6 +15,20 @@
       "when": 1797767611178,
       "tag": "20261220115331_pink_agent_zero",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797768963458,
+      "tag": "20261220121603_chilly_nomad",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1797775068196,
+      "tag": "20261220135748_foamy_whirlwind",
+      "breakpoints": true
     }
   ]
 }
