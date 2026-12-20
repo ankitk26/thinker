@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "@void/react";
 import { fetch } from "void/client";
 import { z } from "zod";
 import { CaretDown, Check, GameController, Plus, X } from "@phosphor-icons/react";
@@ -351,183 +352,228 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
               Nothing to play yet
             </h2>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Use Add game to add the games you play — like Wordle or Bandle — then come back each
-              day and mark them.
+              Use Add game to add the games you play — or pick popular ones from{" "}
+              <Link
+                href="/discover"
+                prefetch="hover"
+                className="underline underline-offset-4 hover:text-foreground"
+              >
+                Discover
+              </Link>{" "}
+              — then come back each day and mark them.
             </p>
           </div>
         </section>
       ) : (
-        <section className="overflow-hidden rounded-xl bg-card text-sm text-card-foreground ring-1 ring-foreground/10">
-          <ScrollArea type="auto" className="w-full rounded-none border-0">
-            <ScrollAreaViewport
-              role="region"
-              aria-label={`${monthLabel(selectedMonth)} game results`}
-              className="w-full"
-            >
-              <ScrollAreaContent className="p-0">
-                <table ref={tableRef} className="w-full min-w-[992px] table-fixed border-collapse">
-                  <caption className="sr-only">
-                    {monthLabel(selectedMonth)} daily game results
-                  </caption>
-                  <colgroup>
-                    <col className="w-32 sm:w-40" />
-                    {days.map((day) => (
-                      <col key={day} className={day === editingDay ? "w-14" : undefined} />
-                    ))}
-                    <col className="w-[72px]" />
-                    <col className="w-[52px]" />
-                    <col className="w-[56px]" />
-                  </colgroup>
-                  <thead>
-                    <tr>
-                      <th
-                        scope="col"
-                        className="sticky left-0 z-10 border-r border-b border-border/60 bg-card px-3 py-2.5 text-left text-xs font-medium text-muted-foreground"
-                      >
-                        Game
-                      </th>
+        <>
+          <section className="hidden overflow-hidden rounded-xl bg-card text-sm text-card-foreground ring-1 ring-foreground/10 sm:block">
+            <ScrollArea type="auto" className="w-full rounded-none border-0">
+              <ScrollAreaViewport
+                role="region"
+                aria-label={`${monthLabel(selectedMonth)} game results`}
+                className="w-full"
+              >
+                <ScrollAreaContent className="p-0">
+                  <table
+                    ref={tableRef}
+                    className="w-full min-w-[992px] table-fixed border-collapse"
+                  >
+                    <caption className="sr-only">
+                      {monthLabel(selectedMonth)} daily game results
+                    </caption>
+                    <colgroup>
+                      <col className="w-32 sm:w-40" />
                       {days.map((day) => (
-                        <th
-                          key={day}
-                          scope="col"
-                          data-editing-column={day === editingDay ? day : undefined}
-                          aria-current={
-                            todayDay === day ? "date" : editingDay === day ? "true" : undefined
-                          }
-                          className={cn(
-                            "border-b border-border/60 px-0 py-2.5 text-center text-[10px] font-medium tabular-nums",
-                            day === editingDay
-                              ? "font-semibold text-primary"
-                              : "text-muted-foreground",
-                          )}
-                        >
-                          {canEditDay(day) ? (
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setEditingDay((current) => (current === day ? null : day));
-                              }}
-                              aria-label={`Edit results on ${monthLabel(selectedMonth)} ${day}`}
-                              title={`Edit results on ${monthLabel(selectedMonth)} ${day}`}
-                              className="mx-auto rounded-md px-1.5 py-1 outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50"
-                            >
-                              {day}
-                            </button>
-                          ) : (
-                            day
-                          )}
-                        </th>
+                        <col key={day} className={day === editingDay ? "w-14" : undefined} />
                       ))}
-                      <th
-                        scope="col"
-                        className="border-b border-l border-border/60 bg-muted/70 px-1 py-2.5 text-center text-[11px] font-medium text-muted-foreground"
-                      >
-                        Best streak
-                      </th>
-                      <th
-                        scope="col"
-                        className="border-b border-l border-border/60 bg-muted/70 px-1 py-2.5 text-center text-[11px] font-medium text-muted-foreground"
-                      >
-                        Wins
-                      </th>
-                      <th
-                        scope="col"
-                        className="border-b border-l border-border/60 bg-muted/70 px-1 py-2.5 text-center text-[11px] font-medium text-muted-foreground"
-                      >
-                        Losses
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {rows.map((game) => {
-                      const stats = statsFor(game.id);
-
-                      return (
-                        <tr key={game.id} className="border-b border-border/60 last:border-b-0">
+                      <col className="w-[72px]" />
+                      <col className="w-[52px]" />
+                      <col className="w-[56px]" />
+                    </colgroup>
+                    <thead>
+                      <tr>
+                        <th
+                          scope="col"
+                          className="sticky left-0 z-10 border-r border-b border-border/60 bg-card px-3 py-2.5 text-left text-xs font-medium text-muted-foreground"
+                        >
+                          Game
+                        </th>
+                        {days.map((day) => (
                           <th
-                            scope="row"
-                            className="sticky left-0 z-10 border-r border-border/60 bg-card px-3 py-2 text-left font-medium"
+                            key={day}
+                            scope="col"
+                            data-editing-column={day === editingDay ? day : undefined}
+                            aria-current={
+                              todayDay === day ? "date" : editingDay === day ? "true" : undefined
+                            }
+                            className={cn(
+                              "border-b border-border/60 px-0 py-2.5 text-center text-[10px] font-medium tabular-nums",
+                              day === editingDay
+                                ? "font-semibold text-primary"
+                                : "text-muted-foreground",
+                            )}
                           >
-                            {game.url ? (
-                              <a
-                                href={game.url}
-                                target="_blank"
-                                rel="noreferrer"
-                                aria-label={`Play ${game.name}`}
-                                title={`Play ${game.name}`}
-                                className="inline-flex max-w-full items-center rounded-sm outline-none transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/50"
+                            {canEditDay(day) ? (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setEditingDay((current) => (current === day ? null : day));
+                                }}
+                                aria-label={`Edit results on ${monthLabel(selectedMonth)} ${day}`}
+                                title={`Edit results on ${monthLabel(selectedMonth)} ${day}`}
+                                className="mx-auto rounded-md px-1.5 py-1 outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50"
                               >
-                                <span className="truncate">{game.name}</span>
-                              </a>
+                                {day}
+                              </button>
                             ) : (
-                              <span className="block truncate">{game.name}</span>
+                              day
                             )}
                           </th>
-                          {days.map((day) => {
-                            if (day === editingDay) {
-                              const dayStatus = statusFor(game.id, day);
+                        ))}
+                        <th
+                          scope="col"
+                          className="border-b border-l border-border/60 bg-muted/70 px-1 py-2.5 text-center text-[11px] font-medium text-muted-foreground"
+                        >
+                          Best streak
+                        </th>
+                        <th
+                          scope="col"
+                          className="border-b border-l border-border/60 bg-muted/70 px-1 py-2.5 text-center text-[11px] font-medium text-muted-foreground"
+                        >
+                          Wins
+                        </th>
+                        <th
+                          scope="col"
+                          className="border-b border-l border-border/60 bg-muted/70 px-1 py-2.5 text-center text-[11px] font-medium text-muted-foreground"
+                        >
+                          Losses
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {rows.map((game) => {
+                        const stats = statsFor(game.id);
 
-                              return (
-                                <td key={day} className="bg-primary/[0.04] p-0 align-middle">
-                                  <ToggleGroup
-                                    aria-label={`${game.name} result on ${monthLabel(selectedMonth)} ${day}`}
-                                    value={dayStatus ? [dayStatus] : []}
-                                    onValueChange={(value) => {
-                                      const next =
-                                        value[0] === "completed" || value[0] === "played"
-                                          ? value[0]
-                                          : null;
+                        return (
+                          <tr key={game.id} className="border-b border-border/60 last:border-b-0">
+                            <th
+                              scope="row"
+                              className="sticky left-0 z-10 border-r border-border/60 bg-card px-3 py-2 text-left font-medium"
+                            >
+                              {game.url ? (
+                                <a
+                                  href={game.url}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  aria-label={`Play ${game.name}`}
+                                  title={`Play ${game.name}`}
+                                  className="inline-flex max-w-full items-center rounded-sm outline-none transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/50"
+                                >
+                                  <span className="truncate">{game.name}</span>
+                                </a>
+                              ) : (
+                                <span className="block truncate">{game.name}</span>
+                              )}
+                            </th>
+                            {days.map((day) => {
+                              if (day === editingDay) {
+                                const dayStatus = statusFor(game.id, day);
 
-                                      void setPlay(game.id, day, next);
-                                    }}
-                                    className="flex items-center justify-center gap-1"
-                                  >
-                                    <Tooltip delay={100}>
-                                      <TooltipTrigger
-                                        render={
-                                          <Toggle
-                                            value="completed"
-                                            className={succeededButtonClass}
-                                            aria-label={`${game.name}: played and succeeded`}
-                                          />
-                                        }
-                                      >
-                                        <Check weight="bold" className="size-3.5" />
-                                      </TooltipTrigger>
-                                      <TooltipContent className={tooltipClass}>
-                                        Played &amp; succeeded
-                                      </TooltipContent>
-                                    </Tooltip>
-                                    <Tooltip delay={100}>
-                                      <TooltipTrigger
-                                        render={
-                                          <Toggle
-                                            value="played"
-                                            className={failedButtonClass}
-                                            aria-label={`${game.name}: played and failed`}
-                                          />
-                                        }
-                                      >
-                                        <X weight="bold" className="size-3.5" />
-                                      </TooltipTrigger>
-                                      <TooltipContent className={tooltipClass}>
-                                        Played &amp; failed
-                                      </TooltipContent>
-                                    </Tooltip>
-                                  </ToggleGroup>
-                                </td>
-                              );
-                            }
+                                return (
+                                  <td key={day} className="bg-primary/[0.04] p-0 align-middle">
+                                    <ToggleGroup
+                                      aria-label={`${game.name} result on ${monthLabel(selectedMonth)} ${day}`}
+                                      value={dayStatus ? [dayStatus] : []}
+                                      onValueChange={(value) => {
+                                        const next =
+                                          value[0] === "completed" || value[0] === "played"
+                                            ? value[0]
+                                            : null;
 
-                            const status = statusFor(game.id, day);
+                                        void setPlay(game.id, day, next);
+                                      }}
+                                      className="flex items-center justify-center gap-1"
+                                    >
+                                      <Tooltip delay={100}>
+                                        <TooltipTrigger
+                                          render={
+                                            <Toggle
+                                              value="completed"
+                                              className={succeededButtonClass}
+                                              aria-label={`${game.name}: played and succeeded`}
+                                            />
+                                          }
+                                        >
+                                          <Check weight="bold" className="size-3.5" />
+                                        </TooltipTrigger>
+                                        <TooltipContent className={tooltipClass}>
+                                          Played &amp; succeeded
+                                        </TooltipContent>
+                                      </Tooltip>
+                                      <Tooltip delay={100}>
+                                        <TooltipTrigger
+                                          render={
+                                            <Toggle
+                                              value="played"
+                                              className={failedButtonClass}
+                                              aria-label={`${game.name}: played and failed`}
+                                            />
+                                          }
+                                        >
+                                          <X weight="bold" className="size-3.5" />
+                                        </TooltipTrigger>
+                                        <TooltipContent className={tooltipClass}>
+                                          Played &amp; failed
+                                        </TooltipContent>
+                                      </Tooltip>
+                                    </ToggleGroup>
+                                  </td>
+                                );
+                              }
 
-                            if (!canEditDay(day)) {
+                              const status = statusFor(game.id, day);
+
+                              if (!canEditDay(day)) {
+                                return (
+                                  <td key={day} className="p-0 text-center">
+                                    <span
+                                      aria-label={`${game.name} on ${monthLabel(selectedMonth)} ${day}: ${statusLabel(status)}`}
+                                      title={`${game.name}, ${monthLabel(selectedMonth)} ${day}: ${statusLabel(status)}`}
+                                      className="mx-auto flex size-6 items-center justify-center rounded-md"
+                                    >
+                                      {status === "completed" ? (
+                                        <Check
+                                          weight="bold"
+                                          className="size-3.5 text-primary"
+                                          aria-hidden="true"
+                                        />
+                                      ) : status === "played" ? (
+                                        <X
+                                          weight="bold"
+                                          className="size-3.5 text-foreground/80"
+                                          aria-hidden="true"
+                                        />
+                                      ) : (
+                                        <span
+                                          className="block size-1.5 rounded-full bg-muted-foreground/30"
+                                          aria-hidden="true"
+                                        />
+                                      )}
+                                    </span>
+                                  </td>
+                                );
+                              }
+
                               return (
                                 <td key={day} className="p-0 text-center">
-                                  <span
-                                    aria-label={`${game.name} on ${monthLabel(selectedMonth)} ${day}: ${statusLabel(status)}`}
-                                    title={`${game.name}, ${monthLabel(selectedMonth)} ${day}: ${statusLabel(status)}`}
-                                    className="mx-auto flex size-6 items-center justify-center rounded-md"
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setEditingDay(day);
+                                    }}
+                                    aria-label={`Edit ${game.name} on ${monthLabel(selectedMonth)} ${day}`}
+                                    title={`${game.name}, ${monthLabel(selectedMonth)} ${day}: ${statusLabel(status)} — click to edit`}
+                                    className="mx-auto flex size-6 items-center justify-center rounded-md outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50"
                                   >
                                     {status === "completed" ? (
                                       <Check
@@ -547,80 +593,177 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                                         aria-hidden="true"
                                       />
                                     )}
-                                  </span>
+                                  </button>
                                 </td>
                               );
-                            }
+                            })}
+                            <td
+                              className={cn(
+                                "border-l border-border/60 bg-muted/40 px-1 text-center text-xs font-semibold tabular-nums",
+                                stats.bestStreak > 0 ? "text-primary" : "text-muted-foreground/40",
+                              )}
+                            >
+                              {stats.bestStreak}
+                            </td>
+                            <td
+                              className={cn(
+                                "border-l border-border/60 bg-muted/40 px-1 text-center text-xs font-semibold tabular-nums",
+                                stats.wins > 0 ? "text-foreground" : "text-muted-foreground/40",
+                              )}
+                            >
+                              {stats.wins}
+                            </td>
+                            <td
+                              className={cn(
+                                "border-l border-border/60 bg-muted/40 px-1 text-center text-xs font-semibold tabular-nums",
+                                stats.losses > 0
+                                  ? "text-foreground/70"
+                                  : "text-muted-foreground/40",
+                              )}
+                            >
+                              {stats.losses}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </ScrollAreaContent>
+              </ScrollAreaViewport>
+              {/* Swipe to scroll on touch screens; the drag bar shows from sm up. */}
+              <ScrollAreaScrollbar orientation="horizontal" className="max-sm:hidden">
+                <ScrollAreaThumb />
+              </ScrollAreaScrollbar>
+            </ScrollArea>
+          </section>
 
-                            return (
-                              <td key={day} className="p-0 text-center">
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    setEditingDay(day);
-                                  }}
-                                  aria-label={`Edit ${game.name} on ${monthLabel(selectedMonth)} ${day}`}
-                                  title={`${game.name}, ${monthLabel(selectedMonth)} ${day}: ${statusLabel(status)} — click to edit`}
-                                  className="mx-auto flex size-6 items-center justify-center rounded-md outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50"
+          {/* Mobile agenda: days as rows, one compact column per game — nothing scrolls
+            sideways. Tap a day to edit it; today is first and highlighted. */}
+          <section
+            aria-label={`${monthLabel(selectedMonth)} results, one day per row`}
+            className="overflow-hidden rounded-xl bg-card text-sm text-card-foreground ring-1 ring-foreground/10 sm:hidden"
+          >
+            <div className="flex items-center gap-1.5 border-b border-border/60 bg-muted/70 px-3 py-2">
+              <span className="w-9 shrink-0 text-[10px] font-medium text-muted-foreground">
+                Day
+              </span>
+              {rows.map((game) => (
+                <span
+                  key={game.id}
+                  className="min-w-0 flex-1 truncate text-center text-[10px] font-medium text-muted-foreground"
+                >
+                  {game.name}
+                </span>
+              ))}
+            </div>
+            <ul>
+              {[...days].reverse().map((day) => {
+                const editing = day === editingDay;
+                const isToday = isCurrentMonth && day === todayDayNumber;
+                const headerLabel = `${monthLabel(selectedMonth)} ${day}`;
+
+                const icons = rows.map((game) => {
+                  const status = statusFor(game.id, day);
+
+                  return (
+                    <span key={game.id} className="flex min-w-0 flex-1 justify-center">
+                      {status === "completed" ? (
+                        <Check weight="bold" className="size-5 text-primary" aria-hidden="true" />
+                      ) : status === "played" ? (
+                        <X weight="bold" className="size-5 text-foreground/80" aria-hidden="true" />
+                      ) : (
+                        <span
+                          className="size-1.5 rounded-full bg-muted-foreground/30"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </span>
+                  );
+                });
+
+                return (
+                  <li
+                    key={day}
+                    className={cn(
+                      "border-b border-border/60 last:border-b-0",
+                      isToday && "bg-primary/[0.04]",
+                    )}
+                  >
+                    {canEditDay(day) ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingDay((current) => (current === day ? null : day));
+                        }}
+                        aria-expanded={editing}
+                        aria-label={`${headerLabel} — tap to edit results`}
+                        className="flex w-full items-center gap-1.5 px-3 py-2.5 text-left outline-none transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring/50"
+                      >
+                        <span className="w-9 shrink-0 text-xs font-semibold tabular-nums text-muted-foreground">
+                          {day}
+                        </span>
+                        {icons}
+                      </button>
+                    ) : (
+                      <div
+                        aria-label={headerLabel}
+                        className="flex items-center gap-1.5 px-3 py-2.5"
+                      >
+                        <span className="w-9 shrink-0 text-xs font-semibold tabular-nums text-muted-foreground">
+                          {day}
+                        </span>
+                        {icons}
+                      </div>
+                    )}
+                    {editing && (
+                      <div className="flex flex-col gap-1 border-t border-border/60 bg-muted/30 px-3 py-2">
+                        {rows.map((game) => {
+                          const dayStatus = statusFor(game.id, day);
+
+                          return (
+                            <div key={game.id} className="flex items-center justify-between gap-2">
+                              <span className="min-w-0 flex-1 truncate text-xs font-medium">
+                                {game.name}
+                              </span>
+                              <ToggleGroup
+                                aria-label={`${game.name} result on ${monthLabel(selectedMonth)} ${day}`}
+                                value={dayStatus ? [dayStatus] : []}
+                                onValueChange={(value) => {
+                                  const next =
+                                    value[0] === "completed" || value[0] === "played"
+                                      ? value[0]
+                                      : null;
+
+                                  void setPlay(game.id, day, next);
+                                }}
+                                className="flex shrink-0 items-center gap-2"
+                              >
+                                <Toggle
+                                  value="completed"
+                                  className={cn(succeededButtonClass, "size-10")}
+                                  aria-label={`${game.name}: played and succeeded`}
                                 >
-                                  {status === "completed" ? (
-                                    <Check
-                                      weight="bold"
-                                      className="size-3.5 text-primary"
-                                      aria-hidden="true"
-                                    />
-                                  ) : status === "played" ? (
-                                    <X
-                                      weight="bold"
-                                      className="size-3.5 text-foreground/80"
-                                      aria-hidden="true"
-                                    />
-                                  ) : (
-                                    <span
-                                      className="block size-1.5 rounded-full bg-muted-foreground/30"
-                                      aria-hidden="true"
-                                    />
-                                  )}
-                                </button>
-                              </td>
-                            );
-                          })}
-                          <td
-                            className={cn(
-                              "border-l border-border/60 bg-muted/40 px-1 text-center text-xs font-semibold tabular-nums",
-                              stats.bestStreak > 0 ? "text-primary" : "text-muted-foreground/40",
-                            )}
-                          >
-                            {stats.bestStreak}
-                          </td>
-                          <td
-                            className={cn(
-                              "border-l border-border/60 bg-muted/40 px-1 text-center text-xs font-semibold tabular-nums",
-                              stats.wins > 0 ? "text-foreground" : "text-muted-foreground/40",
-                            )}
-                          >
-                            {stats.wins}
-                          </td>
-                          <td
-                            className={cn(
-                              "border-l border-border/60 bg-muted/40 px-1 text-center text-xs font-semibold tabular-nums",
-                              stats.losses > 0 ? "text-foreground/70" : "text-muted-foreground/40",
-                            )}
-                          >
-                            {stats.losses}
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </ScrollAreaContent>
-            </ScrollAreaViewport>
-            <ScrollAreaScrollbar orientation="horizontal">
-              <ScrollAreaThumb />
-            </ScrollAreaScrollbar>
-          </ScrollArea>
-        </section>
+                                  <Check weight="bold" className="size-4" />
+                                </Toggle>
+                                <Toggle
+                                  value="played"
+                                  className={cn(failedButtonClass, "size-10")}
+                                  aria-label={`${game.name}: played and failed`}
+                                >
+                                  <X weight="bold" className="size-4" />
+                                </Toggle>
+                              </ToggleGroup>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        </>
       )}
     </main>
   );

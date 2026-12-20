@@ -1,8 +1,8 @@
 import { defineHandler } from "void";
 import { requireAuth } from "void/auth";
-import { db, and, eq, isNull, ne, sql } from "void/db";
-import { games } from "@schema";
-import { purgeExpiredDeletedGames } from "../../../src/server/queries";
+import { db, and, eq, isNull, ne, or, sql } from "void/db";
+import { catalogGames, games } from "@schema";
+import { purgeExpiredDeletedGames, selectResolvedGame } from "../../../src/server/queries";
 import { z } from "zod";
 
 type GamePatch = Partial<Pick<typeof games.$inferInsert, "name" | "url">>;
@@ -27,11 +27,25 @@ export const PATCH = defineHandler.withValidator({
   const user = requireAuth(c);
   const { id } = c.req.param();
 
+  const [target] = await selectResolvedGame(id, user.id);
+
+  if (!target) {
+    return c.notFound();
+  }
+
   if (body.name !== undefined) {
+    // Clash against other rows' override names and shared names alike.
     const [clashing] = await db
       .select({ id: games.id })
       .from(games)
-      .where(and(eq(games.userId, user.id), eq(games.name, body.name), ne(games.id, id)));
+      .leftJoin(catalogGames, eq(games.catalogGameId, catalogGames.id))
+      .where(
+        and(
+          eq(games.userId, user.id),
+          ne(games.id, id),
+          or(eq(games.name, body.name), eq(catalogGames.name, body.name)),
+        ),
+      );
 
     if (clashing) {
       return c.json({ error: `You already have a game called "${body.name}".` }, 409);
@@ -45,18 +59,16 @@ export const PATCH = defineHandler.withValidator({
   }
 
   if (body.url !== undefined) {
-    patch.url = body.url || null;
+    // '' is a stored override meaning "no link"; null means "use the shared url".
+    patch.url = body.url;
   }
 
-  const [game] = await db
+  await db
     .update(games)
     .set(patch)
-    .where(and(eq(games.id, id), eq(games.userId, user.id)))
-    .returning();
+    .where(and(eq(games.id, id), eq(games.userId, user.id)));
 
-  if (!game) {
-    return c.notFound();
-  }
+  const [game] = await selectResolvedGame(id, user.id);
 
   return { game };
 });

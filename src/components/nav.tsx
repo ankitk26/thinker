@@ -19,6 +19,22 @@ export function Nav({ userName }: { userName: string }) {
         </Link>
         <div className="ml-auto flex items-center gap-1 sm:gap-2">
           <Button
+            render={<Link href="/discover" activeMatch="prefix" prefetch="hover" />}
+            variant="ghost"
+            size="sm"
+            className="px-2 data-[void-active]:bg-muted data-[void-active]:text-foreground sm:px-2.5"
+          >
+            Discover
+          </Button>
+          <Button
+            render={<Link href="/stats" activeMatch="prefix" prefetch="hover" />}
+            variant="ghost"
+            size="sm"
+            className="px-2 data-[void-active]:bg-muted data-[void-active]:text-foreground sm:px-2.5"
+          >
+            Stats
+          </Button>
+          <Button
             render={<Link href="/manage" activeMatch="prefix" prefetch="hover" />}
             variant="ghost"
             size="sm"

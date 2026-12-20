@@ -1,7 +1,7 @@
 import { requireAuth } from "void/auth";
 import { and, asc, db, eq, inArray, isNotNull, isNull, lt, sql } from "void/db";
 import { userTable } from "@auth-schema";
-import { games, plays } from "@schema";
+import { catalogGames, games, plays } from "@schema";
 import { localDay, shiftDay, shiftMonthPrefix } from "../lib/days";
 
 type RequestContext = Parameters<typeof requireAuth>[0];
@@ -9,11 +9,29 @@ type RequestContext = Parameters<typeof requireAuth>[0];
 /** How long a deleted game's play history is kept before it is purged. */
 export const RETENTION_DAYS = 30;
 
+/**
+ * Library-row columns resolved against the shared catalog entry. The row
+ * stores only overrides ('' name = no rename; null url = use the shared url),
+ * so ten thousand users adding Wordle share one canonical row.
+ */
 const gameColumns = {
   id: games.id,
-  name: games.name,
-  url: games.url,
+  catalogGameId: games.catalogGameId,
+  name: sql<string>`case when ${games.name} = '' then ${catalogGames.name} else ${games.name} end`,
+  url: sql<string | null>`coalesce(${games.url}, ${catalogGames.url})`,
 };
+
+function gameRows() {
+  return db
+    .select(gameColumns)
+    .from(games)
+    .leftJoin(catalogGames, eq(games.catalogGameId, catalogGames.id));
+}
+
+/** One resolved library row by id, scoped to the user. */
+export function selectResolvedGame(gameId: string, userId: string) {
+  return gameRows().where(and(eq(games.id, gameId), eq(games.userId, userId)));
+}
 
 /**
  * The day the user started using the app: the day their first game was created
@@ -57,11 +75,17 @@ const devGames = [
 const devGameNames = new Set(devGames.map((game) => game.name));
 
 function selectGames(userId: string) {
-  return db
-    .select(gameColumns)
-    .from(games)
+  return gameRows()
     .where(and(eq(games.userId, userId), isNull(games.deletedAt)))
     .orderBy(asc(games.sortOrder), asc(games.id));
+}
+
+function selectPlays(userId: string) {
+  return db
+    .select({ gameId: plays.gameId, day: plays.day, status: plays.status })
+    .from(plays)
+    .innerJoin(games, eq(plays.gameId, games.id))
+    .where(and(eq(plays.userId, userId), isNull(games.deletedAt)));
 }
 
 /**
@@ -124,9 +148,20 @@ async function ensureDevData(userId: string) {
     return;
   }
 
+  // Dev games come from the curated catalog when it has them.
+  const curated = await db
+    .select({ id: catalogGames.id, name: catalogGames.name })
+    .from(catalogGames)
+    .where(eq(catalogGames.curated, true));
+
+  const curatedByName = new Map(curated.map((row) => [row.name, row.id]));
+
   const existing = await selectGames(userId);
   const existingNames = new Set(existing.map((game) => game.name));
-  const missing = devGames.filter((game) => !existingNames.has(game.name));
+
+  const missing = devGames.filter(
+    (game) => curatedByName.has(game.name) && !existingNames.has(game.name),
+  );
 
   if (missing.length > 0) {
     await db
@@ -135,8 +170,8 @@ async function ensureDevData(userId: string) {
         missing.map((game, index) => ({
           id: crypto.randomUUID(),
           userId,
-          name: game.name,
-          url: game.url,
+          catalogGameId: curatedByName.get(game.name) ?? "",
+          name: "",
           sortOrder: existing.length + index + 1,
         })),
       )
@@ -185,20 +220,22 @@ export async function loadHomeData(c: RequestContext) {
   await purgeExpiredDeletedGames(user.id);
   await ensureDevData(user.id);
 
-  const [allGames, allPlays] = await Promise.all([
-    selectGames(user.id),
-    db
-      .select({ gameId: plays.gameId, day: plays.day, status: plays.status })
-      .from(plays)
-      .innerJoin(games, eq(plays.gameId, games.id))
-      .where(and(eq(plays.userId, user.id), isNull(games.deletedAt))),
-  ]);
+  const [allGames, allPlays] = await Promise.all([selectGames(user.id), selectPlays(user.id)]);
 
   return {
     games: allGames,
     plays: allPlays,
     earliestEditableDay: await earliestEditableDay(user.id),
   };
+}
+
+/** Loads the games and all play history for the stats page. */
+export async function loadStatsData(c: RequestContext) {
+  const user = requireAuth(c, { throwRedirect: "/login" });
+  await purgeExpiredDeletedGames(user.id);
+  await ensureDevData(user.id);
+
+  return { games: await selectGames(user.id), plays: await selectPlays(user.id) };
 }
 
 /** Loads only the game list for Manage. */
@@ -208,4 +245,37 @@ export async function loadManageData(c: RequestContext) {
   await ensureDevData(user.id);
 
   return { games: await selectGames(user.id) };
+}
+
+/** Curated Discover games with the signed-in user's library state. */
+export async function loadDiscoverData(c: RequestContext) {
+  const user = requireAuth(c, { throwRedirect: "/login" });
+  await purgeExpiredDeletedGames(user.id);
+
+  const rows = await db
+    .select({
+      id: catalogGames.id,
+      name: catalogGames.name,
+      url: catalogGames.url,
+      description: catalogGames.description,
+      icon: catalogGames.icon,
+      libraryId: games.id,
+      libraryDeletedAt: games.deletedAt,
+    })
+    .from(catalogGames)
+    .leftJoin(games, and(eq(games.catalogGameId, catalogGames.id), eq(games.userId, user.id)))
+    .where(eq(catalogGames.curated, true))
+    .orderBy(asc(catalogGames.name));
+
+  return {
+    games: rows.map((row) => ({
+      id: row.id,
+      name: row.name,
+      url: row.url,
+      description: row.description,
+      icon: row.icon,
+      inLibrary: row.libraryId !== null,
+      deleted: row.libraryDeletedAt !== null,
+    })),
+  };
 }

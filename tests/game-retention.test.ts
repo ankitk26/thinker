@@ -3,7 +3,7 @@ import { createTestEnv } from "void/testing";
 import type { TestEnv } from "void/testing";
 import { db, eq, sql } from "void/db";
 import { userTable } from "@auth-schema";
-import { games, plays } from "@schema";
+import { catalogGames, games, plays } from "@schema";
 import {
   earliestEditableDay,
   purgeAllExpiredDeletedGames,
@@ -47,10 +47,18 @@ interface SeedGameOptions {
 }
 
 async function seedGame({ id, userId, name, createdAt, deletedAt }: SeedGameOptions) {
+  // Every library row points at a shared catalog entry; the row keeps only
+  // overrides ('' name = use the shared name).
   await t.run(() =>
     db.run(sql`
-      insert into games (id, user_id, name, sort_order, created_at, deleted_at)
-      values (${id}, ${userId}, ${name}, 1, ${createdAt ?? daysAgo(60)}, ${deletedAt ?? null})
+      insert into catalog_games (id, name, url, description, icon)
+      values (${"cat-" + id}, ${name}, null, null, null)
+    `),
+  );
+  await t.run(() =>
+    db.run(sql`
+      insert into games (id, user_id, catalog_game_id, name, sort_order, created_at, deleted_at)
+      values (${id}, ${userId}, ${"cat-" + id}, '', 1, ${createdAt ?? daysAgo(60)}, ${deletedAt ?? null})
     `),
   );
 }
@@ -64,7 +72,15 @@ async function playCount(gameId: string) {
 }
 
 async function gameNames() {
-  const rows = await t.run(() => db.select({ name: games.name }).from(games).orderBy(games.name));
+  const rows = await t.run(() =>
+    db
+      .select({
+        name: sql<string>`case when ${games.name} = '' then ${catalogGames.name} else ${games.name} end`,
+      })
+      .from(games)
+      .leftJoin(catalogGames, eq(games.catalogGameId, catalogGames.id))
+      .orderBy(games.name),
+  );
 
   return rows.map((row) => row.name);
 }
