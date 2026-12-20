@@ -15,7 +15,7 @@ import { Input } from "@ui-sdk/react/input";
 import type { Props } from "./manage.server";
 import { Nav } from "../src/components/nav";
 import { AppOverlays } from "../src/components/app-overlays";
-import { confirm, toaster } from "../src/components/overlays";
+import { confirm } from "../src/components/overlays";
 import "./style.css";
 
 type GameRow = Props["games"][number];
@@ -25,15 +25,16 @@ export default function ManagePage({ user, games }: Props) {
   const [gameName, setGameName] = useState("");
   const [gameUrl, setGameUrl] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
-  async function run(key: string, work: () => Promise<void>, success: string) {
+  async function run(key: string, work: () => Promise<void>) {
     setBusy(key);
+    setError(null);
     try {
       await work();
       await router.refresh();
-      toaster.success(success);
     } catch {
-      toaster.error("That didn't work. Try again.");
+      setError("That didn't work. Try again.");
     } finally {
       setBusy(null);
     }
@@ -46,16 +47,12 @@ export default function ManagePage({ user, games }: Props) {
     }
     const name = gameName.trim();
     const url = gameUrl.trim();
-    await run(
-      "game",
-      async () => {
-        await fetch("/api/games", {
-          method: "POST",
-          body: { name, url: url || undefined },
-        });
-      },
-      `${name} is in your games.`,
-    );
+    await run("game", async () => {
+      await fetch("/api/games", {
+        method: "POST",
+        body: { name, url: url || undefined },
+      });
+    });
     setGameName("");
     setGameUrl("");
   }
@@ -69,13 +66,9 @@ export default function ManagePage({ user, games }: Props) {
     if (!ok) {
       return;
     }
-    await run(
-      `game:${game.id}`,
-      async () => {
-        await fetch(`/api/games/[id]`, { params: { id: game.id }, method: "DELETE" });
-      },
-      `${game.name} is deleted.`,
-    );
+    await run(`game:${game.id}`, async () => {
+      await fetch(`/api/games/[id]`, { params: { id: game.id }, method: "DELETE" });
+    });
   }
 
   return (
@@ -124,6 +117,11 @@ export default function ManagePage({ user, games }: Props) {
               {busy === "game" ? "Adding…" : "Add game"}
             </button>
           </div>
+          {error ? (
+            <p className="form-alert" role="alert">
+              {error}
+            </p>
+          ) : null}
         </form>
 
         {games.length === 0 ? (
@@ -170,6 +168,7 @@ function GameDialog({ game }: { game: GameRow }) {
   const router = useRouter();
   const [name, setName] = useState(game.name);
   const [url, setUrl] = useState(game.url ?? "");
+  const [saveError, setSaveError] = useState<string | null>(null);
 
   return (
     <Dialog>
@@ -196,6 +195,11 @@ function GameDialog({ game }: { game: GameRow }) {
               maxLength={300}
             />
           </Field>
+          {saveError ? (
+            <p className="form-alert" role="alert">
+              {saveError}
+            </p>
+          ) : null}
         </div>
         <div className="dialog-row">
           <DialogClose>Cancel</DialogClose>
@@ -203,16 +207,16 @@ function GameDialog({ game }: { game: GameRow }) {
             data-variant="solid"
             action={async () => {
               if (!name.trim()) {
-                toaster.error("Name can't be empty");
+                setSaveError("Name can't be empty.");
                 throw new Error("Name is required");
               }
+              setSaveError(null);
               await fetch(`/api/games/[id]`, {
                 params: { id: game.id },
                 method: "PATCH",
                 body: { name: name.trim(), url: url.trim() },
               });
               await router.refresh();
-              toaster.success("Saved.");
             }}
           >
             Save changes

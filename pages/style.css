@@ -129,6 +129,10 @@ button {
   flex: 1;
 }
 
+.save-error {
+  margin: 0 0 14px;
+}
+
 .page-foot {
   margin-top: 48px;
   color: var(--fg-3);
@@ -1070,96 +1074,6 @@ input:focus-visible,
     &:active {
       transform: scale(0.97);
     }
-  }
-}
-
-/* ————— toasts ————— */
-
-[data-slot="toast-region"] {
-  position: fixed;
-  bottom: 0;
-  inset-inline-end: 0;
-  z-index: 60;
-  width: 380px;
-  max-width: calc(100vw - 32px);
-  padding: 16px;
-  height: var(--toast-front-height);
-}
-
-[data-slot="toast-region"][data-expanded] {
-  height: calc(var(--toast-stack-height) + (var(--toast-count) - 1) * 10px);
-}
-
-[data-slot="toast"] {
-  --y: calc(var(--toast-index) * -10px);
-  position: absolute;
-  inset-inline: 16px;
-  bottom: 16px;
-  overflow: hidden;
-  height: var(--toast-height);
-  translate: var(--toast-swipe-x, 0px) calc(var(--y) + var(--toast-swipe-y, 0px));
-  scale: calc(1 - var(--toast-index) * 0.04);
-  transition-property: translate, scale, opacity;
-  transition-duration: 250ms;
-  user-select: none;
-}
-
-[data-slot="toast"]:not([data-front], [data-expanded]) {
-  height: var(--toast-front-height);
-}
-
-[data-slot="toast"][data-expanded] {
-  --y: calc(-1 * (var(--toast-offset) + var(--toast-index) * 10px));
-  scale: 1;
-}
-
-[data-slot="toast"][data-starting-style] {
-  transition: none;
-}
-
-[data-slot="toast"][data-starting-style][data-front] {
-  --y: 100%;
-}
-
-[data-slot="toast"]:is([data-starting-style]:not([data-front]), [data-ending-style]) {
-  opacity: 0;
-}
-
-[data-slot="toast"][data-swiping] {
-  transition: none;
-}
-
-[data-slot="toast"] {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: var(--raised);
-  border: 1px solid var(--line-2);
-  border-radius: 14px;
-  padding: 14px 16px;
-  box-shadow: 0 20px 48px -16px rgba(0, 0, 0, 0.85);
-}
-
-.toast-stack {
-  flex: 1;
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-}
-
-[data-slot="toast-title"] {
-  font-weight: 700;
-  font-size: var(--t-sm);
-}
-
-[data-slot="toast-description"] {
-  color: var(--fg-2);
-  font-size: var(--t-xs);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-slot="toast"] {
-    transition-property: opacity;
   }
 }
 

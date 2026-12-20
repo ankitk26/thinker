@@ -9,7 +9,6 @@ import {
 import type { Props } from "./history.server";
 import { Nav } from "../src/components/nav";
 import { AppOverlays } from "../src/components/app-overlays";
-import { toaster } from "../src/components/overlays";
 import { localDay, prettyDay, weekdayName } from "../src/lib/days";
 import "./style.css";
 
@@ -18,6 +17,7 @@ type PlayStatus = "completed" | "played" | null;
 export default function HistoryPage({ user, sites, games, plays }: Props) {
   const router = useRouter();
   const [revising, setRevising] = useState<string | null>(null); // `${gameId}:${day}`
+  const [saveError, setSaveError] = useState(false);
 
   const gameById = useMemo(() => new Map(games.map((g) => [g.id, g])), [games]);
   const siteById = useMemo(() => new Map(sites.map((s) => [s.id, s])), [sites]);
@@ -44,11 +44,12 @@ export default function HistoryPage({ user, sites, games, plays }: Props) {
   async function setStatus(gameId: string, day: string, status: PlayStatus) {
     const key = `${gameId}:${day}`;
     setRevising(key);
+    setSaveError(false);
     try {
       await fetch("/api/plays", { method: "PUT", body: { gameId, day, status } });
       await router.refresh();
     } catch {
-      toaster.error("Couldn't update that entry");
+      setSaveError(true);
     } finally {
       setRevising(null);
     }
@@ -82,6 +83,11 @@ export default function HistoryPage({ user, sites, games, plays }: Props) {
           </div>
         </section>
 
+        {saveError ? (
+          <p className="form-alert save-error" role="alert">
+            Couldn&apos;t save that. Try again.
+          </p>
+        ) : null}
         {plays.length === 0 ? (
           <section className="panel empty-panel">
             <h2 className="panel-title">Nothing logged yet</h2>

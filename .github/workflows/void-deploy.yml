@@ -19,7 +19,7 @@ jobs:
         id: pnpm
         shell: node {0}
         env:
-          PNPM_FALLBACK: '12'
+          PNPM_FALLBACK: "12"
         run: |
           const { readFileSync, appendFileSync } = require('node:fs');
           const { packageManager, devEngines } = JSON.parse(readFileSync('package.json', 'utf8'));

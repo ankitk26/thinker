@@ -6,7 +6,6 @@ import { GameController } from "@phosphor-icons/react";
 import type { Props } from "./index.server";
 import { Nav } from "../src/components/nav";
 import { AppOverlays } from "../src/components/app-overlays";
-import { toaster } from "../src/components/overlays";
 import { localDay, longDate } from "../src/lib/days";
 import "./style.css";
 
@@ -16,6 +15,7 @@ export default function TodayPage({ user, sites, games, plays }: Props) {
   const router = useRouter();
   const today = localDay();
   const [overrides, setOverrides] = useState<Record<string, PlayStatus>>({});
+  const [saveError, setSaveError] = useState(false);
 
   const statusByGame = useMemo(() => {
     const map = new Map<string, PlayStatus>();
@@ -31,8 +31,9 @@ export default function TodayPage({ user, sites, games, plays }: Props) {
     return overrides[gameId] ?? statusByGame.get(gameId) ?? null;
   }
 
-  async function setPlay(gameId: string, gameName: string, status: PlayStatus) {
+  async function setPlay(gameId: string, status: PlayStatus) {
     setOverrides((o) => ({ ...o, [gameId]: status }));
+    setSaveError(false);
     try {
       await fetch("/api/plays", { method: "PUT", body: { gameId, day: today, status } });
       await router.refresh();
@@ -41,18 +42,13 @@ export default function TodayPage({ user, sites, games, plays }: Props) {
         delete next[gameId];
         return next;
       });
-      if (status === "completed") {
-        toaster.success(`${gameName} is done.`);
-      } else {
-        toaster(`${gameName} played, not solved.`);
-      }
     } catch {
       setOverrides((o) => {
         const next = { ...o };
         delete next[gameId];
         return next;
       });
-      toaster.error("Couldn't save that. Try again.");
+      setSaveError(true);
     }
   }
 
@@ -89,6 +85,11 @@ export default function TodayPage({ user, sites, games, plays }: Props) {
           </div>
         </section>
 
+        {saveError ? (
+          <p className="form-alert save-error" role="alert">
+            Couldn&apos;t save that. Try again.
+          </p>
+        ) : null}
         {games.length === 0 ? (
           <section className="panel empty-panel">
             <h2 className="panel-title">Nothing to play yet</h2>
@@ -113,7 +114,7 @@ export default function TodayPage({ user, sites, games, plays }: Props) {
                     checked={done}
                     onCheckedChange={(next) => {
                       // Checked = played and won. Unchecked = played but failed; the play still counts.
-                      void setPlay(game.id, game.name, next === true ? "completed" : "played");
+                      void setPlay(game.id, next === true ? "completed" : "played");
                     }}
                   >
                     <CheckboxIndicator />
@@ -124,7 +125,7 @@ export default function TodayPage({ user, sites, games, plays }: Props) {
                       className="game-name"
                       aria-pressed={done}
                       onClick={() => {
-                        void setPlay(game.id, game.name, done ? null : "completed");
+                        void setPlay(game.id, done ? null : "completed");
                       }}
                     >
                       {game.name}
