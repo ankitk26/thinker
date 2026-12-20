@@ -9,7 +9,8 @@
     "check": "vp check",
     "lint": "vp lint",
     "format": "vp fmt",
-    "deploy": "void deploy",
+    "deploy": "void deploy --platform cloudflare",
+    "deploy:fast": "void deploy --platform cloudflare --skip-migrations",
     "postinstall": "void prepare"
   },
   "dependencies": {
