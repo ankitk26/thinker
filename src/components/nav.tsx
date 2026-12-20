@@ -1,7 +1,6 @@
 import { Link, useRouter } from "@void/react";
 import { auth } from "void/client";
 import type { ReactNode } from "react";
-import { Sprout } from "./sprout";
 
 type NavItem = { href: "/" | "/history" | "/manage"; label: string };
 
@@ -10,14 +9,6 @@ const ITEMS: Array<NavItem> = [
   { href: "/history", label: "History" },
   { href: "/manage", label: "Manage" },
 ];
-
-function NavLink({ item }: { item: NavItem }) {
-  return (
-    <Link href={item.href} className="nav-link" activeMatch="prefix">
-      {item.label}
-    </Link>
-  );
-}
 
 export function Nav({ userName, children }: { userName?: string; children?: ReactNode }) {
   const router = useRouter();
@@ -31,12 +22,16 @@ export function Nav({ userName, children }: { userName?: string; children?: Reac
     <header className="topbar">
       <div className="topbar-inner">
         <Link href="/" className="brand" reloadDocument>
-          <Sprout className="brand-mark" />
           Thinker
+          <span className="brand-dot" aria-hidden="true">
+            .
+          </span>
         </Link>
         <nav className="nav-tabs" aria-label="Main">
           {ITEMS.map((item) => (
-            <NavLink key={item.href} item={item} />
+            <Link key={item.href} href={item.href} className="nav-link" activeMatch="prefix">
+              {item.label}
+            </Link>
           ))}
         </nav>
         <div className="topbar-user">

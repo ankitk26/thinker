@@ -8,5 +8,7 @@ overrides:
 permissions:
   "@cloudflare/oxlint-config":
     skills: true
+  "@ui-sdk/core":
+    skills: true
   void:
     skills: true

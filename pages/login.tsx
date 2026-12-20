@@ -1,9 +1,19 @@
 import { useRouter } from "@void/react";
 import { useState } from "react";
 import { auth } from "void/client";
+import { Eye, EyeSlash } from "@phosphor-icons/react";
+import { Field, FieldLabel } from "@ui-sdk/react/field";
+import { Input } from "@ui-sdk/react/input";
+import {
+  PasswordInput,
+  PasswordInputControl,
+  PasswordInputToggle,
+} from "@ui-sdk/react/password-input";
 import { localDay } from "../src/lib/days";
-import { Sprout } from "../src/components/sprout";
+import { AppOverlays } from "../src/components/app-overlays";
 import "./style.css";
+
+type AuthError = { message?: unknown; code?: unknown; status?: unknown };
 
 export default function LoginPage() {
   const router = useRouter();
@@ -23,7 +33,6 @@ export default function LoginPage() {
         mode === "signin"
           ? await auth.signIn.email({ email, password })
           : await auth.signUp.email({ email, password, name: name || email.split("@")[0] });
-      // Better Auth's client resolves with { error } instead of throwing.
       const failure = (result as { error?: AuthError | null } | undefined)?.error;
       if (failure) {
         setError(friendly(failure));
@@ -39,15 +48,26 @@ export default function LoginPage() {
 
   return (
     <div className="app-shell login-shell">
+      <AppOverlays />
       <main className="login-body">
-        <div className="login-card">
+        <section className="login-hero" aria-hidden="true">
+          <p className="login-brand">
+            Thinker<span className="brand-dot">.</span>
+          </p>
+          <p className="login-line">
+            Every puzzle you play,
+            <br />
+            one honest log.
+          </p>
+        </section>
+
+        <section className="login-card">
           <p className="login-kicker">{localDay()}</p>
-          <h1 className="login-title">
-            <Sprout className="brand-mark" /> Thinker
-          </h1>
+          <h1 className="login-title">{mode === "signin" ? "Welcome back" : "Start your log"}</h1>
           <p className="login-sub">
-            Your daily puzzle log. Keep every game you play in one place — and stamp each one when
-            it&apos;s done.
+            {mode === "signin"
+              ? "Sign in to keep your streak honest."
+              : "An account for your daily puzzles. No feed, no noise — just your log."}
           </p>
 
           <div className="mode-tabs" role="tablist">
@@ -78,19 +98,19 @@ export default function LoginPage() {
             }}
           >
             {mode === "signup" ? (
-              <label>
-                <span>Name</span>
-                <input
+              <Field>
+                <FieldLabel>Name</FieldLabel>
+                <Input
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   autoComplete="name"
                   placeholder="Ada"
                 />
-              </label>
+              </Field>
             ) : null}
-            <label>
-              <span>Email</span>
-              <input
+            <Field>
+              <FieldLabel>Email</FieldLabel>
+              <Input
                 type="email"
                 required
                 value={email}
@@ -98,19 +118,21 @@ export default function LoginPage() {
                 autoComplete="email"
                 placeholder="you@example.com"
               />
-            </label>
-            <label>
-              <span>Password</span>
-              <input
-                type="password"
-                required
-                minLength={8}
+            </Field>
+            <Field>
+              <FieldLabel>Password</FieldLabel>
+              <PasswordInput
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                required
                 autoComplete={mode === "signin" ? "current-password" : "new-password"}
-                placeholder="At least 8 characters"
-              />
-            </label>
+                onValueChange={(value) => setPassword(value)}
+              >
+                <PasswordInputControl placeholder="At least 8 characters" />
+                <PasswordInputToggle className="password-toggle" aria-label="Show password">
+                  {(state) => (state.visible ? <EyeSlash size={14} /> : <Eye size={14} />)}
+                </PasswordInputToggle>
+              </PasswordInput>
+            </Field>
 
             {error ? (
               <p className="form-alert" role="alert">
@@ -118,19 +140,16 @@ export default function LoginPage() {
               </p>
             ) : null}
 
-            <button type="submit" className="btn btn-primary btn-block" disabled={pending}>
+            <button type="submit" className="btn btn-block" data-variant="solid" disabled={pending}>
               {pending ? "One moment…" : mode === "signin" ? "Sign in" : "Create account"}
             </button>
           </form>
-        </div>
+        </section>
       </main>
     </div>
   );
 }
 
-type AuthError = { message?: unknown; code?: unknown; status?: unknown };
-
-/** Turns Better Auth's raw error payloads into sentences people can act on. */
 function friendly(error: AuthError): string {
   const message = typeof error.message === "string" ? error.message : "";
   const code = typeof error.code === "string" ? error.code : "";

@@ -1,3 +1,37 @@
+const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+const WEEKDAYS_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+const MONTHS_SHORT = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
+
+const MONTHS_LONG = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
 /** Local-time date key, e.g. "2026-12-20". */
 export function localDay(date: Date = new Date()): string {
   const year = date.getFullYear();
@@ -14,28 +48,20 @@ export function shiftDay(day: string, deltaDays: number): string {
   return localDay(date);
 }
 
-/** "2026-12-20" → "Sat, Dec 20". */
+/** "2026-12-20" → "Sun, Dec 20" — locale-independent, same on server and client. */
 export function prettyDay(day: string): string {
   const [y, m, d] = day.split("-").map(Number);
   const date = new Date(y, (m ?? 1) - 1, d);
-  return date.toLocaleDateString(undefined, {
-    weekday: "short",
-    month: "short",
-    day: "numeric",
-  });
+  return `${WEEKDAYS_SHORT[date.getDay()]}, ${MONTHS_SHORT[date.getMonth()]} ${date.getDate()}`;
 }
 
-export function isToday(day: string): boolean {
-  return day === localDay();
+/** "2026-12-20" → "Sunday" — locale-independent. */
+export function weekdayName(day: string): string {
+  const [y, m, d] = day.split("-").map(Number);
+  return WEEKDAYS[new Date(y, (m ?? 1) - 1, d).getDay()];
 }
 
-/** "Today" / "Yesterday" / pretty date. */
-export function dayLabel(day: string): string {
-  if (isToday(day)) {
-    return "Today";
-  }
-  if (day === shiftDay(localDay(), -1)) {
-    return "Yesterday";
-  }
-  return prettyDay(day);
+/** Date → "Sunday, December 20" — locale-independent. */
+export function longDate(date: Date): string {
+  return `${WEEKDAYS[date.getDay()]}, ${MONTHS_LONG[date.getMonth()]} ${date.getDate()}`;
 }

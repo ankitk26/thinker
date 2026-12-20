@@ -1,5 +1,6 @@
 # pnpm
 /migrate-oxlint-config
 /migrate-vite-cloudflare-to-void
+/ui-sdk
 /void
 # pnpm end

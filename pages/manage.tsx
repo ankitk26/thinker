@@ -1,321 +1,161 @@
 import { Link, useRouter } from "@void/react";
 import { useState } from "react";
 import { fetch } from "void/client";
+import {
+  Dialog,
+  DialogBackdrop,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from "@ui-sdk/react/dialog";
+import { Field, FieldLabel } from "@ui-sdk/react/field";
+import { Input } from "@ui-sdk/react/input";
 import type { Props } from "./manage.server";
 import { Nav } from "../src/components/nav";
-import { SproutPot } from "../src/components/sprout";
+import { AppOverlays } from "../src/components/app-overlays";
+import { confirm, toaster } from "../src/components/overlays";
 import "./style.css";
 
-export default function ManagePage({ user, sites, games }: Props) {
-  const router = useRouter();
-  const [siteName, setSiteName] = useState("");
-  const [siteUrl, setSiteUrl] = useState("");
-  const [siteError, setSiteError] = useState<string | null>(null);
+type GameRow = Props["games"][number];
 
-  const [gameDrafts, setGameDrafts] = useState<Record<string, { name: string; url: string }>>({});
-  const [gameErrors, setGameErrors] = useState<Record<string, string | null>>({});
+export default function ManagePage({ user, games }: Props) {
+  const router = useRouter();
+  const [gameName, setGameName] = useState("");
+  const [gameUrl, setGameUrl] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
 
-  function draftFor(siteId: string) {
-    return gameDrafts[siteId] ?? { name: "", url: "" };
-  }
-
-  function setDraft(siteId: string, patch: Partial<{ name: string; url: string }>) {
-    setGameDrafts((d) => ({ ...d, [siteId]: { ...draftFor(siteId), ...patch } }));
-  }
-
-  async function run(key: string, work: () => Promise<void>, onError: (m: string) => void) {
+  async function run(key: string, work: () => Promise<void>, success: string) {
     setBusy(key);
     try {
       await work();
       await router.refresh();
-    } catch (error) {
-      onError(error instanceof Error && error.message ? error.message : "Something went wrong.");
+      toaster.success(success);
+    } catch {
+      toaster.error("That didn't work. Try again.");
     } finally {
       setBusy(null);
     }
   }
 
-  async function addSite(event: React.FormEvent) {
+  async function addGame(event: React.FormEvent) {
     event.preventDefault();
-    if (!siteName.trim()) {
+    if (!gameName.trim()) {
       return;
     }
+    const name = gameName.trim();
+    const url = gameUrl.trim();
     await run(
-      "site",
-      async () => {
-        await fetch("/api/sites", {
-          method: "POST",
-          body: { name: siteName.trim(), url: siteUrl.trim() || undefined },
-        });
-      },
-      setSiteError,
-    );
-    setSiteName("");
-    setSiteUrl("");
-  }
-
-  async function addGame(siteId: string, event: React.FormEvent) {
-    event.preventDefault();
-    const draft = draftFor(siteId);
-    if (!draft.name.trim()) {
-      return;
-    }
-    await run(
-      `game:${siteId}`,
+      "game",
       async () => {
         await fetch("/api/games", {
           method: "POST",
-          body: {
-            siteId,
-            name: draft.name.trim(),
-            url: draft.url.trim() || undefined,
-          },
+          body: { name, url: url || undefined },
         });
       },
-      (m) => setGameErrors((e) => ({ ...e, [siteId]: m })),
+      `${name} is in your games.`,
     );
-    setGameErrors((e) => ({ ...e, [siteId]: null }));
-    setDraft(siteId, { name: "", url: "" });
+    setGameName("");
+    setGameUrl("");
   }
-
-  function renameSite(id: string, current: string) {
-    const name = prompt("Rename site", current);
-    if (name === null || !name.trim() || name.trim() === current) {
+  async function deleteGame(game: GameRow) {
+    const ok = await confirm({
+      title: `Delete ${game.name}?`,
+      description: "Its play history goes with it. This can't be undone.",
+      confirmLabel: "Delete",
+      cancelLabel: "Cancel",
+    });
+    if (!ok) {
       return;
     }
-    void run(
-      `site:${id}`,
-      async () => {
-        await fetch(`/api/sites/[id]`, {
-          params: { id },
-          method: "PATCH",
-          body: { name: name.trim() },
-        });
-      },
-      () => {},
-    );
-  }
-
-  function deleteSite(site: { id: string; name: string; url: string | null }) {
-    const count = games.filter((g) => g.siteId === site.id).length;
-    const message = count
-      ? `Delete "${site.name}" and its ${count} game${count === 1 ? "" : "s"}? This also removes their history.`
-      : `Delete "${site.name}"?`;
-    if (!confirm(message)) {
-      return;
-    }
-    void run(
-      `site:${site.id}`,
-      async () => {
-        await fetch(`/api/sites/[id]`, { params: { id: site.id }, method: "DELETE" });
-      },
-      () => {},
-    );
-  }
-
-  function renameGame(id: string, current: string) {
-    const name = prompt("Rename game", current);
-    if (name === null || !name.trim() || name.trim() === current) {
-      return;
-    }
-    void run(
-      `game:${id}`,
-      async () => {
-        await fetch(`/api/games/[id]`, {
-          params: { id },
-          method: "PATCH",
-          body: { name: name.trim() },
-        });
-      },
-      () => {},
-    );
-  }
-
-  function setGameUrl(id: string, current: string | null) {
-    const url = prompt("Link to the game (opens in a new tab)", current ?? "");
-    if (url === null) {
-      return;
-    }
-    void run(
-      `game:${id}`,
-      async () => {
-        await fetch(`/api/games/[id]`, {
-          params: { id },
-          method: "PATCH",
-          body: { url: url.trim() },
-        });
-      },
-      () => {},
-    );
-  }
-
-  function deleteGame(game: { id: string; name: string }) {
-    if (!confirm(`Delete "${game.name}" and its play history?`)) {
-      return;
-    }
-    void run(
+    await run(
       `game:${game.id}`,
       async () => {
         await fetch(`/api/games/[id]`, { params: { id: game.id }, method: "DELETE" });
       },
-      () => {},
+      `${game.name} is deleted.`,
     );
   }
 
   return (
     <div className="app-shell">
-      <Nav userName={user.name}>
-        <div className="page-head">
-          <div>
-            <h1 className="page-title">Manage games</h1>
-            <p className="page-sub">Your sites and the games on each one.</p>
-          </div>
-        </div>
-      </Nav>
+      <AppOverlays />
+      <Nav userName={user.name} />
 
       <main className="page-body">
+        <section className="hero">
+          <h1 className="hero-title">Manage games</h1>
+        </section>
+
         <form
-          className="card add-site-card"
+          className="panel add-site-panel"
           onSubmit={(event) => {
-            void addSite(event);
+            void addGame(event);
           }}
         >
-          <h2 className="card-title">Add a website</h2>
           <div className="add-site-fields">
-            <input
-              value={siteName}
-              onChange={(e) => setSiteName(e.target.value)}
-              placeholder="Site name — e.g. New York Times Games"
-              required
-              maxLength={80}
-            />
-            <input
-              value={siteUrl}
-              onChange={(e) => setSiteUrl(e.target.value)}
-              placeholder="Link (optional) — e.g. https://nytimes.com/games"
-              type="url"
-              maxLength={300}
-            />
-            <button type="submit" className="btn btn-primary" disabled={busy === "site"}>
-              {busy === "site" ? "Adding…" : "Add site"}
+            <Field>
+              <FieldLabel>Game name</FieldLabel>
+              <Input
+                value={gameName}
+                onChange={(e) => setGameName(e.target.value)}
+                placeholder="Wordle"
+                required
+                maxLength={80}
+              />
+            </Field>
+            <Field>
+              <FieldLabel>Link</FieldLabel>
+              <Input
+                value={gameUrl}
+                onChange={(e) => setGameUrl(e.target.value)}
+                placeholder="https://nytimes.com/games/wordle"
+                type="url"
+                maxLength={300}
+              />
+            </Field>
+            <button
+              type="submit"
+              className="btn add-site-btn"
+              data-variant="solid"
+              disabled={busy === "game"}
+            >
+              {busy === "game" ? "Adding…" : "Add game"}
             </button>
           </div>
-          {siteError ? (
-            <p className="form-alert" role="alert">
-              {siteError}
-            </p>
-          ) : null}
         </form>
 
-        {sites.length === 0 ? (
-          <section className="card empty-card">
-            <SproutPot className="sprout-ill" />
-            <h2>No sites yet</h2>
-            <p>Add your first game website above.</p>
+        {games.length === 0 ? (
+          <section className="panel empty-panel">
+            <h2 className="panel-title">No games yet</h2>
+            <p className="panel-text">Add your first game above.</p>
           </section>
         ) : (
-          <div className="site-list">
-            {sites.map((site) => {
-              const siteGames = games.filter((g) => g.siteId === site.id);
-              const draft = draftFor(site.id);
-              return (
-                <section className="card site-card" key={site.id}>
-                  <header className="site-head">
-                    <h2 className="site-name">{site.name}</h2>
-                    <div className="site-tools">
-                      <button
-                        type="button"
-                        className="btn btn-ghost btn-tiny"
-                        onClick={() => renameSite(site.id, site.name)}
-                      >
-                        Rename
-                      </button>
-                      <button
-                        type="button"
-                        className="btn btn-ghost btn-tiny btn-danger"
-                        onClick={() => deleteSite(site)}
-                      >
-                        Delete
-                      </button>
-                    </div>
-                  </header>
-
-                  {siteGames.length === 0 ? (
-                    <p className="site-empty">No games yet — add the first one below.</p>
-                  ) : (
-                    <ul className="manage-game-list">
-                      {siteGames.map((game) => (
-                        <li className="manage-game-row" key={game.id}>
-                          <span className="game-name">{game.name}</span>
-                          <span className="manage-game-url" title={game.url ?? ""}>
-                            {game.url ?? "no link"}
-                          </span>
-                          <div className="site-tools">
-                            <button
-                              type="button"
-                              className="btn btn-ghost btn-tiny"
-                              onClick={() => renameGame(game.id, game.name)}
-                            >
-                              Rename
-                            </button>
-                            <button
-                              type="button"
-                              className="btn btn-ghost btn-tiny"
-                              onClick={() => setGameUrl(game.id, game.url)}
-                            >
-                              {game.url ? "Edit link" : "Add link"}
-                            </button>
-                            <button
-                              type="button"
-                              className="btn btn-ghost btn-tiny btn-danger"
-                              onClick={() => deleteGame(game)}
-                            >
-                              ✕
-                            </button>
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-
-                  <form
-                    className="add-game-form"
-                    onSubmit={(event) => {
-                      void addGame(site.id, event);
-                    }}
-                  >
-                    <input
-                      value={draft.name}
-                      onChange={(e) => setDraft(site.id, { name: e.target.value })}
-                      placeholder="Game name — e.g. Wordle"
-                      required
-                      maxLength={80}
-                    />
-                    <input
-                      value={draft.url}
-                      onChange={(e) => setDraft(site.id, { url: e.target.value })}
-                      placeholder="Link to the game (optional)"
-                      type="url"
-                      maxLength={300}
-                    />
+          <section className="panel game-list-panel">
+            <ul className="manage-game-list">
+              {games.map((game) => (
+                <li className="manage-game-row" key={game.id}>
+                  <span className="game-name">{game.name}</span>
+                  <span className="manage-game-url" title={game.url ?? ""}>
+                    {game.url ?? "no link"}
+                  </span>
+                  <div className="site-tools">
+                    <GameDialog game={game} />
                     <button
-                      type="submit"
-                      className="btn btn-small"
-                      disabled={busy === `game:${site.id}`}
+                      type="button"
+                      className="btn btn-ghost btn-tiny"
+                      onClick={() => {
+                        void deleteGame(game);
+                      }}
                     >
-                      {busy === `game:${site.id}` ? "Adding…" : "Add game"}
+                      Delete
                     </button>
-                  </form>
-                  {gameErrors[site.id] ? (
-                    <p className="form-alert" role="alert">
-                      {gameErrors[site.id]}
-                    </p>
-                  ) : null}
-                </section>
-              );
-            })}
-          </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
 
         <p className="page-foot">
@@ -323,5 +163,62 @@ export default function ManagePage({ user, sites, games }: Props) {
         </p>
       </main>
     </div>
+  );
+}
+
+function GameDialog({ game }: { game: GameRow }) {
+  const router = useRouter();
+  const [name, setName] = useState(game.name);
+  const [url, setUrl] = useState(game.url ?? "");
+
+  return (
+    <Dialog>
+      <DialogTrigger className="btn btn-ghost btn-tiny" aria-label={`Edit ${game.name}`}>
+        Edit
+      </DialogTrigger>
+      <DialogBackdrop />
+      <DialogContent className="app-dialog">
+        <div className="dialog-stack">
+          <DialogTitle>Edit game</DialogTitle>
+          <DialogDescription>Rename it or point at the right page.</DialogDescription>
+        </div>
+        <div className="dialog-stack">
+          <Field>
+            <FieldLabel>Name</FieldLabel>
+            <Input value={name} onChange={(e) => setName(e.target.value)} maxLength={80} />
+          </Field>
+          <Field>
+            <FieldLabel>Link</FieldLabel>
+            <Input
+              value={url}
+              onChange={(e) => setUrl(e.target.value)}
+              type="url"
+              maxLength={300}
+            />
+          </Field>
+        </div>
+        <div className="dialog-row">
+          <DialogClose>Cancel</DialogClose>
+          <DialogClose
+            data-variant="solid"
+            action={async () => {
+              if (!name.trim()) {
+                toaster.error("Name can't be empty");
+                throw new Error("Name is required");
+              }
+              await fetch(`/api/games/[id]`, {
+                params: { id: game.id },
+                method: "PATCH",
+                body: { name: name.trim(), url: url.trim() },
+              });
+              await router.refresh();
+              toaster.success("Saved.");
+            }}
+          >
+            Save changes
+          </DialogClose>
+        </div>
+      </DialogContent>
+    </Dialog>
   );
 }

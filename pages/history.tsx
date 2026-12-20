@@ -1,11 +1,19 @@
 import { Link, useRouter } from "@void/react";
 import { useMemo, useState } from "react";
 import { fetch } from "void/client";
+import {
+  SegmentedControl,
+  SegmentedControlIndicator,
+  SegmentedControlItem,
+} from "@ui-sdk/react/segmented-control";
 import type { Props } from "./history.server";
 import { Nav } from "../src/components/nav";
-import { SproutPot } from "../src/components/sprout";
-import { dayLabel, localDay, prettyDay } from "../src/lib/days";
+import { AppOverlays } from "../src/components/app-overlays";
+import { toaster } from "../src/components/overlays";
+import { localDay, prettyDay, weekdayName } from "../src/lib/days";
 import "./style.css";
+
+type PlayStatus = "completed" | "played" | null;
 
 export default function HistoryPage({ user, sites, games, plays }: Props) {
   const router = useRouter();
@@ -33,12 +41,14 @@ export default function HistoryPage({ user, sites, games, plays }: Props) {
   const ninetyDaysAgo = shift(localDay(), -89);
   const recentDays = days.filter(([day]) => day >= ninetyDaysAgo);
 
-  async function setStatus(gameId: string, day: string, status: "completed" | "played" | null) {
+  async function setStatus(gameId: string, day: string, status: PlayStatus) {
     const key = `${gameId}:${day}`;
     setRevising(key);
     try {
       await fetch("/api/plays", { method: "PUT", body: { gameId, day, status } });
       await router.refresh();
+    } catch {
+      toaster.error("Couldn't update that entry");
     } finally {
       setRevising(null);
     }
@@ -46,127 +56,123 @@ export default function HistoryPage({ user, sites, games, plays }: Props) {
 
   return (
     <div className="app-shell">
-      <Nav userName={user.name}>
-        <div className="page-head">
-          <div>
-            <h1 className="page-title">History</h1>
-            <p className="page-sub">Every game you&apos;ve stamped, day by day.</p>
-          </div>
-          <div className="head-stats">
-            <div className="stat-blob stat-streak" title="Days in a row with at least one game">
-              <span className="stat-num">{currentStreak}</span>
-              <span className="stat-label">current streak</span>
-            </div>
-            <div className="stat-blob" title="Your best run">
-              <span className="stat-num">{longestStreak}</span>
-              <span className="stat-label">best streak</span>
-            </div>
-            <div className="stat-blob" title="Games marked as solved, all time">
-              <span className="stat-num">{solvedTotal}</span>
-              <span className="stat-label">solved</span>
-            </div>
-            <div className="stat-blob" title="Days with at least one game">
-              <span className="stat-num">{activeDays}</span>
-              <span className="stat-label">active days</span>
-            </div>
-          </div>
-        </div>
-      </Nav>
+      <AppOverlays />
+      <Nav userName={user.name} />
 
       <main className="page-body">
+        <section className="hero">
+          <h1 className="hero-title">History</h1>
+          <div className="hero-stats">
+            <div className="hero-stat">
+              <span className="hero-stat-num accent">{currentStreak}</span>
+              <span className="hero-stat-label">current streak</span>
+            </div>
+            <div className="hero-stat">
+              <span className="hero-stat-num">{longestStreak}</span>
+              <span className="hero-stat-label">best streak</span>
+            </div>
+            <div className="hero-stat">
+              <span className="hero-stat-num">{solvedTotal}</span>
+              <span className="hero-stat-label">solved</span>
+            </div>
+            <div className="hero-stat">
+              <span className="hero-stat-num">{activeDays}</span>
+              <span className="hero-stat-label">active days</span>
+            </div>
+          </div>
+        </section>
+
         {plays.length === 0 ? (
-          <section className="card empty-card">
-            <SproutPot className="sprout-ill" />
-            <h2>Nothing logged yet</h2>
-            <p>
-              Once you start stamping games on <Link href="/">Today</Link>, your play history will
-              show up here.
+          <section className="panel empty-panel">
+            <h2 className="panel-title">Nothing logged yet</h2>
+            <p className="panel-text">
+              Once you start marking games on <Link href="/">Today</Link>, your play history shows
+              up here.
             </p>
           </section>
         ) : recentDays.length === 0 ? (
-          <section className="card empty-card">
-            <h2>Older plays only</h2>
-            <p>Your last 90 days are quiet — older entries exist but aren&apos;t shown.</p>
+          <section className="panel empty-panel">
+            <h2 className="panel-title">Older plays only</h2>
+            <p className="panel-text">
+              Your last 90 days are quiet — older entries exist but aren&apos;t shown.
+            </p>
           </section>
         ) : (
           <div className="history-list">
-            {recentDays.map(([day, dayPlays]) => (
-              <section className="card day-card" key={day}>
-                <header className="day-head">
-                  <h2 className={day === localDay() ? "day-name is-today" : "day-name"}>
-                    {dayLabel(day)}
-                  </h2>
-                  <span className="day-date">{prettyDay(day)}</span>
-                  <div className="day-tally">
-                    <span className="tally tally-solved">
-                      {dayPlays.filter((p) => p.status === "completed").length} solved
-                    </span>
-                    <span className="tally tally-played">
-                      {dayPlays.filter((p) => p.status === "played").length} played
-                    </span>
+            {recentDays.map(([day, dayPlays]) => {
+              const [y, m, d] = day.split("-").map(Number);
+              const date = new Date(y, (m ?? 1) - 1, d);
+              const dayOfMonth = date.getDate();
+              const weekday = weekdayName(day);
+              return (
+                <section className="day-panel" key={day}>
+                  <div className="day-rail" aria-hidden="true">
+                    <span className="day-numeral">{dayOfMonth}</span>
+                    <span className="day-rail-label">{day === localDay() ? "Today" : weekday}</span>
                   </div>
-                </header>
-                <ul className="day-games">
-                  {dayPlays.map((play) => {
-                    const game = gameById.get(play.gameId);
-                    const site = game ? siteById.get(game.siteId) : undefined;
-                    const key = `${play.gameId}:${play.day}`;
-                    return (
-                      <li className="history-row" key={play.id}>
-                        <span className="history-game">
-                          {game?.url ? (
-                            <a href={game.url} target="_blank" rel="noreferrer">
-                              {game?.name ?? "Deleted game"}
-                              <span className="ext-arrow" aria-hidden="true">
-                                ↗
+                  <div className="day-body">
+                    <header className="day-meta">
+                      <span className="day-date">{prettyDay(day)}</span>
+                      <span className="day-tally">
+                        {dayPlays.filter((p) => p.status === "completed").length} solved ·{" "}
+                        {dayPlays.filter((p) => p.status === "played").length} played
+                      </span>
+                    </header>
+                    <ul className="day-games">
+                      {dayPlays.map((play) => {
+                        const game = gameById.get(play.gameId);
+                        const site = game ? siteById.get(game.siteId) : undefined;
+                        const gameName = game?.name ?? "Removed game";
+                        return (
+                          <li className="history-row" key={play.id}>
+                            <span className="history-game">
+                              {game?.url ? (
+                                <a href={game.url} target="_blank" rel="noreferrer">
+                                  {gameName}
+                                </a>
+                              ) : (
+                                gameName
+                              )}
+                            </span>
+                            <span className="history-site">
+                              {site && site.name !== "Other" ? site.name : ""}
+                            </span>
+                            <SegmentedControl
+                              className="history-segment"
+                              aria-label={`Mark ${gameName} on ${prettyDay(day)}`}
+                              value={
+                                play.status === "completed" ? "solved" : (play.status ?? "none")
+                              }
+                              onValueChange={(next) => {
+                                void setStatus(
+                                  play.gameId,
+                                  play.day,
+                                  next === "solved"
+                                    ? "completed"
+                                    : next === "played"
+                                      ? "played"
+                                      : null,
+                                );
+                              }}
+                            >
+                              <SegmentedControlIndicator />
+                              <SegmentedControlItem value="solved">Solved</SegmentedControlItem>
+                              <SegmentedControlItem value="played">Played</SegmentedControlItem>
+                              <SegmentedControlItem value="none">Clear</SegmentedControlItem>
+                            </SegmentedControl>
+                            {revising === `${play.gameId}:${play.day}` ? (
+                              <span className="row-pending" role="status">
+                                Saving…
                               </span>
-                            </a>
-                          ) : (
-                            (game?.name ?? "Deleted game")
-                          )}
-                        </span>
-                        <span className="history-site">{site?.name}</span>
-                        <div className="history-actions">
-                          <span
-                            className={`status-tag tag-${play.status === "played" ? "played" : "completed"}`}
-                          >
-                            {play.status === "completed" ? "Solved" : "Played"}
-                          </span>
-                          <button
-                            type="button"
-                            className="btn btn-ghost btn-tiny"
-                            disabled={revising === key}
-                            onClick={() => {
-                              void setStatus(
-                                play.gameId,
-                                play.day,
-                                play.status === "completed" ? "played" : "completed",
-                              );
-                            }}
-                            title={
-                              play.status === "completed" ? "Change to played" : "Change to solved"
-                            }
-                          >
-                            {play.status === "completed" ? "→ played" : "→ solved"}
-                          </button>
-                          <button
-                            type="button"
-                            className="btn btn-ghost btn-tiny btn-danger"
-                            disabled={revising === key}
-                            onClick={() => {
-                              void setStatus(play.gameId, play.day, null);
-                            }}
-                            title="Remove this entry"
-                          >
-                            ✕
-                          </button>
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
-            ))}
+                            ) : null}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                </section>
+              );
+            })}
           </div>
         )}
       </main>
