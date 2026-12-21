@@ -15,7 +15,12 @@ export function GameCard({
   onAdd: (game: CatalogGame) => Promise<void>;
 }) {
   const iconUrl = game.icon ?? "";
-  const iconLink = /^https?:\/\//i.test(iconUrl) || iconUrl.startsWith("/");
+
+  // Reject protocol-relative URLs ("//host/x.svg"), which would inherit the
+  // page scheme and can point anywhere.
+  const iconLink =
+    /^https?:\/\//i.test(iconUrl) || (iconUrl.startsWith("/") && !iconUrl.startsWith("//"));
+
   const live = game.inLibrary && !game.deleted;
 
   return (

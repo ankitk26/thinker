@@ -30,10 +30,15 @@ export default defineConfig({
       ],
     },
   },
-  // Strict nonce-based CSP on every page Void renders. Starts in
-  // report-only mode: run void dev, click through, then remove reportOnly
-  // once the logs stop showing violations. See guide/pages-routing/csp.
-  csp: { reportOnly: true },
+  // Strict nonce-based CSP on every page Void renders, in enforcing mode.
+  // img-src adds https: because Discover renders game icons from ~110
+  // external catalog hosts that grow with the seed catalog.
+  // See guide/pages-routing/csp.
+  csp: {
+    directives: {
+      imgSrc: ["'self'", "data:", "blob:", "https:"],
+    },
+  },
   cloudflare: {
     account_id: "111fb96a1edafc0fbf78a757ae7911e3",
   },
