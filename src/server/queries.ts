@@ -259,6 +259,7 @@ export async function loadDiscoverData(c: RequestContext) {
       url: catalogGames.url,
       description: catalogGames.description,
       icon: catalogGames.icon,
+      category: catalogGames.category,
       libraryId: games.id,
       libraryDeletedAt: games.deletedAt,
     })
@@ -274,6 +275,7 @@ export async function loadDiscoverData(c: RequestContext) {
       url: row.url,
       description: row.description,
       icon: row.icon,
+      category: row.category,
       inLibrary: row.libraryId !== null,
       deleted: row.libraryDeletedAt !== null,
     })),

@@ -16,6 +16,8 @@ export const catalogGames = sqliteTable(
     description: text("description"),
     /** Link to the game's SVG icon, rendered on Discover. */
     icon: text("icon"),
+    /** Broad bucket shown as filter chips on Discover (word, geography, …). */
+    category: text("category"),
     /** Set for the seeded, pre-built games listed on Discover. */
     curated: integer("curated", { mode: "boolean" }).notNull().default(false),
     createdAt: text("created_at")

@@ -1,6 +1,5 @@
 import { Link } from "@void/react";
 import { cn } from "cn";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import { GameLink } from "../components/ui/game-link";
@@ -89,9 +88,6 @@ export default function StatsPage({ games, plays }: Props) {
     <main className="mx-auto w-full max-w-6xl px-4 pb-16">
       <section className="flex flex-wrap items-baseline justify-between gap-2 pb-6 pt-8 sm:pt-10">
         <h1 className="font-heading text-3xl font-bold uppercase tracking-tight">Stats</h1>
-        <Button variant="ghost" size="sm" render={<Link href="/" prefetch="hover" />}>
-          Back to puzzle log
-        </Button>
       </section>
 
       <p className="mb-4 text-xs text-muted-foreground">
