@@ -392,7 +392,7 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                       {monthLabel(selectedMonth)} daily game results
                     </caption>
                     <colgroup>
-                      <col className="w-32 sm:w-40" />
+                      <col className="w-40 sm:w-56" />
                       {days.map((day) => (
                         <col key={day} className={day === editingDay ? "w-14" : undefined} />
                       ))}
@@ -477,10 +477,12 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                                   url={game.url}
                                   className="inline-flex max-w-full items-center rounded-sm transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
                                 >
-                                  <span className="truncate">{game.name}</span>
+                                  <span className="line-clamp-2">{game.name}</span>
                                 </GameLink>
                               ) : (
-                                <span className="block truncate">{game.name}</span>
+                                <span className="block line-clamp-2" title={game.name}>
+                                  {game.name}
+                                </span>
                               )}
                             </th>
                             {days.map((day) => {
