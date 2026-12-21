@@ -2,7 +2,15 @@ import { Link } from "@void/react";
 import { fetch } from "void/client";
 import { useState } from "react";
 import { z } from "zod";
-import { GameController, MagnifyingGlass, X } from "@phosphor-icons/react";
+import {
+  ArrowUpRight,
+  Check,
+  CircleNotch,
+  GameController,
+  MagnifyingGlass,
+  Plus,
+  X,
+} from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
@@ -122,11 +130,11 @@ export default function DiscoverPage({ games }: Props) {
               <Card key={game.id}>
                 <CardContent className="flex flex-1 flex-col gap-4">
                   <div className="flex items-start gap-3">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-muted text-foreground">
+                    <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-muted text-foreground">
                       {iconLink ? (
-                        <img src={game.icon ?? undefined} alt="" className="size-6 rounded-md" />
+                        <img src={game.icon ?? undefined} alt="" className="size-8 rounded-md" />
                       ) : (
-                        <GameController className="size-5" aria-hidden="true" />
+                        <GameController className="size-6" aria-hidden="true" />
                       )}
                     </span>
                     <div className="min-w-0">
@@ -138,7 +146,7 @@ export default function DiscoverPage({ games }: Props) {
                   </div>
                   <div className="mt-auto flex items-center gap-2">
                     <Button
-                      size="sm"
+                      size="icon"
                       variant={live ? "outline" : "default"}
                       disabled={live || pendingId === game.id}
                       aria-label={
@@ -146,23 +154,34 @@ export default function DiscoverPage({ games }: Props) {
                           ? `${game.name} is in your library`
                           : `Add ${game.name} to your library`
                       }
+                      title={
+                        live
+                          ? "In your library"
+                          : pendingId === game.id
+                            ? "Adding…"
+                            : "Add to library"
+                      }
                       onClick={() => {
                         void addGame(game);
                       }}
                     >
-                      {live
-                        ? "In your library"
-                        : pendingId === game.id
-                          ? "Adding…"
-                          : "Add to library"}
+                      {live ? (
+                        <Check aria-hidden="true" />
+                      ) : pendingId === game.id ? (
+                        <CircleNotch className="animate-spin" aria-hidden="true" />
+                      ) : (
+                        <Plus aria-hidden="true" />
+                      )}
                     </Button>
                     {game.url && (
                       <Button
-                        size="sm"
+                        size="icon"
                         variant="ghost"
+                        aria-label={`Open ${game.name}`}
+                        title="Open game"
                         render={<a href={game.url} target="_blank" rel="noreferrer" />}
                       >
-                        Open game
+                        <ArrowUpRight aria-hidden="true" />
                       </Button>
                     )}
                   </div>
