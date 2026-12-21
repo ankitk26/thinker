@@ -2,10 +2,11 @@ import { Link } from "@void/react";
 import { fetch } from "void/client";
 import { useState } from "react";
 import { z } from "zod";
-import { GameController } from "@phosphor-icons/react";
+import { GameController, MagnifyingGlass, X } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
+import { Input } from "@/components/ui/input";
 import type { Props } from "./discover.server";
 
 type CatalogGame = Props["games"][number];
@@ -16,8 +17,19 @@ const fetchErrorSchema = z.object({
 
 export default function DiscoverPage({ games }: Props) {
   const [rows, setRows] = useState(games);
+  const [query, setQuery] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pendingId, setPendingId] = useState<string | null>(null);
+
+  const needle = query.trim().toLowerCase();
+
+  const visible = needle
+    ? rows.filter(
+        (game) =>
+          game.name.toLowerCase().includes(needle) ||
+          (game.description ?? "").toLowerCase().includes(needle),
+      )
+    : rows;
 
   async function addGame(game: CatalogGame) {
     setPendingId(game.id);
@@ -59,6 +71,32 @@ export default function DiscoverPage({ games }: Props) {
         </p>
       )}
 
+      <div className="relative mb-4 max-w-sm">
+        <MagnifyingGlass
+          className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+          aria-hidden="true"
+        />
+        <Input
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Search games…"
+          aria-label="Search games"
+          className="pl-8 pr-8 [&::-webkit-search-cancel-button]:hidden"
+        />
+        {query && (
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            aria-label="Clear search"
+            className="absolute right-1 top-1/2 -translate-y-1/2"
+            onClick={() => setQuery("")}
+          >
+            <X className="size-4" aria-hidden="true" />
+          </Button>
+        )}
+      </div>
+
       {rows.length === 0 ? (
         <Empty className="rounded-xl border border-border px-6 py-14">
           <EmptyHeader>
@@ -66,9 +104,16 @@ export default function DiscoverPage({ games }: Props) {
             <EmptyDescription>Check back soon for more games.</EmptyDescription>
           </EmptyHeader>
         </Empty>
+      ) : visible.length === 0 ? (
+        <Empty className="rounded-xl border border-border px-6 py-14">
+          <EmptyHeader>
+            <EmptyTitle>No matches</EmptyTitle>
+            <EmptyDescription>No games match “{query.trim()}”.</EmptyDescription>
+          </EmptyHeader>
+        </Empty>
       ) : (
         <section className="grid gap-3 sm:grid-cols-2">
-          {rows.map((game) => {
+          {visible.map((game) => {
             const iconUrl = game.icon ?? "";
             const iconLink = /^https?:\/\//i.test(iconUrl) || iconUrl.startsWith("/");
             const live = game.inLibrary && !game.deleted;
