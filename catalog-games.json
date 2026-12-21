@@ -1,0 +1,1109 @@
+[
+  {
+    "query": "wordle",
+    "name": "Wordle",
+    "url": "https://www.nytimes.com/games/wordle/index.html",
+    "description": "Guess the hidden five-letter word in six tries; a new puzzle appears daily.",
+    "icon": "https://www.nytimes.com/favicon.ico",
+    "confidence": "high",
+    "notes": "Original game acquired by The New York Times in 2022. Appeared twice in the video; the second mention may actually be 'Worldle' (see that entry)."
+  },
+  {
+    "query": "wordle (second mention, may be 'worldle')",
+    "name": "Worldle",
+    "url": "https://worldle.teuteuf.fr/",
+    "description": "The daily geography game: guess the country from its outline shape, with distance and direction hints after each guess.",
+    "icon": null,
+    "confidence": "medium",
+    "notes": "The first transcription read this item as a second 'wordle' mention; a second reading says 'Worldle', and the master list agrees on Worldle. Worldle is by Teuteuf Games (Flagle/Travle studio) and fits the list context — keep whichever matches the video. No favicon verified."
+  },
+  {
+    "query": "poeple",
+    "name": "Poople",
+    "url": "https://poople.io/",
+    "description": "The game where you turn words into poop! New game every day. Can you find the shortest path?",
+    "icon": "https://poople.io/PoopleStroke.png",
+    "confidence": "medium",
+    "notes": "Garbled transcription. 'poeple' matches Poople (daily word ladder to POOP) closely — verified at poople.io (the master list's pooplegame.com is unverified) — and Feetle (also in the list) explicitly credits Poople as its inspiration. Could alternatively be Poeltl, the NBA player guessing game at https://poeltl.nbpa.com."
+  },
+  {
+    "query": "pissle",
+    "name": "Pissle",
+    "url": "https://pissle.com/",
+    "description": "A daily word ladder puzzle: move from the day's starter word to PISS by changing one letter at a time, where every step must be a real 4-letter word.",
+    "icon": null,
+    "confidence": "high",
+    "notes": "By deduce.lol (also at pissle.deduce.lol); the joke word-ladder sibling of Poople and Feetle. Missed in the first transcription pass. No favicon verified."
+  },
+  {
+    "query": "connections",
+    "name": "Connections",
+    "url": "https://www.nytimes.com/games/connections",
+    "description": "Group sixteen words into four groups that share a common thread.",
+    "icon": "https://www.nytimes.com/favicon.ico",
+    "confidence": "high",
+    "notes": "The New York Times daily game."
+  },
+  {
+    "query": "krillion",
+    "name": "Krillion",
+    "url": "https://krillion.io",
+    "description": "A daily trivia dive: seven open-ended prompts, 25 seconds each — the rarer your correct answer, the more points it earns as you descend toward 7,000 metres.",
+    "icon": "https://krillion.io/icon.png?icon.10narxa3_gvth.png",
+    "confidence": "medium",
+    "notes": "Verified live at krillion.io ('Krillion · the daily dive'). Kilordle (jonesnxt.github.io/kilordle) is a different game (1,000 simultaneous Wordles). 'Kegillion' is a separate item later in the video with its own entry. The rare-answer family (Kegillion, Noillirk, Krillocity, Zebra, Minecrillion) appears throughout the list."
+  },
+  {
+    "query": "kegillion",
+    "name": "Kegillion",
+    "url": "https://kegillion.com/",
+    "description": "A free daily trivia game about college and student life, where the best answer is the correct one nobody else thinks of: seven prompts, 25 seconds each, and the rarer your answer, the more you score.",
+    "icon": null,
+    "confidence": "medium",
+    "notes": "Verified game — kegillion.gg, .io, .org and .me also exist (kegillion.gg calls it an independent, fan-made campus trivia game). A college-party take on the Krillion rare-answer format. No favicon verified."
+  },
+  {
+    "query": "globle",
+    "name": "Globle",
+    "url": "https://globle-game.com/",
+    "description": "A daily geography game where you guess the mystery country, with hotter/colder color feedback on each guess.",
+    "icon": "https://globle-game.com/favicon.ico",
+    "confidence": "high",
+    "notes": null
+  },
+  {
+    "query": "flagle",
+    "name": "Flagle",
+    "url": "https://www.flagle.io/",
+    "description": "The free daily flag game. Guess the country from its flag in 6 tries, then take on bonus rounds — shape, capital, borders and more.",
+    "icon": "https://www.flagle.io/favicon.ico",
+    "confidence": "high",
+    "notes": "Published by Teuteuf Games (Worldle/Travle studio); many clone sites use the Flagle name."
+  },
+  {
+    "query": "terradle",
+    "name": "Terradle",
+    "url": "https://www.terradle.com/",
+    "description": "A daily Wordle-like game for Terraria fans: guess the day's Terraria weapon, with a stat row (damage, knockback, rarity, acquisition) that unlocks selling price, tooltip and image as you guess.",
+    "icon": null,
+    "confidence": "high",
+    "notes": "Real game by cxhuy, listed on Alldle since Feb 2026 — earlier assumed to be Tradle, which is a separate game with its own entry. No favicon verified."
+  },
+  {
+    "query": "tradle",
+    "name": "Tradle",
+    "url": "https://games.oec.world/en/tradle/",
+    "description": "The daily geography game with trade data: guess the place from what it exports, using a treemap of its top products in six guesses, with distance and direction hints after each wrong guess.",
+    "icon": "https://oec.world/favicon.ico",
+    "confidence": "high",
+    "notes": "Made by the Observatory of Economic Complexity; appeared later in the video as 'tradle'."
+  },
+  {
+    "query": "spotle",
+    "name": "Spotle",
+    "url": "https://spotle.io/",
+    "description": "Play Spotle, the daily music artist guessing game. Guess the artist in 10 tries!",
+    "icon": "https://spotle.io/favicon.png",
+    "confidence": "high",
+    "notes": "spotle.io appears to be the original; numerous clones (spotle.net, spotle.game, etc.) exist."
+  },
+  {
+    "query": "crossword",
+    "name": "The New York Times Crossword",
+    "url": "https://www.nytimes.com/crosswords/game/daily",
+    "description": "Play the daily crossword puzzle from The New York Times.",
+    "icon": "https://www.nytimes.com/favicon.ico",
+    "confidence": "high",
+    "notes": null
+  },
+  {
+    "query": "strands",
+    "name": "Strands",
+    "url": "https://www.nytimes.com/games/strands",
+    "description": "The NYT's daily word search with a twist: find the day's theme words hidden in the letter grid, including a special 'spangram' that touches two opposite sides.",
+    "icon": "https://www.nytimes.com/favicon.ico",
+    "confidence": "high",
+    "notes": "NYT Games word search. Missed in the first transcription pass; confirmed present in the video list."
+  },
+  {
+    "query": "minute cryptic",
+    "name": "Minute Cryptic",
+    "url": "https://www.minutecryptic.com/",
+    "description": "Minute Cryptic is a one-clue daily cryptic crossword, with hints and video walkthroughs.",
+    "icon": "https://www.minutecryptic.com/favicon.ico",
+    "confidence": "high",
+    "notes": "Official site is minutecryptic.com; minute-cryptic.com and minutecryptic.org are third-party archives/clones."
+  },
+  {
+    "query": "brandle",
+    "name": "Brandle",
+    "url": "https://www.brandle.today/",
+    "description": "Brandle is a free daily word puzzle where you guess a brand name. Like Wordle, but for brands — new puzzle every day.",
+    "icon": "https://www.brandle.today/favicon.ico",
+    "confidence": "medium",
+    "notes": "Multiple unrelated games use the Brandle name (brandle.today brand-name Wordle; brandle.lol / brandle.dysrupt.com blurred-logo guessing). Chose brandle.today as the most established."
+  },
+  {
+    "query": "pricepoint",
+    "name": "PricePoint",
+    "url": "https://pricepoint.gg/",
+    "description": "Guess the real price of anything: five real items with real prices a day — the closer you are, the more you score.",
+    "icon": "https://pricepoint.gg/favicon.svg",
+    "confidence": "high",
+    "notes": "Made by Telepu; confirmed via the site's own How It Works / About pages."
+  },
+  {
+    "query": "contextle",
+    "name": "Contexto",
+    "url": "https://contexto.me/",
+    "description": "Guess the secret word ranked by an AI's measure of similarity — the closer your guess, the better its rank number.",
+    "icon": "https://contexto.me/favicon.ico",
+    "confidence": "high",
+    "notes": "The established original in the semantic-guessing genre (by the Letroso creators). A real but newer same-name game 'Contextle' also exists at contextle.online (Gemini-powered, kept out as the alternate reading); the master list picked that one — flip to it if the video showed it."
+  },
+  {
+    "query": "metazooa",
+    "name": "Metazooa",
+    "url": "https://metazooa.com/",
+    "description": "A daily game where you guess the Mystery Animal by working from broad taxonomic groups down to the exact species.",
+    "icon": "https://metazooa.com/favicon/Metazooa/favicon-32x32.png",
+    "confidence": "high",
+    "notes": "Made by Trainwreck Labs (also Globle: Capitals and Metaflora)."
+  },
+  {
+    "query": "travle",
+    "name": "Travle",
+    "url": "https://travle.earth/",
+    "description": "A daily geography game: get from a start country to an end country by naming the countries in between, crossing only shared borders, in as few guesses as possible.",
+    "icon": "https://travle.earth/icons/favicon.ico",
+    "confidence": "high",
+    "notes": "By Oisín Carroll, published by Teuteuf Games; several clone sites use the name."
+  },
+  {
+    "query": "unwordle",
+    "name": "Unwordle",
+    "url": "https://unwordle.io/",
+    "description": "Instead of guessing a hidden word, you get the answer and the colored tiles of a finished Wordle, and must fill in the guesses that would produce exactly those colors.",
+    "icon": "https://unwordle.io/images/id/favicon.ico",
+    "confidence": "medium",
+    "notes": "Reverse-Wordle concept is well established, but there is no clearly authoritative original domain; unwordle.io is one of several popular versions."
+  },
+  {
+    "query": "ethnoguessr",
+    "name": "EthnoGuessr",
+    "url": "https://hbd.gg/play/",
+    "description": "Test your knowledge of human diversity. View faces from ethnic groups around the world and guess their origins in a new daily challenge.",
+    "icon": "https://hbd.gg/static/favicon.ico",
+    "confidence": "high",
+    "notes": "Original is at hbd.gg; ethnoguessr.us, .org, .online etc. are independent clones."
+  },
+  {
+    "query": "magnitude",
+    "name": "Magnitudle",
+    "url": "https://magnitudle.com/",
+    "description": "Magnitudle is a collection of free daily estimation games built for curious minds: resize silhouettes in Size It Up, balance objects in Weigh It Up, and tackle a one-guess daily numerical question.",
+    "icon": null,
+    "confidence": "high",
+    "notes": "Official home of Size It Up (by Teej, GriddleLink Games), heavily verified by daily-game directories — the master list's reading of this item. A separate, similar daily game 'Magnitude' also exists at playmagnitude.com. No favicon verified."
+  },
+  {
+    "query": "categories",
+    "name": "Categories",
+    "url": "https://categories.clevergoat.com/",
+    "description": "A daily word association game: sort 16 words into 4 hidden groups of 4 before your mistakes run out.",
+    "icon": "https://categories.clevergoat.com/favicon.ico",
+    "confidence": "medium",
+    "notes": "Many games are called 'Categories'; CleverGoat's daily Connections-style version is the best-known standalone one."
+  },
+  {
+    "query": "mini crossword",
+    "name": "The Mini Crossword",
+    "url": "https://www.nytimes.com/crosswords/game/mini",
+    "description": "The Mini is a bite-sized version of the New York Times' daily crossword.",
+    "icon": "https://www.nytimes.com/favicon.ico",
+    "confidence": "high",
+    "notes": null
+  },
+  {
+    "query": "feetle",
+    "name": "Feetle",
+    "url": "https://feetle.fun/",
+    "description": "A daily word ladder: change one letter at a time to get to FEET in as few steps as possible.",
+    "icon": "https://feetle.fun/favicon.ico",
+    "confidence": "high",
+    "notes": "feetle.fun states it is the game's only website (inspired by Poople). An unrelated League of Legends game also called Feetle exists."
+  },
+  {
+    "query": "lolde",
+    "name": "LoLdle",
+    "url": "https://loldle.net/",
+    "description": "A daily League of Legends guessing game with champion, quote, ability, emoji and splash-art modes.",
+    "icon": "https://loldle.net/favicon.ico",
+    "confidence": "high",
+    "notes": "'lolde' is a garbled 'LoLdle'."
+  },
+  {
+    "query": "jeffgoldblumle",
+    "name": "Jeffgoldblumle",
+    "url": "https://jeffgoldblumle.com/",
+    "description": "Guess the word in 3 tries: 90% of the time the answer is Jeff Goldblum, 10% of the time it's some other 12-letter word.",
+    "icon": "https://jeffgoldblumle.com/favicon.ico",
+    "confidence": "high",
+    "notes": "Real joke Wordle variant, confirmed on its official site (by developer briglass)."
+  },
+  {
+    "query": "bored button",
+    "name": "The Bored Button",
+    "url": "https://www.boredbutton.com/",
+    "description": "Bored? Press the Bored Button and be bored no more — it sends you to a random one of hundreds of mini games and sites.",
+    "icon": "https://www.boredbutton.com/favicon.ico",
+    "confidence": "high",
+    "notes": "Not a daily guessing game but a random-game launcher; matches 'bored button' exactly."
+  },
+  {
+    "query": "murdle",
+    "name": "Murdle",
+    "url": "https://murdle.com/",
+    "description": "A daily murder-mystery logic puzzle where you deduce the culprit, weapon, location and motive from a set of clues.",
+    "icon": "https://murdle.com/favicon.ico",
+    "confidence": "high",
+    "notes": "Created by G.T. Karber; also spawned a best-selling book series."
+  },
+  {
+    "query": "nolliirk",
+    "name": "Noillirk",
+    "url": "https://playdaily.org/noillirk",
+    "description": "Free daily survey game where the answer most people would give wins: seven prompts, 25 seconds each, and your score becomes altitude as you climb.",
+    "icon": "https://playdaily.org/favicon.ico",
+    "confidence": "medium",
+    "notes": "Garbled transcription of 'Noillirk' (Krillion spelled backwards — the mirror of the rare-answer game Krillion). Many look-alike domains exist; the official site is playdaily.org per the Daily Games Index directory."
+  },
+  {
+    "query": "maptap",
+    "name": "MapTap",
+    "url": "https://maptap.gg/",
+    "description": "Daily geography game: five places tied to real events from that exact date, found by tapping a borderless 3D globe — the closer your pin, the better your score.",
+    "icon": "https://maptap.gg/assets/maptap_logo_glow_96.png",
+    "confidence": "high",
+    "notes": "maptap.gg is the official site (has its own iOS/Android apps by MapTap Inc)."
+  },
+  {
+    "query": "fibble",
+    "name": "Fibble",
+    "url": "https://fibble.xyz/",
+    "description": "Wordle, but it lies to you: exactly one tile in every row of feedback shows the wrong colour, and you have eight guesses to find the five-letter word.",
+    "icon": "https://fibble.xyz/favicon.png",
+    "confidence": "high",
+    "notes": "Original by K & R Garfield (game designer Richard Garfield)."
+  },
+  {
+    "query": "rngdle",
+    "name": "RNGdle",
+    "url": "https://rngdle.com/",
+    "description": "A daily random number game: press Generate to roll one number between 0 and 1,000,000, then collect badges for patterns like palindromes, primes and repeated digits, earning entropy points.",
+    "icon": "https://rngdle.com/favicon.ico",
+    "confidence": "high",
+    "notes": "Publicly launched 5 Dec 2025; rngdle.com is the official site (verified via its own changelog, Discord and Boing Boing/Waxy coverage). Other rngdle.* domains are clones/guides."
+  },
+  {
+    "query": "dsmidle",
+    "name": "DSMdle",
+    "url": "https://dsmdle.com/",
+    "description": "A free daily Wordle-style DSM-5 diagnosis game for students and clinicians: read progressive clues from a fictional patient case and guess the diagnosis in six tries.",
+    "icon": "https://dsmdle.com/favicon.png",
+    "confidence": "medium",
+    "notes": "Garbled 'dsmidle' -> DSMdle (a diagnosis game, not an idle game). dsmdle.com is treated as the original (named creators, most-cited by directories)."
+  },
+  {
+    "query": "chess",
+    "name": "Chess (Chess.com)",
+    "url": "https://www.chess.com/play",
+    "description": "Play online chess games and puzzles against players worldwide.",
+    "icon": "https://www.chess.com/favicon.ico",
+    "confidence": "medium",
+    "notes": "The video only said 'chess'; chess.com is the most likely site, but Lichess (lichess.org) is an equally plausible alternative."
+  },
+  {
+    "query": "guordle",
+    "name": "Quordle",
+    "url": "https://www.merriam-webster.com/games/quordle/",
+    "description": "Guess four Wordle-style words at once: nine guesses, and every guess counts toward all four boards.",
+    "icon": "https://www.merriam-webster.com/favicon.ico",
+    "confidence": "medium",
+    "notes": "'guordle' is a garbled transcription of Quordle; no game named Guordle exists. Quordle is now run by Merriam-Webster (quordle.com redirects there)."
+  },
+  {
+    "query": "duotrigordle",
+    "name": "Duotrigordle",
+    "url": "https://duotrigordle.com/",
+    "description": "Solve 32 wordles at the same time — you have 37 guesses, and the next board is revealed only after solving the current board.",
+    "icon": "https://duotrigordle.com/favicon.ico",
+    "confidence": "high",
+    "notes": null
+  },
+  {
+    "query": "chainle",
+    "name": "Chainle",
+    "url": "https://playchainle.com/",
+    "description": "A free daily word association game: inspect two or more clue terms and deduce the hidden link between them, in daily and unlimited modes.",
+    "icon": null,
+    "confidence": "medium",
+    "notes": "Both user transcriptions read this item as 'Chainle'. A separate, verified real game named Chandle also exists (chandle.vercel.app, a song/movie guesser) — kept out of the list as the alternate reading. No favicon verified."
+  },
+  {
+    "query": "farflung",
+    "name": "Farflung",
+    "url": "https://farflung.game/",
+    "description": "A free daily geography game: five prompts, one pin each — several countries can be right, and the rarer your correct answer, the further it takes you (up to 500 km).",
+    "icon": "https://farflung.game/apple-touch-icon.png",
+    "confidence": "high",
+    "notes": "Two similar editions exist (farflung.game and farflung.org); directories treat farflung.game as the original."
+  },
+  {
+    "query": "pokedoku",
+    "name": "PokeDoku",
+    "url": "https://pokedoku.com/",
+    "description": "Free daily Pokémon trivia game: fill the 3x3 grid by choosing a Pokémon that matches the row and column categories, with nine picks for nine cells.",
+    "icon": "https://pokedoku.com/favicon.ico",
+    "confidence": "high",
+    "notes": null
+  },
+  {
+    "query": "horsle",
+    "name": "Horsle",
+    "url": "https://cabletwo.net/horsle/",
+    "description": "Like Wordle, but the word is always HORSE: six guesses, normal tile colours, and the answer sits there waiting under the grid.",
+    "icon": null,
+    "confidence": "high",
+    "notes": "Original parody at cabletwo.net/horsle (verified as the original by multiple directories). A newer, different site using the same joke lives at horsle.org, and clones at playhorsle.com. Appeared twice in the video; no favicon found."
+  },
+  {
+    "query": "verityle",
+    "name": "Verityle",
+    "url": "https://verityle.net/",
+    "description": "Wordle-style deduction game with four characters from the Verity fandom (Verity, Cruelty, Lovity, Falsity): deduce the secret eight-character sequence in six tries.",
+    "icon": "https://verityle.net/favicon.ico",
+    "confidence": "medium",
+    "notes": "verityle.com is defunct, suggesting verityle.net is the continuation; a related game named Veridle (veridle.site) also exists, so keep the names apart."
+  },
+  {
+    "query": "costcodle",
+    "name": "Costcodle",
+    "url": "https://costcodle.com/",
+    "description": "A free, daily price-guessing game for Costco shoppers: estimate Costco item prices in six tries, or print your total on a daily Checkout receipt of five products.",
+    "icon": null,
+    "confidence": "high",
+    "notes": "Original by @Kerm (github.com/KermWasTaken). A newer independent fan clone at costcodle.org uses the original's puzzle list. No favicon found on costcodle.com."
+  },
+  {
+    "query": "minecraftle",
+    "name": "Minecraftle",
+    "url": "https://minecraftle.zachmanson.com/",
+    "description": "A daily puzzle game fusing Wordle and Minecraft crafting recipes: craft the secret item from the ingredients in your inventory in 10 guesses, with green/orange/grey grid feedback.",
+    "icon": null,
+    "confidence": "high",
+    "notes": "By Zach Manson (github.com/zachpmanson/minecraftle). minecraftle.com and minecraftle.net are separate/clone sites. No verified favicon."
+  },
+  {
+    "query": "minecrillion",
+    "name": "Minecrillion",
+    "url": "https://minecrillion.com/",
+    "description": "Seven prompts. One timer. The rarer your answer, the deeper you dig — a daily Minecraft trivia game where naming something nobody else thinks of takes you toward bedrock.",
+    "icon": null,
+    "confidence": "high",
+    "notes": "Verified at minecrillion.com (independent fan project, launched Nov/Dec 2026) — a Minecraft take on Krillion, not Minecraftle as first assumed. A second, smaller Minecrillion also exists by Janni at jannituts.itch.io/minecrillion (5 prompts a day); the master list points to that one. No favicon verified."
+  },
+  {
+    "query": "enclose horse",
+    "name": "Enclose Horse",
+    "url": "https://enclose.horse/",
+    "description": "Daily puzzle where you build enclosures around horses by placing walls on a grid: use a limited wall budget to trap the horse inside the largest possible area before it reaches the edge.",
+    "icon": "https://enclose.horse/favicon.ico",
+    "confidence": "high",
+    "notes": "One game, not two — 'enclose horse' matches the game exactly. enclose.horse is the official site; enclosehorse.com and enclosehorse.org are clones."
+  },
+  {
+    "query": "playfinprint",
+    "name": "Fine Print",
+    "url": "https://playfineprint.com/daily",
+    "description": "Daily word puzzle: four impostor words are slipped into a famous literary passage — snip out the added words before you run out of strikes.",
+    "icon": "https://playfineprint.com/apple-touch-icon.png",
+    "confidence": "high",
+    "notes": "Garbled 'play Fine Print'. The party-game version lives at playfineprint.com; the daily puzzle is at /daily."
+  },
+  {
+    "query": "genshindle",
+    "name": "Genshindle",
+    "url": "https://genshindle.com/",
+    "description": "Daily Genshin Impact guessing game (also Honkai: Star Rail and Zenless Zone Zero editions): name the day's mystery character in five tries from region, vision, weapon and version clues, plus Quote, Emoji and Ability modes.",
+    "icon": "https://genshindle.com/favicon.ico",
+    "confidence": "medium",
+    "notes": "genshindle.com is the original; a separate fan-made project with the same name exists at genshindle.gg."
+  },
+  {
+    "query": "waffle",
+    "name": "Waffle",
+    "url": "https://wafflegame.net/",
+    "description": "Swap letters on the waffle grid to form six hidden words in 15 moves or fewer — a new Waffle every day.",
+    "icon": "https://wafflegame.net/favicon.ico",
+    "confidence": "high",
+    "notes": null
+  },
+  {
+    "query": "hang five",
+    "name": "Hang Five",
+    "url": "https://playhangfive.com/",
+    "description": "Daily word puzzle by Zemobo: five hidden words connected by one theme, guessed letter by letter like hangman — five lives, and picking a vowel early costs a life until only vowels are left.",
+    "icon": "https://playhangfive.com/favicon.ico",
+    "confidence": "high",
+    "notes": "Not a garbled name — 'Hang Five' is the actual game, by the NZ couple behind Zemobo."
+  },
+  {
+    "query": "pinpoise",
+    "name": "PinPoise",
+    "url": "https://poisedaily.com/",
+    "description": "Five new shapes every day. Place the pin where each one balances, then compare your score with other players. Free, no account.",
+    "icon": null,
+    "confidence": "high",
+    "notes": "Daily physics balancing game (creator self-posted it on r/NYTConnections and r/PhysicsStudents). The video's word is 'pinpoise', not 'pinpoint' as first transcribed — this replaces the earlier LinkedIn Pinpoint mapping. No favicon verified."
+  },
+  {
+    "query": "eraly",
+    "name": "Eraly",
+    "url": "https://eraly.io/",
+    "description": "A free daily history game: seven moments from history, 25 seconds each — type the year each one happened, and the closer your guess, the further your explorer travels through six eras (700 points max).",
+    "icon": "https://eraly.io/favicon.ico",
+    "confidence": "high",
+    "notes": "eraly.io is the official site; eraly.cc and eraly.net are other same-name versions explicitly disowned by the Eraly team per the Daily Games Index."
+  },
+  {
+    "query": "cemantix",
+    "name": "Cémantix",
+    "url": "https://cemantix.certitudes.org/",
+    "description": "French daily semantic word game ('le mot proche'): find the secret word — each guess returns a score showing how close it is in meaning, plus related-context hints.",
+    "icon": "https://cemantix.certitudes.org/favicon.ico",
+    "confidence": "high",
+    "notes": "Game is in French, by certitudes.org (companion of Sutom)."
+  },
+  {
+    "query": "filmink",
+    "name": "FilmLink",
+    "url": "https://filmlink.io/daily",
+    "description": "Free daily movie connection game: build a chain from one film to another through the actors, directors and crew who worked on them, aiming for the fewest links.",
+    "icon": "https://filmlink.io/favicon.ico",
+    "confidence": "medium",
+    "notes": "'filmink' is a garbled transcription of FilmLink. filmlink.io is the original; filmlink.in (FilmLink India) is a separate regional edition."
+  },
+  {
+    "query": "peggle",
+    "name": "Peggle",
+    "url": "https://www.pogo.com/games/peggle-blast",
+    "description": "EA/PopCap's peg-busting puzzle: launch a ball to clear orange pegs and reach Extreme Fever, with a triumphant Ode to Joy celebration.",
+    "icon": null,
+    "confidence": "medium",
+    "notes": "Original Peggle (PopCap, 2007) is a PC/console classic; the browser-playable official version is Peggle Blast HD on Pogo (linked from EA's official Peggle hub). No verified icon URL for Pogo."
+  },
+  {
+    "query": "gyrodash",
+    "name": "Gyrodash",
+    "url": "https://playgyrodash.com",
+    "description": "Gyrodash is 'a game about going in circles' — you hop a spinning ball between concentric rings through levels, an endless mode, and a Daily run that is the same course for everyone.",
+    "icon": "https://playgyrodash.com/icons/icon-192.png",
+    "confidence": "high",
+    "notes": "Exact name match; verified on playgyrodash.com (Hart Productions), which has a Daily mode with shared daily course and leaderboard."
+  },
+  {
+    "query": "stardewle",
+    "name": "Stardewdle",
+    "url": "https://www.stardewdle.net",
+    "description": "A daily Wordle-style puzzle game for Stardew Valley — guess the secret villager (plus crop and other modes) of the day by deduction, with new puzzles each day.",
+    "icon": "https://www.stardewdle.net/favicon.ico",
+    "confidence": "high",
+    "notes": "Garbled 'Stardewdle'; official site at www.stardewdle.net, ~1M+ plays per the developer's GitHub."
+  },
+  {
+    "query": "layers",
+    "name": "Layers: Daily Word Connections",
+    "url": "https://hiddenlayerlabs.com/play/",
+    "description": "A daily word-grouping game: solve four mini-games (LetterLock, Anagram, Crossword, Word Search) to unlock four words, then sort all sixteen into four groups of four by finding what links them.",
+    "icon": "https://hiddenlayerlabs.com/favicon.ico",
+    "confidence": "high",
+    "notes": "Official site is Hidden Layer Labs (indie studio making only this game); playable in browser and as iOS/Android apps."
+  },
+  {
+    "query": "linkedin games",
+    "name": "LinkedIn Games",
+    "url": "https://www.linkedin.com/games/",
+    "description": "LinkedIn's hub of free daily games — Pinpoint, Queens, Crossclimb, Tango and Zip — with one new puzzle of each type every day and streak tracking.",
+    "icon": "https://www.linkedin.com/favicon.ico",
+    "confidence": "high",
+    "notes": "Official LinkedIn games page; some games may require signing in to LinkedIn."
+  },
+  {
+    "query": "exodle",
+    "name": "Exodle",
+    "url": "https://exodle.astrelion.com",
+    "description": "Guess the daily exotic weapon or armor piece from the game Destiny 2, with each guess checked against attributes like slot, element, perks, class and season.",
+    "icon": null,
+    "confidence": "high",
+    "notes": "Domain 403s automated requests, so no favicon could be verified; URL is consistent across daily-game directories."
+  },
+  {
+    "query": "geoslice",
+    "name": "GeoSlice",
+    "url": "https://geoslice.org",
+    "description": "A daily geography puzzle in which you're given real places on a map and split them by population equally in halves, thirds or quarters, using real population data, by drawing lines.",
+    "icon": "https://geoslice.net/favicon.ico",
+    "confidence": "high",
+    "notes": "The game's official FAQ/About live at geoslice.net, where the favicon was verified; geoslice.org is the play URL."
+  },
+  {
+    "query": "flaggie",
+    "name": "Flagpie",
+    "url": "https://flagpie.net",
+    "description": "A daily flag-guessing game that shows a pie chart of a country flag's exact colour split, measured pixel by pixel, and you guess which country it belongs to in five guesses.",
+    "icon": "https://flagpie.net/favicon.png",
+    "confidence": "medium",
+    "notes": "Garbled 'flaggie'; Flagpie appears in the same daily-game list as the other items in this batch. Flagle (flagle.net/flagle.io) and Flaggle are alternatives if that's wrong."
+  },
+  {
+    "query": "pokemillion",
+    "name": "Pokémillion",
+    "url": "https://pokemillion.com",
+    "description": "Pokémillion is a free fan-made daily Pokémon trivia game — 'common answers get you nowhere. Dig deeper' — with a once-a-day Daily Encounter of timed Pokémon prompts.",
+    "icon": "https://pokemillion.com/favicon.ico",
+    "confidence": "high",
+    "notes": "Verified on pokemillion.com; it also sells an 'Unlimited' upgrade for extra runs and live versus play."
+  },
+  {
+    "query": "octordle",
+    "name": "Octordle",
+    "url": "https://www.merriam-webster.com/games/octordle/",
+    "description": "Guess all eight five-letter words in 13 tries — each guess applies to all eight Wordle boards at once, with daily and free modes.",
+    "icon": null,
+    "confidence": "high",
+    "notes": "Original octordle.com (by Kenneth Crawford) now redirects to Merriam-Webster's hosted version, which is the URL given here."
+  },
+  {
+    "query": "angle",
+    "name": "Angle",
+    "url": "https://angle.wtf",
+    "description": "Guess the angle in 4 guesses or less — a daily estimation game where you judge a shown angle's measure in degrees with higher/lower feedback.",
+    "icon": "https://angle.wtf/favicon.ico",
+    "confidence": "medium",
+    "notes": "Many similarly named daily angle games exist (Angledle, Angler, Angled, Anglebot); angle.wtf is the one literally titled 'Angle' in daily-game directories. If the video meant a different one, Angledle.com is the next most likely."
+  },
+  {
+    "query": "globle capitals",
+    "name": "Globle: Capitals",
+    "url": "https://globle-capitals.com",
+    "description": "Every day, there is a Mystery Capital City. Your goal is to guess which capital it is using the fewest number of guesses, with each guess coloured by how close it is on the globe.",
+    "icon": "https://globle-capitals.com/favicon.ico",
+    "confidence": "high",
+    "notes": "Official Trainwreck Labs game (companion to globle-game.com)."
+  },
+  {
+    "query": "pips",
+    "name": "Pips",
+    "url": "https://www.nytimes.com/games/pips",
+    "description": "NYT Games' dominoes puzzle: place your dominoes on a board so the pips on both halves satisfy the conditions of every region they touch, with a new puzzle daily and easy/medium/hard tiers.",
+    "icon": "https://www.nytimes.com/favicon.ico",
+    "confidence": "high",
+    "notes": "NYT game launched in August 2025."
+  },
+  {
+    "query": "gauntle",
+    "name": "Gauntle",
+    "url": "https://gauntle.com",
+    "description": "A daily back-to-back puzzle gauntlet: 11 different mini-games under one overall timer, the same puzzles for every player, with bonuses and penalties on your total time.",
+    "icon": "https://gauntle.com/favicon.ico",
+    "confidence": "high",
+    "notes": "Verified on gauntle.com (made by Hannah)."
+  },
+  {
+    "query": "jerrymandle",
+    "name": "Gerrymandle",
+    "url": "https://gerrymandle.com",
+    "description": "A daily gerrymandering puzzle: draw electoral district lines on a map of voters so your party wins more districts than its opponents and wins the election.",
+    "icon": "https://gerrymandle.com/favicon.ico",
+    "confidence": "high",
+    "notes": "'jerrymandle' is a garbled 'Gerrymandle'; verified on gerrymandle.com (gerrymandle.cc also appears in some directories). The site even has a puzzle creator named 'JerryMantle'."
+  },
+  {
+    "query": "statle",
+    "name": "Statle",
+    "url": "https://statle.us",
+    "description": "Welcome to Statle, where you guess the state provided with a town/city — you get another town in the same state after every guess, and a bordering state turns yellow; the Statle changes every day.",
+    "icon": "https://statle.us/favicon.png",
+    "confidence": "medium",
+    "notes": "Multiple unrelated games are named Statle: statle.us (guess the US state from towns, the long-established daily one), statle.vercel.app (guess the state from 8 statistical clues) and statle.co (NBA stats). Picked statle.us as the established daily game."
+  },
+  {
+    "query": "puttword",
+    "name": "Puttword",
+    "url": "https://puttword.com",
+    "description": "A daily browser golf game: play each hole shot by shot against a 45-second shot clock, with a caddie, club chart, lies and hazards, scored on a shared card against par.",
+    "icon": null,
+    "confidence": "medium",
+    "notes": "Verified live at puttword.com but almost no public documentation exists — the description is read from the game's own on-page UI. Its favicon is an inline SVG data URI, so no icon URL is available."
+  },
+  {
+    "query": "chessle",
+    "name": "Chessle",
+    "url": "https://jackli.gg/chessle",
+    "description": "Guess the entire opening sequence, for both white and black — six guesses, with green/yellow/grey feedback per move (Normal: 3 moves per side, Expert: 5).",
+    "icon": "https://jackli.gg/assets/favicon.ico",
+    "confidence": "high",
+    "notes": "Original by Jack Li (jackli.gg); a newer chessle.net exists but is a different clone."
+  },
+  {
+    "query": "perceptle",
+    "name": "Perceptle",
+    "url": "https://perceptle.org",
+    "description": "Perceptle is a free daily perception test in your browser: ten quick tests of time, color, memory, space and reaction, scored by how close you come, with a new set every day.",
+    "icon": "https://perceptle.org/favicon.ico",
+    "confidence": "medium",
+    "notes": "Several sites share the name: perceptle.org (ten tests, detailed About page) versus five-test variants at perceptle.com/.app/.io/.net/.xyz. Chose perceptle.org as the most established."
+  },
+  {
+    "query": "proverble",
+    "name": "Proverbdle",
+    "url": "https://proverbdle.com",
+    "description": "Guess the proverb from its meaning one word at a time — 5 guesses, with hints that reveal more of the saying and punctuation filling in automatically.",
+    "icon": "https://proverbdle.com/logo.svg",
+    "confidence": "medium",
+    "notes": "Garbled; Proverbdle matches 'guess the proverb wordle' exactly. Proverbal.app (unscramble the proverb) is an alternative if that's wrong."
+  },
+  {
+    "query": "word500",
+    "name": "Word500",
+    "url": "https://word500.com",
+    "description": "Guess the secret word in 8 attempts or less — three colored tiles only tell you how many letters are in the word and how many are in the right position, not which ones.",
+    "icon": "https://word500.com/images/icon.png",
+    "confidence": "high",
+    "notes": "By developer 'Gabethebabe'; daily plus practice and archive modes in several languages and difficulties."
+  },
+  {
+    "query": "tubedoku",
+    "name": "Tubedoku",
+    "url": "https://tubedoku.com",
+    "description": "A daily 3×3 puzzle using London transport stations: fill each cell with a station that satisfies both its row and column criteria, and find the one Golden Station that satisfies all six.",
+    "icon": "https://tubedoku.com/td_logo_transparent.png",
+    "confidence": "high",
+    "notes": "By Sam Dawes; also has Subwaydoku (NYC) and Chicago variants, per the site's About page."
+  },
+  {
+    "query": "colorle",
+    "name": "Colorfle",
+    "url": "https://colorfle.net/",
+    "description": "A daily color-mixing puzzle: a mystery color is blended from three colors, and you have six tries to name the three that went in and their order.",
+    "icon": null,
+    "confidence": "high",
+    "notes": "Listed on Playlin; colorfle.net is the game's site (the master list's colorfle.com is unverified). The video's word may instead be 'Colorle', a separate also-real daily color game at colorle.org. No favicon verified."
+  },
+  {
+    "query": "redactle",
+    "name": "Redactle",
+    "url": "https://redactle.net",
+    "description": "A daily word puzzle built on Wikipedia: almost every word of an article is blacked out, and you guess words to reveal them everywhere they appear until you can name the title.",
+    "icon": "https://redactle.net/favicon.ico",
+    "confidence": "high",
+    "notes": "Now run by Ben Brady at redactle.net; the original redactle.com by John Turner is inactive."
+  },
+  {
+    "query": "sexagintaquattuordle",
+    "name": "Sexaginta-quattuordle",
+    "url": "https://64ordle.au",
+    "description": "Solve 64 five-letter words at once in 70 guesses — every guess plays on all 64 boards — with a new Sexaginta-quattuordle each day ('every Sexaginta-quattuordle is a nightmare').",
+    "icon": "https://64ordle.au/favicon.ico",
+    "confidence": "high",
+    "notes": "By Catherine Cowie, based on Sedecordle/Octordle/Quordle; also known as 64ordle. Beware 128ordle.com's own 64-board version with different answers."
+  },
+  {
+    "query": "wonderhush",
+    "name": "Wonderhop",
+    "url": "https://wonderhop.io/",
+    "description": "A free daily trivia game: give the answer everyone gives, or the one nobody gives. 4 games a day, 30 to 40 seconds per question, no account.",
+    "icon": "https://wonderhop.io/favicon.ico",
+    "confidence": "medium",
+    "notes": "The video's word renders as 'wonderhush', but the user's transcription reads 'Wonderhop' — a verified real daily trivia game at wonderhop.io. (Wonderhush Studios also exists but is an animation studio, not a game.) Word Hunch (wordhunch.com) is the other near-match."
+  },
+  {
+    "query": "harmonies",
+    "name": "Harmonies",
+    "url": "https://harmonies.io/",
+    "description": "Harmonies: Music Connections Game — group sixteen artists, songs and albums into four hidden groups, with four mistakes allowed; made by Flatwhite Studios (the same studio behind Spotle).",
+    "icon": "https://harmonies.io/favicon.png",
+    "confidence": "high",
+    "notes": "Not the Steam puzzle game 'Harmonies'; this is the daily browser Connections-for-music game."
+  },
+  {
+    "query": "elementle",
+    "name": "Elementle",
+    "url": "https://elementle.io/",
+    "description": "Guess the daily chemical element in 8 tries, with clues on atomic number, period, group, block, state, family and discovery era.",
+    "icon": "https://elementle.io/favicon.ico",
+    "confidence": "high",
+    "notes": "Several small clones exist (elementlegame.com, elementle.ch); elementle.io is the most prominent daily version."
+  },
+  {
+    "query": "fermi",
+    "name": "Fermi",
+    "url": "https://fermi.gg/",
+    "description": "Fermi.gg is a daily game based on the famous 'Fermi estimation' technique: three questions a day, scored by how far off (as a multiple of) the real answer you are.",
+    "icon": "https://fermi.gg/favicon.ico",
+    "confidence": "medium",
+    "notes": "Other Fermi estimation games exist (fermiquestions.org, fermi.today, bestguess.it); fermi.gg ('Fermi: The Daily Estimation Puzzle Game') is the most polished/popular."
+  },
+  {
+    "query": "spelling bee",
+    "name": "Spelling Bee",
+    "url": "https://www.nytimes.com/games/spelling-bee",
+    "description": "The NYT's daily word puzzle: make as many words as you can from seven letters, each word must include the center letter.",
+    "icon": "https://www.nytimes.com/favicon.ico",
+    "confidence": "high",
+    "notes": "Icon is the generic NYT favicon; no dedicated game favicon found."
+  },
+  {
+    "query": "smashle",
+    "name": "Smashdle",
+    "url": "https://www.smashdle.net/",
+    "description": "Guess Super Smash Bros. characters daily in Classic, Final Smash, Kirby, Emoji and Silhouette modes (by the makers of LoLdle).",
+    "icon": null,
+    "confidence": "medium",
+    "notes": "The master list reads the video's word as 'Smashdle'; the first transcription read 'Smashle', a smaller real game shared on r/smashbros at sorryssb.github.io/smashlePublic — kept out as the alternate reading. No favicon verified."
+  },
+  {
+    "query": "pimantle",
+    "name": "Pimantle",
+    "url": "https://semantle.pimanrul.es/",
+    "description": "A Semantle variant by pimanrules: guess the daily secret word by semantic similarity (word2vec), with guesses plotted on a radial visualization around the answer.",
+    "icon": "https://semantle.pimanrul.es/favicon.png",
+    "confidence": "high",
+    "notes": null
+  },
+  {
+    "query": "bloonstle",
+    "name": "Bloonsdle",
+    "url": "https://bloonsdle.com/",
+    "description": "A Bloons Tower Defense 6 guessing game in the Wordle format: guess the daily tower, hero, boss or bloon from attribute clues, with phrase, emoji and image modes.",
+    "icon": null,
+    "confidence": "medium",
+    "notes": "The video's word is 'bloonstle' → Bloonsdle. Standalone site bloonsdle.com (by AlbertoSB00, Reddit launch) and a newer Bloonsdle at bingedle.com/bloons both exist; the original itch.io version by ReallyLucky is at reallylucky.itch.io/bloonsdle. No favicon verified."
+  },
+  {
+    "query": "royaldle",
+    "name": "Royaldle (best guess)",
+    "url": "https://royaldle.top/",
+    "description": "A daily game where you predict which monarchs and royals have more historical significance.",
+    "icon": null,
+    "confidence": "medium",
+    "notes": "royaldle.top matched the hint and is cross-referenced by related dle sites; it refused automated connections so content could not be re-verified directly. Beware: royaldle.org is an unrelated Clash Royale card-guessing clone."
+  },
+  {
+    "query": "pokekle",
+    "name": "Pokedle",
+    "url": "https://pokedle.com/",
+    "description": "A visual Pokémon Wordle: guess the daily Pokémon with Classic clues on type, habitat, generation, color, height, weight and evolution stage, plus Silhouette, Flavor Text and Card modes (by the makers of LoLdle).",
+    "icon": "https://pokedle.com/favicon.ico",
+    "confidence": "high",
+    "notes": "The user's transcription reads 'Pokedle' (the item appears twice in the video); the official Pokedle by the LoLdle makers is at pokedle.com (pokedle.net is unverified). Other Pokémon variants — Squirdle, PokeDoku — have their own entries."
+  },
+  {
+    "query": "krillocality",
+    "name": "Krillocity",
+    "url": "https://playdaily.org/krillocity",
+    "description": "A live answer race for up to 16 players: for each of 7 prompts, type as many answers as you can in 30 seconds; the rarer the answer, the further your krill swims. Daily race resets at midnight UTC.",
+    "icon": "https://playdaily.org/favicon.ico",
+    "confidence": "high",
+    "notes": "Garbled transcription of 'Krillocity', the race mode of Krillion by PlayDaily."
+  },
+  {
+    "query": "sededle",
+    "name": "Seedle",
+    "url": "https://seedle.loch.tools/",
+    "description": "A daily Minecraft-seed game: one shared seed per day — roll it, see the structures, biomes and spawn it generates, and score emeralds for whatever appears around the origin.",
+    "icon": null,
+    "confidence": "medium",
+    "notes": "The user's transcription reads 'Seededle' → Seedle, fitting the classroom Minecraft theme; the master list agrees (though it points to seedle.games, which is a different number-guessing Seedle — seedle.loch.tools is the Minecraft seed game found first). The alternate reading is Sedecordle (16 Wordles at once, sedecordle.com), a verified real game kept out as the alternate. No favicon verified."
+  },
+  {
+    "query": "swordle",
+    "name": "SWordle",
+    "url": "https://wordle.starwars.guide/",
+    "description": "Wordle for Star Wars: guess a character, planet, ship or saying in six tries, with over 29,000 Star Wars words and dashes/numbers allowed (e.g. R2-D2).",
+    "icon": "https://wordle.starwars.guide/favicon.ico",
+    "confidence": "high",
+    "notes": "The original SWordle at wordle.starwars.guide (a copy exists at starwordle.com)."
+  },
+  {
+    "query": "picross",
+    "name": "Picross (nonograms online)",
+    "url": "https://www.nonograms.org/",
+    "description": "Free online nonograms (picture logic puzzles): shade cells using the number hints to reveal a hidden picture — the browser version of the Picross concept.",
+    "icon": null,
+    "confidence": "medium",
+    "notes": "Picross is originally Nintendo/Jupiter's nonogram series (e.g. Picross S, nintendo.com/us/store/products/picross-s-switch); the browser-playable route is a nonogram site such as nonograms.org, which the master list points to. No favicon verified."
+  },
+  {
+    "query": "scrandle, strindle",
+    "name": "Scrandle",
+    "url": "https://scrandle.com/",
+    "description": "Two real stadium dishes are shown side by side; pick the one fans rated higher. Ten head-to-head rounds a day, ratings from @FootyScran polls and player votes.",
+    "icon": "https://scrandle.com/apple-touch-icon.png",
+    "confidence": "high",
+    "notes": "'scrandle' is an exact match. The video's garbled 'strindle' turned out to be the separate game Stringle (stringle.net), which has its own entry."
+  },
+  {
+    "query": "dinotree",
+    "name": "DinoTree",
+    "url": "https://www.totaldino.com/dinotree",
+    "description": "Inspired by Metazooa, DinoTree is a phylogenetic guessing game — like Wordle for dinosaurs: guess the daily dinosaur genus while a phylogenetic tree branches out to narrow the answer.",
+    "icon": "https://www.totaldino.com/favicon.png",
+    "confidence": "high",
+    "notes": "By Total Dino, LLC."
+  },
+  {
+    "query": "dinoguessr",
+    "name": "DinoGuessr",
+    "url": "https://dinoguessr.fun/",
+    "description": "DinoGuessr - A Wordle-inspired daily mesozoic guessing game: guess the daily dinosaur, pterosaur and marine reptile from period, diet, continent, clade and length clues.",
+    "icon": "https://dinoguessr.fun/apple-touch-icon.png",
+    "confidence": "medium",
+    "notes": "dinoguessr.fun is the maintained Wordle-style daily game (its old GitHub pages home redirects there). A different quiz-style 'Dinoguessr' also exists at dinoguessr.com."
+  },
+  {
+    "query": "cork7",
+    "name": "Cork7",
+    "url": "https://cork7.com/",
+    "description": "A free freeski (freestyle skiing) game in your browser: hit kickers and rails, throw spins, flips and corks, with a daily run and leaderboards.",
+    "icon": "https://cork7.com/favicon.ico",
+    "confidence": "high",
+    "notes": "Not a wine game — Cork7 is a browser ski-freestyle game (also on mobile)."
+  },
+  {
+    "query": "tenball",
+    "name": "TenaBall",
+    "url": "https://playfootball.games/football-tenable/",
+    "description": "Play TenaBall, the daily football tenable quiz: find the top 10 answers to each challenge — players, clubs, transfers, trophies — with a new category every day.",
+    "icon": null,
+    "confidence": "high",
+    "notes": "By Play Football Games; also called Footy Tenable. A second transcription read the video's word as 'Tenaball', which resolves the previously unidentified item. No favicon verified."
+  },
+  {
+    "query": "linguistle",
+    "name": "Linguistle",
+    "url": "https://linguistle.com/",
+    "description": "Identify the hidden language Wordle-style by guessing languages and comparing family, number of native speakers, origin area and distance, in three difficulty modes.",
+    "icon": null,
+    "confidence": "high",
+    "notes": "No separate icon file found (site likely uses an inline/SVG favicon)."
+  },
+  {
+    "query": "isaacrle",
+    "name": "Isaacle",
+    "url": "https://isaacle.net/",
+    "description": "A daily guessing game for The Binding of Isaac: name the day's item and each guess compares quality, type, item pool, description, colors, unlock and release before your twelve hearts run out.",
+    "icon": "https://isaacle.net/favicon.ico",
+    "confidence": "high",
+    "notes": "Garbled transcription of 'Isaacle' by Chunobi."
+  },
+  {
+    "query": "retro bowl",
+    "name": "Retro Bowl",
+    "url": "https://poki.com/en/g/retro-bowl",
+    "description": "Retro Bowl is the perfect game for the armchair quarterback to finally prove a point — retro-style American football with simple roster management, by New Star Games.",
+    "icon": "https://www.newstargames.com/favicon.ico",
+    "confidence": "high",
+    "notes": "Playable browser URL is the licensed version on Poki (also on Kongregate); official developer site is newstargames.com/retro-bowl. Icon is from the developer's site."
+  },
+  {
+    "query": "halflio",
+    "name": "Halfl (best guess)",
+    "url": "https://halfl.io/",
+    "description": "Daily game where you find the line to cut the shape in half.",
+    "icon": "https://halfl.io/favicon.png",
+    "confidence": "medium",
+    "notes": "No game named 'halflio' found; closest daily 'cut it in half' games are Halfl (halfl.io), Halve (halvegame.com, playhalve.com) and Halfsies. A second transcription reads the video's word as 'Half.io', which strongly supports Halfl (halfl.io); a Google Play Android app named Half.io (hu.android.halfio) also exists if it was a phone game."
+  },
+  {
+    "query": "rule34lio",
+    "name": "Rule34dle (best guess)",
+    "url": "https://rule34dle.space/en/game/",
+    "description": "Rule34dle is a guessing game where you predict which characters have more posts.",
+    "icon": null,
+    "confidence": "medium",
+    "notes": "Garbled from 'Rule34dle' (likely a joke inclusion in the video). Multiple look-alike sites exist; rule34.io itself is the adult image board, not a daily game — this entry should probably be skipped for a class-appropriate catalog. No favicon verified."
+  },
+  {
+    "query": "2048",
+    "name": "2048",
+    "url": "https://play2048.co/",
+    "description": "Join the numbers and get to the 2048 tile — the original sliding-tile number puzzle by Gabriele Cirulli.",
+    "icon": null,
+    "confidence": "high",
+    "notes": "play2048.co is the original game; no verifiable favicon URL found (all candidates return HTML)."
+  },
+  {
+    "query": "coolmathgames",
+    "name": "Coolmath Games",
+    "url": "https://www.coolmathgames.com/",
+    "description": "Coolmath Games is a brain-training portal offering free online logic, puzzle, skill and number games 'for everyone, where logic & thinking meets fun & games'.",
+    "icon": "https://www.coolmathgames.com/favicon.ico",
+    "confidence": "high",
+    "notes": "A games portal rather than a single game, which matches the video context."
+  },
+  {
+    "query": "weaver",
+    "name": "Weaver",
+    "url": "https://wordwormdormdork.com/weaver/",
+    "description": "A daily word ladder game: change one letter per move, and every step has to be a real word, from the start word to the target.",
+    "icon": "https://wordwormdormdork.com/favicon.ico",
+    "confidence": "high",
+    "notes": "Canonical daily Weaver is published by Weaver Games at wordwormdormdork.com; many clone sites exist."
+  },
+  {
+    "query": "strindle",
+    "name": "Stringle",
+    "url": "https://stringle.net/",
+    "description": "A free daily word-ladder puzzle: connect two four-letter words by changing one letter per move, every step a real word, with daily and unlimited modes.",
+    "icon": null,
+    "confidence": "high",
+    "notes": "Independent daily word game (stringle.net). The video's garbled word here is 'stringle', not the Scrandle it was earlier merged with."
+  },
+  {
+    "query": "references",
+    "name": "References",
+    "url": "https://referencesgame.com/",
+    "description": "A daily word guessing game where you identify a mystery word from up to four clever, curated reference clues, from brutally obscure to straightforward.",
+    "icon": "https://referencesgame.com/static/images/favicon.png",
+    "confidence": "high",
+    "notes": "Exact name match; References is a 2026 Playlin Awards finalist daily word game."
+  },
+  {
+    "query": "doctordle",
+    "name": "Doctordle",
+    "url": "https://doctordle.net/",
+    "description": "A daily diagnosis guessing game built around clinical cases: read the clues and see how quickly you can land on the right diagnosis.",
+    "icon": "https://doctordle.net/images/favicon.svg",
+    "confidence": "medium",
+    "notes": "Two different daily games share the name Doctordle: the medical diagnosis game (doctordle.net, also at drdle.com) and a Doctor Who episode-guessing game (thebeastboss.neocities.org/doctordle). Picked the more prominent medical one."
+  },
+  {
+    "query": "zebra",
+    "name": "Zebra Puzzles",
+    "url": "https://www.zebrapuzzles.com/",
+    "description": "Free daily zebra logic puzzles: deduce who holds which attributes from the clues alone, filling a grid across six difficulty levels, with fresh puzzles every morning.",
+    "icon": null,
+    "confidence": "medium",
+    "notes": "A real Playlin-listed daily logic game at zebrapuzzles.com — the master list's reading. The alternate reading is Zebra (playzebra.io, 'Medical Krillion', by the PlayDaily family) — a verified real game kept out as the alternate. No favicon verified."
+  },
+  {
+    "query": "metaflora",
+    "name": "Metaflora",
+    "url": "https://flora.metazooa.com/",
+    "description": "A daily plant-taxonomy guessing game where you find the hidden species by guessing plants and reading how much taxonomy your guesses share with the answer.",
+    "icon": "https://flora.metazooa.com/favicon/Metaflora/favicon-32x32.png",
+    "confidence": "high",
+    "notes": "Sister game to Metazooa, both by Trainwreck Labs."
+  },
+  {
+    "query": "wikigacha",
+    "name": "Wikigacha",
+    "url": "https://wikigacha.com/",
+    "description": "An online gacha trading card game where you open packs to collect trading cards adapted from Wikipedia articles, with rarity and ATK/DEF stats.",
+    "icon": "https://wikigacha.com/favicon.ico",
+    "confidence": "high",
+    "notes": "By Japanese developer harusugi; widely covered by PC Gamer and Dexerto."
+  },
+  {
+    "query": "golfle",
+    "name": "Golfdle",
+    "url": "https://www.golfdle.com/",
+    "description": "A daily arcade golf game: a new three-hole course every day — aim, set power and sink your shots in as few strokes as possible.",
+    "icon": null,
+    "confidence": "medium",
+    "notes": "The master list reads the video's word as 'Golfdle' — verified real at golfdle.com (arcade golf by UnpleasantGames, also on itch.io), with a word variant at golfdle.app ('Golf, with words'). The alternate reading is Golfle (golfer guesser, golfledaily.com), a verified real game kept out as the alternate. No favicon verified."
+  },
+  {
+    "query": "planele",
+    "name": "Plandle",
+    "url": "https://plandle.vercel.app/",
+    "description": "Plandle — the aircraft guessing game: guess the plane from the photo, with a daily challenge (one aircraft, the same for everyone), endless mode and streaks.",
+    "icon": null,
+    "confidence": "medium",
+    "notes": "Verified live at plandle.vercel.app; the master list reads the video's word as 'Plandle'. Alternatives: Plane-dle at planedle.gamecove.games and the wider aviation-daily crowd (AIRCRAFTLE, planespottle, PlaneQ). No favicon verified."
+  },
+  {
+    "query": "omoggle",
+    "name": "Omoggle",
+    "url": "https://omoggle.com/",
+    "description": "A random video-chat game that pairs two strangers via webcam and scans their faces to decide who 'mogs' (ranks higher on the PSL Scale), with an ELO leaderboard.",
+    "icon": "https://omoggle.com/favicon.ico",
+    "confidence": "medium",
+    "notes": "Real site (viral 2026, spread among NZ school students), but it is a webcam 1v1 appearance-rating game, not a classic daily guessing game. Clones at omoggle.app and omoggle.games also exist."
+  },
+  {
+    "query": "decoyle",
+    "name": "Decoydle",
+    "url": "https://decoydle.com/",
+    "description": "A free daily trivia game: match seven facts to their numbers while dodging three decoys slipped in by Coy the ghost, with two mistakes allowed.",
+    "icon": "https://decoydle.com/favicon.ico",
+    "confidence": "high",
+    "notes": "Garbled transcription of 'Decoydle' (pronounced decoy-dle), by UK creator Sam Johnson."
+  },
+  {
+    "query": "foodguessr",
+    "name": "FoodGuessr",
+    "url": "https://foodguessr.com/game/daily",
+    "description": "Guess where each dish comes from: you see a photo, ingredients and description, and guess the country or region, with daily, Classic and other modes.",
+    "icon": "https://foodguessr.com/favicon.ico",
+    "confidence": "high",
+    "notes": "Official tagline: 'Explore the world by food!'"
+  },
+  {
+    "query": "amountle",
+    "name": "Amountle",
+    "url": "https://amountle.dev/",
+    "description": "A daily estimation game: watch objects fall into a container and guess how many there are in five rounds; closer guesses earn more points.",
+    "icon": "https://amountle.dev/apple-touch-icon.png",
+    "confidence": "high",
+    "notes": "Previously called Ballpark; by Isaac Audet."
+  },
+  {
+    "query": "bulldle",
+    "name": "Boludle",
+    "url": "https://www.boludle.com/",
+    "description": "The Argentine Wordle: guess the daily six-letter word of popular Argentine usage — lunfardo, vesre, iconic figures and more — in six tries.",
+    "icon": null,
+    "confidence": "medium",
+    "notes": "Spanish (Rioplatense) Wordle by @boludle, verified at boludle.com; the master list picks this reading. The alternate reading is Bandle (bandle.app), the popular daily music game by Johann Levy. No favicon verified."
+  },
+  {
+    "query": "letroso",
+    "name": "Letroso",
+    "url": "https://letroso.com/en/",
+    "description": "A daily word game where you find the secret word (up to 10 letters) by guessing words of any length and reading color, shape and connection-line clues.",
+    "icon": "https://letroso.com/favicon.ico",
+    "confidence": "high",
+    "notes": "By Daydash (creators of Contexto); a separate Portuguese app called Letroso by Inowios also exists."
+  },
+  {
+    "query": "squirrle",
+    "name": "Squirdle",
+    "url": "https://squirdle.fireblend.com/daily.html",
+    "description": "A Pokémon Wordle-like: guess the day's Pokémon using feedback on generation, types, height and weight.",
+    "icon": "https://squirdle.fireblend.com/favicon.ico",
+    "confidence": "high",
+    "notes": "Original developer-linked game by Fireblend (Sergio Morales Esquivel); squirdle.net and squirdle.org are separate implementations."
+  },
+  {
+    "query": "larple",
+    "name": "Larpmegle",
+    "url": "https://larpmegle.com/",
+    "description": "An online debate game where two 'larpers' argue a random topic on camera in 20- or 60-second turns and a third player judges who sold it better; plenty of players just call it Larple.",
+    "icon": "https://larpmegle.com/favicon.ico",
+    "confidence": "high",
+    "notes": "The official site itself says players call it 'Larple'. The video's closing phrase 'thinking they're the lazy genius' describes its players, not a separate game (The Lazy Genius is a self-help podcast by Kendra Adachi, not a game)."
+  }
+]
