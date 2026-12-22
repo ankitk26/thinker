@@ -1,5 +1,5 @@
 import { Link } from "@void/react";
-import { GameController, SquaresFour } from "@phosphor-icons/react";
+import { GameController } from "@phosphor-icons/react";
 import { cn } from "cn";
 import { Card } from "@/components/ui/card";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
@@ -95,16 +95,6 @@ function collectStats(games: Array<GameRow>, plays: Array<Play>): Array<GameStat
 export default function StatsPage({ games, plays }: Props) {
   const rows = collectStats(games, plays);
 
-  const totals = rows.reduce(
-    (sum, row) => ({
-      played: sum.played + row.played,
-      wins: sum.wins + row.wins,
-      losses: sum.losses + row.losses,
-      bestStreak: Math.max(sum.bestStreak, row.bestStreak),
-    }),
-    { played: 0, wins: 0, losses: 0, bestStreak: 0 },
-  );
-
   return (
     <main className="mx-auto w-full max-w-6xl px-4 pb-16">
       <section className="flex flex-wrap items-baseline justify-between gap-2 pb-6 pt-8 sm:pt-10">
@@ -192,34 +182,6 @@ export default function StatsPage({ games, plays }: Props) {
                 </dl>
               </li>
             ))}
-            <li className="bg-muted/40 px-5 py-5 sm:px-4 sm:py-3">
-              <div className="flex items-center gap-3">
-                <span className="grid size-8 shrink-0 place-items-center rounded-md bg-muted">
-                  <SquaresFour className="size-4 text-muted-foreground" aria-hidden="true" />
-                </span>
-                <div className="min-w-0 text-sm font-semibold text-muted-foreground">All games</div>
-              </div>
-              <dl className="mt-3 grid grid-cols-4 gap-3 text-center">
-                <div>
-                  <dt className="text-[11px] font-medium text-muted-foreground">Played</dt>
-                  <dd className="mt-1 text-sm font-semibold tabular-nums">{totals.played}</dd>
-                </div>
-                <div>
-                  <dt className="text-[11px] font-medium text-muted-foreground">Wins</dt>
-                  <dd className="mt-1 text-sm font-semibold tabular-nums">{totals.wins}</dd>
-                </div>
-                <div>
-                  <dt className="text-[11px] font-medium text-muted-foreground">Losses</dt>
-                  <dd className="mt-1 text-sm font-semibold tabular-nums">{totals.losses}</dd>
-                </div>
-                <div>
-                  <dt className="text-[11px] font-medium text-muted-foreground">Best streak</dt>
-                  <dd className="mt-1 text-sm font-semibold tabular-nums text-primary">
-                    {totals.bestStreak}
-                  </dd>
-                </div>
-              </dl>
-            </li>
           </ul>
 
           {/* Desktop: full table */}
@@ -303,30 +265,6 @@ export default function StatsPage({ games, plays }: Props) {
                   </tr>
                 ))}
               </tbody>
-              <tfoot>
-                <tr className="border-t border-border/60 bg-muted/40 text-xs text-muted-foreground">
-                  <th scope="row" className="px-4 py-2.5 text-left font-medium">
-                    <div className="flex items-center gap-2.5">
-                      <span className="grid size-8 shrink-0 place-items-center rounded-md bg-muted">
-                        <SquaresFour className="size-4 text-muted-foreground" aria-hidden="true" />
-                      </span>
-                      <span className="text-muted-foreground">All games</span>
-                    </div>
-                  </th>
-                  <td className="px-4 py-2.5 text-center font-semibold tabular-nums">
-                    {totals.played}
-                  </td>
-                  <td className="px-4 py-2.5 text-center font-semibold tabular-nums">
-                    {totals.wins}
-                  </td>
-                  <td className="px-4 py-2.5 text-center font-semibold tabular-nums">
-                    {totals.losses}
-                  </td>
-                  <td className="px-3 py-2 text-center font-semibold tabular-nums text-primary">
-                    {totals.bestStreak}
-                  </td>
-                </tr>
-              </tfoot>
             </table>
           </div>
         </Card>
