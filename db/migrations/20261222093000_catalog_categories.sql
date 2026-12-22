@@ -1,4 +1,5 @@
 -- Data migration: sync the curated shared catalog from catalog-games.json.
+-- void:allow-destructive
 -- The catalog migration (20261221000000) added the shared table and backfilled
 -- it from user games; the curated rows themselves were seeded out-of-band, so
 -- the category column added in 20261221201507 never got values on the deployed
