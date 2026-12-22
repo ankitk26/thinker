@@ -4,7 +4,7 @@ import type { Props } from "../../pages/discover.server";
 
 type CatalogGame = Props["games"][number];
 
-/** One catalog game: icon, name, clamped description, add/open actions. */
+/** One catalog game: icon, name, full description, add/open actions. */
 export function GameCard({
   game,
   pending,
@@ -40,9 +40,7 @@ export function GameCard({
         </span>
         <div className="min-w-0 flex-1">
           <h3 className="truncate text-sm font-semibold tracking-tight">{game.name}</h3>
-          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
-            {game.description}
-          </p>
+          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{game.description}</p>
         </div>
       </div>
 
