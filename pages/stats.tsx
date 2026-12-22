@@ -110,98 +110,186 @@ export default function StatsPage({ games, plays }: Props) {
         </Empty>
       ) : (
         <Card className="gap-0 py-0">
-          <table className="w-full table-fixed border-collapse text-left">
-            <caption className="sr-only">All-time stats per game</caption>
-            <colgroup>
-              <col />
-              <col className="w-20 sm:w-24" />
-              <col className="w-20 sm:w-24" />
-              <col className="w-20 sm:w-24" />
-              <col className="w-24 sm:w-28" />
-            </colgroup>
-            <thead>
-              <tr className="border-b border-border/60 bg-muted/70 text-xs text-muted-foreground">
-                <th scope="col" className="px-3 py-2.5 font-medium">
-                  Game
-                </th>
-                <th scope="col" className="px-3 py-2.5 text-center font-medium">
-                  Played
-                </th>
-                <th scope="col" className="px-3 py-2.5 text-center font-medium">
-                  Wins
-                </th>
-                <th scope="col" className="px-3 py-2.5 text-center font-medium">
-                  Losses
-                </th>
-                <th scope="col" className="px-3 py-2.5 text-center font-medium">
-                  Best streak
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map(({ game, played, wins, losses, bestStreak }) => (
-                <tr key={game.id} className="border-b border-border/60 last:border-b-0">
-                  <th scope="row" className="min-w-0 px-3 py-2 font-medium">
-                    {game.url ? (
-                      <GameLink
-                        name={game.name}
-                        url={game.url}
-                        className="block max-w-full truncate underline-offset-4 hover:text-primary hover:underline"
-                      >
-                        {game.name}
-                      </GameLink>
-                    ) : (
-                      <span className="block max-w-full truncate">{game.name}</span>
-                    )}
+          {/* Mobile: stacked stat rows, no horizontal scrolling */}
+          <ul className="divide-y divide-border/60 sm:hidden">
+            {rows.map(({ game, played, wins, losses, bestStreak }) => (
+              <li key={game.id} className="px-4 py-3">
+                <div className="text-sm font-medium">
+                  {game.url ? (
+                    <GameLink
+                      name={game.name}
+                      url={game.url}
+                      className="underline-offset-4 hover:text-primary hover:underline"
+                    >
+                      {game.name}
+                    </GameLink>
+                  ) : (
+                    <span>{game.name}</span>
+                  )}
+                </div>
+                <dl className="mt-2 grid grid-cols-4 gap-2 text-center">
+                  <div>
+                    <dt className="text-[10px] font-medium text-muted-foreground">Played</dt>
+                    <dd className="text-sm font-semibold tabular-nums">{played}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-[10px] font-medium text-muted-foreground">Wins</dt>
+                    <dd
+                      className={cn(
+                        "text-sm font-semibold tabular-nums",
+                        wins > 0 ? "text-foreground" : "text-muted-foreground/40",
+                      )}
+                    >
+                      {wins}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[10px] font-medium text-muted-foreground">Losses</dt>
+                    <dd
+                      className={cn(
+                        "text-sm font-semibold tabular-nums",
+                        losses > 0 ? "text-foreground/70" : "text-muted-foreground/40",
+                      )}
+                    >
+                      {losses}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[10px] font-medium text-muted-foreground">Best streak</dt>
+                    <dd
+                      className={cn(
+                        "text-sm font-semibold tabular-nums",
+                        bestStreak > 0 ? "text-primary" : "text-muted-foreground/40",
+                      )}
+                    >
+                      {bestStreak}
+                    </dd>
+                  </div>
+                </dl>
+              </li>
+            ))}
+            <li className="bg-muted/40 px-4 py-3">
+              <div className="text-sm font-medium text-muted-foreground">All games</div>
+              <dl className="mt-2 grid grid-cols-4 gap-2 text-center">
+                <div>
+                  <dt className="text-[10px] font-medium text-muted-foreground">Played</dt>
+                  <dd className="text-sm font-semibold tabular-nums">{totals.played}</dd>
+                </div>
+                <div>
+                  <dt className="text-[10px] font-medium text-muted-foreground">Wins</dt>
+                  <dd className="text-sm font-semibold tabular-nums">{totals.wins}</dd>
+                </div>
+                <div>
+                  <dt className="text-[10px] font-medium text-muted-foreground">Losses</dt>
+                  <dd className="text-sm font-semibold tabular-nums">{totals.losses}</dd>
+                </div>
+                <div>
+                  <dt className="text-[10px] font-medium text-muted-foreground">Best streak</dt>
+                  <dd className="text-sm font-semibold tabular-nums text-primary">
+                    {totals.bestStreak}
+                  </dd>
+                </div>
+              </dl>
+            </li>
+          </ul>
+
+          {/* Desktop: full table */}
+          <div className="hidden sm:block">
+            <table className="w-full table-fixed border-collapse text-left">
+              <caption className="sr-only">All-time stats per game</caption>
+              <colgroup>
+                <col />
+                <col className="w-24" />
+                <col className="w-24" />
+                <col className="w-24" />
+                <col className="w-28" />
+              </colgroup>
+              <thead>
+                <tr className="border-b border-border/60 bg-muted/70 text-xs text-muted-foreground">
+                  <th scope="col" className="px-3 py-2.5 font-medium">
+                    Game
                   </th>
-                  <td className="px-3 py-2 text-center text-xs font-semibold tabular-nums">
-                    {played}
+                  <th scope="col" className="px-3 py-2.5 text-center font-medium">
+                    Played
+                  </th>
+                  <th scope="col" className="px-3 py-2.5 text-center font-medium">
+                    Wins
+                  </th>
+                  <th scope="col" className="px-3 py-2.5 text-center font-medium">
+                    Losses
+                  </th>
+                  <th scope="col" className="px-3 py-2.5 text-center font-medium">
+                    Best streak
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map(({ game, played, wins, losses, bestStreak }) => (
+                  <tr key={game.id} className="border-b border-border/60 last:border-b-0">
+                    <th scope="row" className="min-w-0 px-3 py-2 font-medium">
+                      {game.url ? (
+                        <GameLink
+                          name={game.name}
+                          url={game.url}
+                          className="block max-w-full truncate underline-offset-4 hover:text-primary hover:underline"
+                        >
+                          {game.name}
+                        </GameLink>
+                      ) : (
+                        <span className="block max-w-full truncate">{game.name}</span>
+                      )}
+                    </th>
+                    <td className="px-3 py-2 text-center text-xs font-semibold tabular-nums">
+                      {played}
+                    </td>
+                    <td
+                      className={cn(
+                        "px-3 py-2 text-center text-xs font-semibold tabular-nums",
+                        wins > 0 ? "text-foreground" : "text-muted-foreground/40",
+                      )}
+                    >
+                      {wins}
+                    </td>
+                    <td
+                      className={cn(
+                        "px-3 py-2 text-center text-xs font-semibold tabular-nums",
+                        losses > 0 ? "text-foreground/70" : "text-muted-foreground/40",
+                      )}
+                    >
+                      {losses}
+                    </td>
+                    <td
+                      className={cn(
+                        "px-3 py-2 text-center text-xs font-semibold tabular-nums",
+                        bestStreak > 0 ? "text-primary" : "text-muted-foreground/40",
+                      )}
+                    >
+                      {bestStreak}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr className="border-t border-border/60 bg-muted/40 text-xs text-muted-foreground">
+                  <th scope="row" className="px-3 py-2 text-left font-medium">
+                    All games
+                  </th>
+                  <td className="px-3 py-2 text-center font-semibold tabular-nums">
+                    {totals.played}
                   </td>
-                  <td
-                    className={cn(
-                      "px-3 py-2 text-center text-xs font-semibold tabular-nums",
-                      wins > 0 ? "text-foreground" : "text-muted-foreground/40",
-                    )}
-                  >
-                    {wins}
+                  <td className="px-3 py-2 text-center font-semibold tabular-nums">
+                    {totals.wins}
                   </td>
-                  <td
-                    className={cn(
-                      "px-3 py-2 text-center text-xs font-semibold tabular-nums",
-                      losses > 0 ? "text-foreground/70" : "text-muted-foreground/40",
-                    )}
-                  >
-                    {losses}
+                  <td className="px-3 py-2 text-center font-semibold tabular-nums">
+                    {totals.losses}
                   </td>
-                  <td
-                    className={cn(
-                      "px-3 py-2 text-center text-xs font-semibold tabular-nums",
-                      bestStreak > 0 ? "text-primary" : "text-muted-foreground/40",
-                    )}
-                  >
-                    {bestStreak}
+                  <td className="px-3 py-2 text-center font-semibold tabular-nums text-primary">
+                    {totals.bestStreak}
                   </td>
                 </tr>
-              ))}
-            </tbody>
-            <tfoot>
-              <tr className="border-t border-border/60 bg-muted/40 text-xs text-muted-foreground">
-                <th scope="row" className="px-3 py-2 text-left font-medium">
-                  All games
-                </th>
-                <td className="px-3 py-2 text-center font-semibold tabular-nums">
-                  {totals.played}
-                </td>
-                <td className="px-3 py-2 text-center font-semibold tabular-nums">{totals.wins}</td>
-                <td className="px-3 py-2 text-center font-semibold tabular-nums">
-                  {totals.losses}
-                </td>
-                <td className="px-3 py-2 text-center font-semibold tabular-nums text-primary">
-                  {totals.bestStreak}
-                </td>
-              </tr>
-            </tfoot>
-          </table>
+              </tfoot>
+            </table>
+          </div>
         </Card>
       )}
     </main>
