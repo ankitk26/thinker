@@ -1,8 +1,8 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "4ff87d0a-6e3c-4fe2-9892-d8350e6526c5",
-  "prevId": "9d4c2e8a-51b7-4f3c-a6d9-7e2b1c4f8a03",
+  "id": "a7b3c9e1-52f4-4d08-9b6a-3c1e8f2d7a94",
+  "prevId": "4ff87d0a-6e3c-4fe2-9892-d8350e6526c5",
   "tables": {
     "catalog_games": {
       "name": "catalog_games",
