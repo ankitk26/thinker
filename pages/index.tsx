@@ -457,7 +457,7 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                           <tr key={game.id} className="border-b border-border/60 last:border-b-0">
                             <th
                               scope="row"
-                              className="sticky left-0 z-10 border-r border-border/60 bg-card px-3 py-2 text-left font-medium"
+                              className="sticky left-0 z-10 border-r border-border/60 bg-card px-3 py-2 text-left text-sm font-medium"
                             >
                               {game.url ? (
                                 <GameLink
