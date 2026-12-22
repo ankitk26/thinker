@@ -1,4 +1,5 @@
 import { Link } from "@void/react";
+import { GameController, SquaresFour } from "@phosphor-icons/react";
 import { cn } from "cn";
 import { Card } from "@/components/ui/card";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
@@ -16,6 +17,26 @@ type GameStats = {
   losses: number;
   bestStreak: number;
 };
+
+/** Icon tile for a game: its catalog SVG icon, or a fallback glyph. */
+function GameIcon({ game }: { game: GameRow }) {
+  const iconUrl = game.icon ?? "";
+
+  // Reject protocol-relative URLs ("//host/x.svg"), which would inherit the
+  // page scheme and can point anywhere.
+  const iconLink =
+    /^https?:\/\//i.test(iconUrl) || (iconUrl.startsWith("/") && !iconUrl.startsWith("//"));
+
+  return (
+    <span className="grid size-8 shrink-0 place-items-center rounded-md bg-muted">
+      {iconLink ? (
+        <img src={game.icon ?? undefined} alt="" loading="lazy" className="size-5 rounded-[4px]" />
+      ) : (
+        <GameController className="size-4 text-muted-foreground" aria-hidden="true" />
+      )}
+    </span>
+  );
+}
 
 /** Days since the epoch, so calendar gaps between play days are detectable. */
 function dayNumber(day: string): number {
@@ -113,30 +134,33 @@ export default function StatsPage({ games, plays }: Props) {
           {/* Mobile: stacked stat rows, no horizontal scrolling */}
           <ul className="divide-y divide-border/60 sm:hidden">
             {rows.map(({ game, played, wins, losses, bestStreak }) => (
-              <li key={game.id} className="px-4 py-3">
-                <div className="text-sm font-medium">
-                  {game.url ? (
-                    <GameLink
-                      name={game.name}
-                      url={game.url}
-                      className="underline-offset-4 hover:text-primary hover:underline"
-                    >
-                      {game.name}
-                    </GameLink>
-                  ) : (
-                    <span>{game.name}</span>
-                  )}
+              <li key={game.id} className="px-5 py-5 sm:px-4 sm:py-3">
+                <div className="flex items-center gap-3">
+                  <GameIcon game={game} />
+                  <div className="min-w-0 text-sm font-semibold">
+                    {game.url ? (
+                      <GameLink
+                        name={game.name}
+                        url={game.url}
+                        className="underline-offset-4 hover:text-primary hover:underline"
+                      >
+                        {game.name}
+                      </GameLink>
+                    ) : (
+                      <span>{game.name}</span>
+                    )}
+                  </div>
                 </div>
-                <dl className="mt-2 grid grid-cols-4 gap-2 text-center">
+                <dl className="mt-3 grid grid-cols-4 gap-3 text-center">
                   <div>
-                    <dt className="text-[10px] font-medium text-muted-foreground">Played</dt>
-                    <dd className="text-sm font-semibold tabular-nums">{played}</dd>
+                    <dt className="text-[11px] font-medium text-muted-foreground">Played</dt>
+                    <dd className="mt-1 text-sm font-semibold tabular-nums">{played}</dd>
                   </div>
                   <div>
-                    <dt className="text-[10px] font-medium text-muted-foreground">Wins</dt>
+                    <dt className="text-[11px] font-medium text-muted-foreground">Wins</dt>
                     <dd
                       className={cn(
-                        "text-sm font-semibold tabular-nums",
+                        "mt-1 text-sm font-semibold tabular-nums",
                         wins > 0 ? "text-foreground" : "text-muted-foreground/40",
                       )}
                     >
@@ -144,10 +168,10 @@ export default function StatsPage({ games, plays }: Props) {
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[10px] font-medium text-muted-foreground">Losses</dt>
+                    <dt className="text-[11px] font-medium text-muted-foreground">Losses</dt>
                     <dd
                       className={cn(
-                        "text-sm font-semibold tabular-nums",
+                        "mt-1 text-sm font-semibold tabular-nums",
                         losses > 0 ? "text-foreground/70" : "text-muted-foreground/40",
                       )}
                     >
@@ -155,10 +179,10 @@ export default function StatsPage({ games, plays }: Props) {
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[10px] font-medium text-muted-foreground">Best streak</dt>
+                    <dt className="text-[11px] font-medium text-muted-foreground">Best streak</dt>
                     <dd
                       className={cn(
-                        "text-sm font-semibold tabular-nums",
+                        "mt-1 text-sm font-semibold tabular-nums",
                         bestStreak > 0 ? "text-primary" : "text-muted-foreground/40",
                       )}
                     >
@@ -168,24 +192,29 @@ export default function StatsPage({ games, plays }: Props) {
                 </dl>
               </li>
             ))}
-            <li className="bg-muted/40 px-4 py-3">
-              <div className="text-sm font-medium text-muted-foreground">All games</div>
-              <dl className="mt-2 grid grid-cols-4 gap-2 text-center">
+            <li className="bg-muted/40 px-5 py-5 sm:px-4 sm:py-3">
+              <div className="flex items-center gap-3">
+                <span className="grid size-8 shrink-0 place-items-center rounded-md bg-muted">
+                  <SquaresFour className="size-4 text-muted-foreground" aria-hidden="true" />
+                </span>
+                <div className="min-w-0 text-sm font-semibold text-muted-foreground">All games</div>
+              </div>
+              <dl className="mt-3 grid grid-cols-4 gap-3 text-center">
                 <div>
-                  <dt className="text-[10px] font-medium text-muted-foreground">Played</dt>
-                  <dd className="text-sm font-semibold tabular-nums">{totals.played}</dd>
+                  <dt className="text-[11px] font-medium text-muted-foreground">Played</dt>
+                  <dd className="mt-1 text-sm font-semibold tabular-nums">{totals.played}</dd>
                 </div>
                 <div>
-                  <dt className="text-[10px] font-medium text-muted-foreground">Wins</dt>
-                  <dd className="text-sm font-semibold tabular-nums">{totals.wins}</dd>
+                  <dt className="text-[11px] font-medium text-muted-foreground">Wins</dt>
+                  <dd className="mt-1 text-sm font-semibold tabular-nums">{totals.wins}</dd>
                 </div>
                 <div>
-                  <dt className="text-[10px] font-medium text-muted-foreground">Losses</dt>
-                  <dd className="text-sm font-semibold tabular-nums">{totals.losses}</dd>
+                  <dt className="text-[11px] font-medium text-muted-foreground">Losses</dt>
+                  <dd className="mt-1 text-sm font-semibold tabular-nums">{totals.losses}</dd>
                 </div>
                 <div>
-                  <dt className="text-[10px] font-medium text-muted-foreground">Best streak</dt>
-                  <dd className="text-sm font-semibold tabular-nums text-primary">
+                  <dt className="text-[11px] font-medium text-muted-foreground">Best streak</dt>
+                  <dd className="mt-1 text-sm font-semibold tabular-nums text-primary">
                     {totals.bestStreak}
                   </dd>
                 </div>
@@ -206,19 +235,19 @@ export default function StatsPage({ games, plays }: Props) {
               </colgroup>
               <thead>
                 <tr className="border-b border-border/60 bg-muted/70 text-xs text-muted-foreground">
-                  <th scope="col" className="px-3 py-2.5 font-medium">
+                  <th scope="col" className="px-4 py-3 font-medium">
                     Game
                   </th>
-                  <th scope="col" className="px-3 py-2.5 text-center font-medium">
+                  <th scope="col" className="px-4 py-3 text-center font-medium">
                     Played
                   </th>
-                  <th scope="col" className="px-3 py-2.5 text-center font-medium">
+                  <th scope="col" className="px-4 py-3 text-center font-medium">
                     Wins
                   </th>
-                  <th scope="col" className="px-3 py-2.5 text-center font-medium">
+                  <th scope="col" className="px-4 py-3 text-center font-medium">
                     Losses
                   </th>
-                  <th scope="col" className="px-3 py-2.5 text-center font-medium">
+                  <th scope="col" className="px-4 py-3 text-center font-medium">
                     Best streak
                   </th>
                 </tr>
@@ -226,25 +255,30 @@ export default function StatsPage({ games, plays }: Props) {
               <tbody>
                 {rows.map(({ game, played, wins, losses, bestStreak }) => (
                   <tr key={game.id} className="border-b border-border/60 last:border-b-0">
-                    <th scope="row" className="min-w-0 px-3 py-2 font-medium">
-                      {game.url ? (
-                        <GameLink
-                          name={game.name}
-                          url={game.url}
-                          className="block max-w-full truncate underline-offset-4 hover:text-primary hover:underline"
-                        >
-                          {game.name}
-                        </GameLink>
-                      ) : (
-                        <span className="block max-w-full truncate">{game.name}</span>
-                      )}
+                    <th scope="row" className="min-w-0 px-4 py-2.5 font-medium">
+                      <div className="flex items-center gap-2.5">
+                        <GameIcon game={game} />
+                        <span className="min-w-0">
+                          {game.url ? (
+                            <GameLink
+                              name={game.name}
+                              url={game.url}
+                              className="block max-w-full truncate underline-offset-4 hover:text-primary hover:underline"
+                            >
+                              {game.name}
+                            </GameLink>
+                          ) : (
+                            <span className="block max-w-full truncate">{game.name}</span>
+                          )}
+                        </span>
+                      </div>
                     </th>
-                    <td className="px-3 py-2 text-center text-xs font-semibold tabular-nums">
+                    <td className="px-4 py-2.5 text-center text-xs font-semibold tabular-nums">
                       {played}
                     </td>
                     <td
                       className={cn(
-                        "px-3 py-2 text-center text-xs font-semibold tabular-nums",
+                        "px-4 py-2.5 text-center text-xs font-semibold tabular-nums",
                         wins > 0 ? "text-foreground" : "text-muted-foreground/40",
                       )}
                     >
@@ -252,7 +286,7 @@ export default function StatsPage({ games, plays }: Props) {
                     </td>
                     <td
                       className={cn(
-                        "px-3 py-2 text-center text-xs font-semibold tabular-nums",
+                        "px-4 py-2.5 text-center text-xs font-semibold tabular-nums",
                         losses > 0 ? "text-foreground/70" : "text-muted-foreground/40",
                       )}
                     >
@@ -260,7 +294,7 @@ export default function StatsPage({ games, plays }: Props) {
                     </td>
                     <td
                       className={cn(
-                        "px-3 py-2 text-center text-xs font-semibold tabular-nums",
+                        "px-4 py-2.5 text-center text-xs font-semibold tabular-nums",
                         bestStreak > 0 ? "text-primary" : "text-muted-foreground/40",
                       )}
                     >
@@ -271,16 +305,21 @@ export default function StatsPage({ games, plays }: Props) {
               </tbody>
               <tfoot>
                 <tr className="border-t border-border/60 bg-muted/40 text-xs text-muted-foreground">
-                  <th scope="row" className="px-3 py-2 text-left font-medium">
-                    All games
+                  <th scope="row" className="px-4 py-2.5 text-left font-medium">
+                    <div className="flex items-center gap-2.5">
+                      <span className="grid size-8 shrink-0 place-items-center rounded-md bg-muted">
+                        <SquaresFour className="size-4 text-muted-foreground" aria-hidden="true" />
+                      </span>
+                      <span className="text-muted-foreground">All games</span>
+                    </div>
                   </th>
-                  <td className="px-3 py-2 text-center font-semibold tabular-nums">
+                  <td className="px-4 py-2.5 text-center font-semibold tabular-nums">
                     {totals.played}
                   </td>
-                  <td className="px-3 py-2 text-center font-semibold tabular-nums">
+                  <td className="px-4 py-2.5 text-center font-semibold tabular-nums">
                     {totals.wins}
                   </td>
-                  <td className="px-3 py-2 text-center font-semibold tabular-nums">
+                  <td className="px-4 py-2.5 text-center font-semibold tabular-nums">
                     {totals.losses}
                   </td>
                   <td className="px-3 py-2 text-center font-semibold tabular-nums text-primary">

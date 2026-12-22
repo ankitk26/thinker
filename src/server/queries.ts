@@ -19,6 +19,7 @@ const gameColumns = {
   catalogGameId: games.catalogGameId,
   name: sql<string>`case when ${games.name} = '' then ${catalogGames.name} else ${games.name} end`,
   url: sql<string | null>`coalesce(${games.url}, ${catalogGames.url})`,
+  icon: catalogGames.icon,
 };
 
 function gameRows() {
