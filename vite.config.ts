@@ -23,7 +23,38 @@ export default defineConfig({
       "thinker/no-null-ternary": "error",
       "oxc/no-accumulating-spread": "error",
       "shadcn/no-raw-colors": "error",
-      "shadcn/no-restyle": ["error", { allow: ["layout"] }],
+      "shadcn/no-restyle": [
+        "error",
+        {
+          allow: ["layout"],
+          contracts: [
+            // The puzzle log colors and shapes buttons by game-result status
+            // (day cells, today ring) and sizes their labels; the Button
+            // variants can't express those states. Heights, vertical padding,
+            // borders, and motion stay component-owned; pages may widen
+            // horizontal padding (nav pills).
+            { pattern: "^Button$", allow: ["layout", "typography", "px-*", "color", "shape"] },
+            // Day-marking toggles carry status colors, like the day cells.
+            { pattern: "^Toggle$", allow: ["layout", "color"] },
+            { pattern: "^ToggleGroupItem$", allow: ["layout", "typography"] },
+            // Cards and the empty state set their internal rhythm per screen.
+            { pattern: "^Card$", allow: ["layout", "spacing"] },
+            { pattern: "^CardContent$", allow: ["layout", "spacing"] },
+            { pattern: "^Empty$", allow: ["layout", "spacing"] },
+            // The search input clears room for its leading/trailing icons.
+            { pattern: "^Input$", allow: ["layout", "spacing"] },
+            // The account avatar is the app's one solid-primary identity chip.
+            { pattern: "^AvatarFallback$", allow: ["layout", "color", "typography"] },
+            // The destructive sign-out item.
+            { pattern: "^DropdownMenuItem$", allow: ["layout", "color"] },
+            // GameLink is behavior-only by design; usage sites own the styling.
+            {
+              pattern: "^GameLink$",
+              allow: ["layout", "typography", "color", "shape", "motion"],
+            },
+          ],
+        },
+      ],
       "shadcn/no-arbitrary-values": ["error", { allow: ["layout"] }],
       "anti-slop/no-array-filter-map": "error",
       "anti-slop/no-reduce-accumulator-copy": "error",

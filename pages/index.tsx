@@ -18,7 +18,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Toggle, ToggleGroup } from "@ui-sdk/react/toggle";
+import { ToggleGroup } from "@ui-sdk/react/toggle";
+import { Toggle } from "@/components/ui/toggle";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -37,7 +38,7 @@ type PlayStatus = "completed" | "played" | null;
 
 type GameRow = Props["games"][number];
 
-const iconButtonClass = "size-6 p-0 text-muted-foreground";
+const iconButtonClass = "text-muted-foreground";
 
 const succeededButtonClass = cn(
   iconButtonClass,
@@ -309,17 +310,13 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
             >
               <SelectTrigger
                 aria-label="Select month"
-                className="h-9 w-full min-w-0 justify-between text-sm font-semibold sm:h-8 sm:w-fit sm:min-w-36"
+                className="h-9 w-full min-w-0 justify-between sm:h-8 sm:w-fit sm:min-w-36"
               >
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent className="max-w-[calc(100vw-2rem)] min-w-44 p-1 text-sm">
+              <SelectContent className="max-w-[calc(100vw-2rem)] min-w-44">
                 {monthOptions.map((option) => (
-                  <SelectItem
-                    key={option.value}
-                    value={option.value}
-                    className="flex cursor-default items-center justify-between gap-2 py-1.5 pl-1.5 pr-8 text-sm outline-none data-[selected]:font-semibold"
-                  >
+                  <SelectItem key={option.value} value={option.value}>
                     {option.label}
                   </SelectItem>
                 ))}
@@ -401,7 +398,7 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                               todayDay === day ? "date" : editingDay === day ? "true" : undefined
                             }
                             className={cn(
-                              "border-b border-hairline px-0 py-2.5 text-center text-[10px] font-medium tabular-nums",
+                              "border-b border-hairline px-0 py-2.5 text-center text-xs font-medium tabular-nums",
                               day === editingDay
                                 ? "font-semibold text-primary"
                                 : "text-muted-foreground",
@@ -411,7 +408,7 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                               <Button
                                 variant="ghost"
                                 size="icon-xs"
-                                className="mx-auto text-[10px]"
+                                className="mx-auto text-xs"
                                 onClick={() => {
                                   setEditingDay((current) => (current === day ? null : day));
                                 }}
@@ -427,19 +424,19 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                         ))}
                         <th
                           scope="col"
-                          className="border-b border-l border-hairline bg-wash-strong px-1 py-2.5 text-center text-[11px] font-medium text-muted-foreground"
+                          className="border-b border-l border-hairline bg-wash-strong px-1 py-2.5 text-center text-xs font-medium text-muted-foreground"
                         >
                           Best streak
                         </th>
                         <th
                           scope="col"
-                          className="border-b border-l border-hairline bg-wash-strong px-1 py-2.5 text-center text-[11px] font-medium text-muted-foreground"
+                          className="border-b border-l border-hairline bg-wash-strong px-1 py-2.5 text-center text-xs font-medium text-muted-foreground"
                         >
                           Wins
                         </th>
                         <th
                           scope="col"
-                          className="border-b border-l border-hairline bg-wash-strong px-1 py-2.5 text-center text-[11px] font-medium text-muted-foreground"
+                          className="border-b border-l border-hairline bg-wash-strong px-1 py-2.5 text-center text-xs font-medium text-muted-foreground"
                         >
                           Losses
                         </th>
@@ -494,6 +491,7 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                                             <Toggle
                                               value="completed"
 
+                                              size="icon"
                                               className={succeededButtonClass}
                                               aria-label={`${game.name}: played and succeeded`}
                                             />
@@ -509,6 +507,7 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                                             <Toggle
                                               value="played"
 
+                                              size="icon"
                                               className={failedButtonClass}
                                               aria-label={`${game.name}: played and failed`}
                                             />
@@ -663,13 +662,13 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                         <span className="min-w-0 truncate text-sm font-medium">{game.name}</span>
                       )}
                       {(stats.wins > 0 || stats.losses > 0) && (
-                        <span className="shrink-0 text-[10px] tabular-nums text-muted-foreground">
+                        <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
                           {stats.wins}W {stats.losses}L best {stats.bestStreak}
                         </span>
                       )}
                     </div>
 
-                    <div className="grid grid-cols-7 gap-1 text-center text-[10px] text-muted-foreground">
+                    <div className="grid grid-cols-7 gap-1 text-center text-xs text-muted-foreground">
                       {["S", "M", "T", "W", "T", "F", "S"].map((label, index) => (
                         <span key={index}>{label}</span>
                       ))}

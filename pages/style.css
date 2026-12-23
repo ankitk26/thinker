@@ -480,6 +480,11 @@ textarea {
     border-radius: calc(var(--radius) * 1.1 - 6px);
   }
 
+  /* The selected row reads as chosen, not just highlighted. */
+  [data-slot="select-item"][data-selected] {
+    font-weight: 600;
+  }
+
   /* --- Toggle: circle chip; pressed pops with a green fill --- */
   [data-slot="toggle"] {
     border: 2px solid color-mix(in oklab, var(--ink) 15%, transparent);

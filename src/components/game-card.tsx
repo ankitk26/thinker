@@ -32,7 +32,7 @@ export function GameCard({
               src={game.icon ?? undefined}
               alt=""
               loading="lazy"
-              className="size-6 rounded-[4px]"
+              className="size-6 rounded-sm"
             />
           ) : (
             <GameController className="size-5 text-muted-foreground" aria-hidden="true" />

@@ -38,7 +38,7 @@ export function Nav({ userName, userEmail }: { userName: string; userEmail: stri
             render={<Link href="/discover" activeMatch="prefix" prefetch="hover" />}
             variant="ghost"
             size="sm"
-            className="rounded-full px-3 font-semibold data-[void-active]:bg-primary data-[void-active]:text-primary-foreground sm:px-3.5"
+            className="px-3 data-[void-active]:bg-primary data-[void-active]:text-primary-foreground sm:px-3.5"
           >
             Discover
           </Button>
@@ -46,7 +46,7 @@ export function Nav({ userName, userEmail }: { userName: string; userEmail: stri
             render={<Link href="/stats" activeMatch="prefix" prefetch="hover" />}
             variant="ghost"
             size="sm"
-            className="rounded-full px-3 font-semibold data-[void-active]:bg-primary data-[void-active]:text-primary-foreground sm:px-3.5"
+            className="px-3 data-[void-active]:bg-primary data-[void-active]:text-primary-foreground sm:px-3.5"
           >
             Stats
           </Button>
@@ -54,7 +54,7 @@ export function Nav({ userName, userEmail }: { userName: string; userEmail: stri
             render={<Link href="/manage" activeMatch="prefix" prefetch="hover" />}
             variant="ghost"
             size="sm"
-            className="rounded-full px-3 font-semibold data-[void-active]:bg-primary data-[void-active]:text-primary-foreground sm:px-3.5"
+            className="px-3 data-[void-active]:bg-primary data-[void-active]:text-primary-foreground sm:px-3.5"
           >
             Manage
           </Button>

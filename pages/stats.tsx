@@ -30,7 +30,7 @@ function GameIcon({ game }: { game: GameRow }) {
   return (
     <span className="grid size-8 shrink-0 place-items-center rounded-md bg-muted">
       {iconLink ? (
-        <img src={game.icon ?? undefined} alt="" loading="lazy" className="size-5 rounded-[4px]" />
+        <img src={game.icon ?? undefined} alt="" loading="lazy" className="size-5 rounded-sm" />
       ) : (
         <GameController className="size-4 text-muted-foreground" aria-hidden="true" />
       )}
@@ -148,11 +148,11 @@ export default function StatsPage({ games, plays }: Props) {
                 </div>
                 <dl className="mt-3 grid grid-cols-4 gap-3 text-center">
                   <div>
-                    <dt className="text-[11px] font-medium text-muted-foreground">Played</dt>
+                    <dt className="text-xs font-medium text-muted-foreground">Played</dt>
                     <dd className="mt-1 text-sm font-semibold tabular-nums">{played}</dd>
                   </div>
                   <div>
-                    <dt className="text-[11px] font-medium text-muted-foreground">Wins</dt>
+                    <dt className="text-xs font-medium text-muted-foreground">Wins</dt>
                     <dd
                       className={cn(
                         "mt-1 text-sm font-semibold tabular-nums",
@@ -163,7 +163,7 @@ export default function StatsPage({ games, plays }: Props) {
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[11px] font-medium text-muted-foreground">Losses</dt>
+                    <dt className="text-xs font-medium text-muted-foreground">Losses</dt>
                     <dd
                       className={cn(
                         "mt-1 text-sm font-semibold tabular-nums",
@@ -174,7 +174,7 @@ export default function StatsPage({ games, plays }: Props) {
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[11px] font-medium text-muted-foreground">Best streak</dt>
+                    <dt className="text-xs font-medium text-muted-foreground">Best streak</dt>
                     <dd
                       className={cn(
                         "mt-1 text-sm font-semibold tabular-nums",
