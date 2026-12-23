@@ -105,7 +105,6 @@ export default function LoginPage() {
       <div className="flex w-full max-w-sm flex-col items-center gap-8">
         <p className="font-heading text-5xl font-extrabold tracking-tight transition-transform hover:-rotate-2">
           Thinker
-          <span className="text-primary">.</span>
         </p>
 
         <Card className="w-full">

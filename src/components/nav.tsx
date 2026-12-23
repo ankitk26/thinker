@@ -29,9 +29,6 @@ export function Nav({ userName, userEmail }: { userName: string; userEmail: stri
           className="font-heading text-xl font-extrabold tracking-tight transition-transform duration-150 hover:-rotate-2 sm:text-2xl"
         >
           Thinker
-          <span aria-hidden="true" className="ml-0.5 inline-block text-primary">
-            .
-          </span>
         </Link>
         <div className="ml-auto flex items-center gap-1 sm:gap-2">
           <Button
