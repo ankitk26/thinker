@@ -50,17 +50,18 @@ function categoryLabel(slug: CategorySlug): string {
   return CATEGORY_SECTIONS.find((section) => section.slug === slug)?.label ?? slug;
 }
 
-/** Per-category accent color for the section heading. */
+/** Per-category accent for section headings, from the chart palette so a
+    theme recolors every category at once (casual stays neutral). */
 const CATEGORY_ACCENTS: Record<CategorySlug, string> = {
-  word: "text-[#8bd977]",
-  geography: "text-[#6ec5d8]",
-  science: "text-[#b79bf0]",
-  trivia: "text-[#e6c35c]",
-  "video-games": "text-[#ff8a5c]",
-  music: "text-[#f594be]",
-  sports: "text-[#86aef5]",
-  "logic-puzzles": "text-[#f4f1ea]",
-  casual: "text-[#a3a099]",
+  word: "text-chart-1",
+  geography: "text-chart-6",
+  science: "text-chart-5",
+  trivia: "text-chart-3",
+  "video-games": "text-chart-7",
+  music: "text-chart-8",
+  sports: "text-chart-4",
+  "logic-puzzles": "text-chart-9",
+  casual: "text-muted-foreground",
 };
 
 const fetchErrorSchema = z.object({
@@ -115,12 +116,13 @@ export default function DiscoverPage({ games }: Props) {
   return (
     <main className="mx-auto w-full max-w-6xl px-4 pb-16">
       <section className="flex flex-wrap items-baseline justify-between gap-2 pb-2 pt-8 sm:pt-10">
-        <h1 className="font-heading text-3xl font-bold uppercase tracking-tight">Discover</h1>
+        <div>
+          <h1 className="font-heading text-4xl font-extrabold tracking-tight">Discover</h1>
+          <p className="mt-0.5 text-sm font-semibold text-muted-foreground">
+            Popular daily puzzles, ready to add. Your streaks live in your library.
+          </p>
+        </div>
       </section>
-
-      <p className="mb-6 text-xs text-muted-foreground">
-        Popular daily puzzles, ready to add. Your own streaks live in your library.
-      </p>
 
       {error && (
         <p className="mb-4 text-sm text-destructive" role="alert">
@@ -197,14 +199,14 @@ export default function DiscoverPage({ games }: Props) {
       </div>
 
       {rows.length === 0 ? (
-        <Empty className="rounded-lg border border-border px-6 py-14">
+        <Empty className="px-6 py-14">
           <EmptyHeader>
             <EmptyTitle>Nothing here yet</EmptyTitle>
             <EmptyDescription>Check back soon for more games.</EmptyDescription>
           </EmptyHeader>
         </Empty>
       ) : visible.length === 0 ? (
-        <Empty className="rounded-lg border border-border px-6 py-14">
+        <Empty className="px-6 py-14">
           <EmptyHeader>
             <EmptyTitle>No matches</EmptyTitle>
             <EmptyDescription>
@@ -225,12 +227,7 @@ export default function DiscoverPage({ games }: Props) {
               <section key={section.slug} className="mb-8">
                 {category === null && (
                   <div className="mb-3 flex items-baseline gap-3">
-                    <h2
-                      className={cn(
-                        "font-heading text-sm font-semibold uppercase tracking-widest",
-                        accent,
-                      )}
-                    >
+                    <h2 className={cn("font-heading text-lg font-bold tracking-tight", accent)}>
                       {section.label}
                     </h2>
                     <span className="text-xs text-muted-foreground">{section.games.length}</span>
@@ -253,7 +250,7 @@ export default function DiscoverPage({ games }: Props) {
           {leftovers.length > 0 && (
             <section className="mb-8">
               <div className="mb-3 flex items-baseline gap-3">
-                <h2 className="font-heading text-sm font-semibold uppercase tracking-widest text-muted-foreground">
+                <h2 className="font-heading text-lg font-bold tracking-tight text-muted-foreground">
                   Other
                 </h2>
                 <span className="text-xs text-muted-foreground">{leftovers.length}</span>

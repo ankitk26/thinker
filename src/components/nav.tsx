@@ -1,10 +1,19 @@
 import { Link, useRouter } from "@void/react";
 import { auth } from "void/client";
 import { SignOut } from "@phosphor-icons/react";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 
-export function Nav({ userName }: { userName: string }) {
+export function Nav({ userName, userEmail }: { userName: string; userEmail: string }) {
   const router = useRouter();
+  const initial = userName.trim().charAt(0).toUpperCase() || "?";
 
   async function signOut() {
     await auth.signOut();
@@ -12,17 +21,24 @@ export function Nav({ userName }: { userName: string }) {
   }
 
   return (
-    <header className="sticky top-0 z-10 border-b bg-background/95 backdrop-blur">
+    <header className="sticky top-0 z-10 border-b border-border bg-background/90 backdrop-blur">
       <div className="mx-auto flex w-full max-w-6xl items-center gap-1.5 px-4 py-3 sm:gap-2">
-        <Link href="/" prefetch="hover" className="font-heading text-sm font-bold sm:text-base">
-          Thinker<span className="text-primary">.</span>
+        <Link
+          href="/"
+          prefetch="hover"
+          className="font-heading text-xl font-extrabold tracking-tight transition-transform duration-150 hover:-rotate-2 sm:text-2xl"
+        >
+          Thinker
+          <span aria-hidden="true" className="ml-0.5 inline-block text-primary">
+            .
+          </span>
         </Link>
         <div className="ml-auto flex items-center gap-1 sm:gap-2">
           <Button
             render={<Link href="/discover" activeMatch="prefix" prefetch="hover" />}
             variant="ghost"
             size="sm"
-            className="px-2 data-[void-active]:bg-muted data-[void-active]:text-foreground sm:px-2.5"
+            className="rounded-full px-3 font-semibold data-[void-active]:bg-primary data-[void-active]:text-primary-foreground sm:px-3.5"
           >
             Discover
           </Button>
@@ -30,7 +46,7 @@ export function Nav({ userName }: { userName: string }) {
             render={<Link href="/stats" activeMatch="prefix" prefetch="hover" />}
             variant="ghost"
             size="sm"
-            className="px-2 data-[void-active]:bg-muted data-[void-active]:text-foreground sm:px-2.5"
+            className="rounded-full px-3 font-semibold data-[void-active]:bg-primary data-[void-active]:text-primary-foreground sm:px-3.5"
           >
             Stats
           </Button>
@@ -38,29 +54,45 @@ export function Nav({ userName }: { userName: string }) {
             render={<Link href="/manage" activeMatch="prefix" prefetch="hover" />}
             variant="ghost"
             size="sm"
-            className="px-2 data-[void-active]:bg-muted data-[void-active]:text-foreground sm:px-2.5"
+            className="rounded-full px-3 font-semibold data-[void-active]:bg-primary data-[void-active]:text-primary-foreground sm:px-3.5"
           >
             Manage
           </Button>
-          <span
-            className="hidden max-w-32 truncate text-xs text-muted-foreground sm:inline"
-            title={userName}
-          >
-            {userName}
-          </span>
-          <Button
-            variant="ghost"
-            size="sm"
-            className="px-2 sm:px-2.5"
-            aria-label="Sign out"
-            title="Sign out"
-            onClick={() => {
-              void signOut();
-            }}
-          >
-            <SignOut className="size-4 sm:hidden" aria-hidden="true" />
-            <span className="hidden sm:inline">Sign out</span>
-          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="rounded-full"
+                  aria-label={`Account menu for ${userName}`}
+                  title={userName}
+                />
+              }
+            >
+              <Avatar className="size-8">
+                <AvatarFallback className="bg-primary font-heading font-bold text-primary-foreground">
+                  {initial}
+                </AvatarFallback>
+              </Avatar>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" sideOffset={8} className="w-56">
+              <div className="flex min-w-0 flex-col gap-0.5 px-2 py-1.5">
+                <span className="truncate text-sm font-semibold">{userName}</span>
+                <span className="truncate text-xs text-muted-foreground">{userEmail}</span>
+              </div>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem
+                className="text-destructive data-highlighted:bg-tint-destructive-soft data-highlighted:text-destructive"
+                onSelect={() => {
+                  void signOut();
+                }}
+              >
+                <SignOut aria-hidden="true" />
+                Sign out
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </div>
     </header>

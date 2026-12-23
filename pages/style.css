@@ -1,6 +1,26 @@
 @layer ui-sdk;
 
-/* OpenMono (SIL OFL 1.1) — self-hosted in /fonts; see OFL.txt next to the files. */
+/* Self-hosted fonts (SIL OFL 1.1) — see OFL-*.txt next to the files. */
+
+/* Baloo 2 — chunky rounded display for headings (variable, 400–800). */
+@font-face {
+  font-family: "Baloo 2";
+  src: url("/fonts/Baloo2-Variable-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Nunito — soft friendly body (variable, 200–1000). */
+@font-face {
+  font-family: "Nunito";
+  src: url("/fonts/Nunito-Variable-latin.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* OpenMono (SIL OFL 1.1) — kept for occasional numeric/code accents. */
 @font-face {
   font-family: "OpenMono";
   src: url("/fonts/OpenMono-Regular.woff2") format("woff2");
@@ -47,63 +67,91 @@
 
 :root {
   /* Fonts */
-  --font-display: "OpenMono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --font-body: "OpenMono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: "Baloo 2", "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-body: "Nunito", ui-rounded, system-ui, sans-serif;
 
-  /* ui-sdk theme */
-  --ui-background: #0d0d0c;
-  --ui-foreground: #f4f1ea;
-  --ui-muted: #131312;
-  --ui-muted-foreground: #a3a099;
-  --ui-border: rgba(244, 241, 234, 0.09);
-  --ui-input: rgba(244, 241, 234, 0.2);
-  --ui-primary: oklch(0.768 0.233 130.85);
-  --ui-primary-foreground: oklch(0.405 0.101 131.063);
-  --ui-destructive: #ff4747;
-  --ui-ring: oklch(0.768 0.233 130.85);
-  --ui-ring-border: oklch(0.768 0.233 130.85);
-  --ui-overlay: rgba(0, 0, 0, 0.65);
-  --ui-radius: 10px;
+  /* ui-sdk theme — warm paper, chunky and playful */
+  --ui-background: #faf6ee;
+  --ui-foreground: #322c24;
+  --ui-muted: #f2ecdf;
+  --ui-muted-foreground: #8d8371;
+  --ui-border: #e6dcc8;
+  --ui-input: #d9cdb5;
+  --ui-primary: #43b649;
+  --ui-primary-foreground: #ffffff;
+  --ui-destructive: #ef5a44;
+  --ui-ring: #43b649;
+  --ui-ring-border: #43b649;
+  --ui-overlay: rgba(50, 44, 36, 0.45);
+  --ui-radius: 14px;
   --ui-spacing: 4px;
   --ui-font-size: 15.5px;
   --ui-line-height: 1.55;
-  --ui-font-sans: "OpenMono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ui-font-sans: "Nunito", ui-rounded, system-ui, sans-serif;
 
   /* shadcn design tokens */
-  --background: #050505;
-  --foreground: #f4f1ea;
-  --card: #0d0d0c;
-  --card-foreground: #f4f1ea;
-  --popover: #0d0d0c;
-  --popover-foreground: #f4f1ea;
-  --primary: oklch(0.768 0.233 130.85);
-  --primary-foreground: oklch(0.405 0.101 131.063);
-  --secondary: #131312;
-  --secondary-foreground: #f4f1ea;
-  --muted: #131312;
-  --muted-foreground: #a3a099;
-  --accent: #1a1a18;
-  --accent-foreground: #f4f1ea;
-  --destructive: #ff4747;
-  --border: rgba(244, 241, 234, 0.09);
-  --input: rgba(244, 241, 234, 0.2);
-  --ring: oklch(0.768 0.233 130.85);
-  --chart-1: oklch(0.768 0.233 130.85);
-  --chart-2: #ff5232;
-  --chart-3: #ff9b86;
-  --chart-4: #a3a099;
-  --chart-5: #6d6a63;
-  --radius: 10px;
-  --sidebar: #0d0d0c;
-  --sidebar-foreground: #f4f1ea;
-  --sidebar-primary: oklch(0.768 0.233 130.85);
-  --sidebar-primary-foreground: oklch(0.274 0.072 132.109);
-  --sidebar-accent: #1a1a18;
-  --sidebar-accent-foreground: #f4f1ea;
-  --sidebar-border: rgba(244, 241, 234, 0.09);
-  --sidebar-ring: oklch(0.768 0.233 130.85);
+  --background: #faf6ee;
+  --foreground: #322c24;
+  --card: #fffdf8;
+  --card-foreground: #322c24;
+  --popover: #fffdf8;
+  --popover-foreground: #322c24;
+  --primary: #43b649;
+  --primary-foreground: #ffffff;
+  --secondary: #f2ecdf;
+  --secondary-foreground: #322c24;
+  --muted: #f2ecdf;
+  --muted-foreground: #8d8371;
+  --accent: #f6efe0;
+  --accent-foreground: #322c24;
+  --destructive: #ef5a44;
+  --border: #e6dcc8;
+  --input: #d9cdb5;
+  --ring: #43b649;
+  --chart-1: #43b649;
+  --chart-2: #ef5a44;
+  --chart-3: #f5a623;
+  --chart-4: #4f9ef7;
+  --chart-5: #a06ee0;
+  --chart-6: #2d9db3;
+  --chart-7: #e2703a;
+  --chart-8: #d95f95;
+  --chart-9: #6f6aad;
+  --radius: 16px;
+  --sidebar: #fffdf8;
+  --sidebar-foreground: #322c24;
+  --sidebar-primary: #43b649;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f6efe0;
+  --sidebar-accent-foreground: #322c24;
+  --sidebar-border: #e6dcc8;
+  --sidebar-ring: #43b649;
 
-  color-scheme: dark;
+  /* Playful extras: ink used for sticker borders and hard offset shadows. */
+  --ink: #322c24;
+  /* Shape shared by every pressable control — buttons, select triggers,
+     toggles. 999px gives pills; a squared theme would set e.g. 10px. */
+  --control-radius: 999px;
+
+  /* Layering washes — every translucent fill and hairline the app uses,
+     derived from the palette so they re-mix when a theme changes it. */
+  --hairline: color-mix(in oklab, var(--border) 60%, transparent);
+  --wash-strong: color-mix(in oklab, var(--muted) 70%, transparent);
+  --wash-soft: color-mix(in oklab, var(--muted) 40%, transparent);
+  --tint-primary: color-mix(in oklab, var(--primary) 8%, transparent);
+  --tint-ring: color-mix(in oklab, var(--ring) 45%, transparent);
+  --tint-destructive: color-mix(in oklab, var(--destructive) 15%, transparent);
+  --tint-destructive-soft: color-mix(in oklab, var(--destructive) 10%, transparent);
+  --tint-destructive-strong: color-mix(in oklab, var(--destructive) 20%, transparent);
+  --hairline-destructive: color-mix(in oklab, var(--destructive) 40%, transparent);
+  --tint-foreground: color-mix(in oklab, var(--foreground) 5%, transparent);
+  --tint-muted: color-mix(in oklab, var(--muted-foreground) 15%, transparent);
+  --tint-muted-strong: color-mix(in oklab, var(--muted-foreground) 30%, transparent);
+  --foreground-dim: color-mix(in oklab, var(--foreground) 70%, transparent);
+  --muted-foreground-dim: color-mix(in oklab, var(--muted-foreground) 70%, transparent);
+  --faint: color-mix(in oklab, var(--muted-foreground) 40%, transparent);
+
+  color-scheme: light;
   color: var(--foreground);
   background: var(--background);
   font-family: var(--font-body);
@@ -125,7 +173,7 @@ html {
 }
 
 ::selection {
-  background: color-mix(in oklab, var(--primary) 32%, transparent);
+  background: color-mix(in oklab, var(--primary) 28%, transparent);
   color: var(--foreground);
 }
 
@@ -137,6 +185,10 @@ textarea {
 @theme inline {
   --font-heading: var(--font-display);
   --font-sans: var(--font-body);
+  --color-ink: var(--ink);
+  --shadow-sticker: 0 3px 0 0 var(--ink);
+  --shadow-sticker-lg: 0 4px 0 0 var(--ink);
+  --shadow-sticker-sm: 0 2px 0 0 var(--ink);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -146,6 +198,25 @@ textarea {
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar: var(--sidebar);
   --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-chart-7: var(--chart-7);
+  --color-chart-8: var(--chart-8);
+  --color-chart-9: var(--chart-9);
+  --color-hairline: var(--hairline);
+  --color-wash-strong: var(--wash-strong);
+  --color-wash-soft: var(--wash-soft);
+  --color-tint-primary: var(--tint-primary);
+  --color-tint-ring: var(--tint-ring);
+  --color-tint-destructive: var(--tint-destructive);
+  --color-tint-destructive-soft: var(--tint-destructive-soft);
+  --color-tint-destructive-strong: var(--tint-destructive-strong);
+  --color-hairline-destructive: var(--hairline-destructive);
+  --color-tint-foreground: var(--tint-foreground);
+  --color-tint-muted: var(--tint-muted);
+  --color-tint-muted-strong: var(--tint-muted-strong);
+  --color-foreground-dim: var(--foreground-dim);
+  --color-muted-foreground-dim: var(--muted-foreground-dim);
+  --color-faint: var(--faint);
   --color-chart-4: var(--chart-4);
   --color-chart-3: var(--chart-3);
   --color-chart-2: var(--chart-2);
@@ -178,37 +249,41 @@ textarea {
 }
 
 .dark {
-  --background: #050505;
+  --background: #181510;
   --foreground: #f4f1ea;
-  --card: #0d0d0c;
+  --card: #211d17;
   --card-foreground: #f4f1ea;
-  --popover: #0d0d0c;
+  --popover: #211d17;
   --popover-foreground: #f4f1ea;
-  --primary: oklch(0.768 0.233 130.85);
-  --primary-foreground: oklch(0.405 0.101 131.063);
-  --secondary: #131312;
+  --primary: #43b649;
+  --primary-foreground: #ffffff;
+  --secondary: #2a251d;
   --secondary-foreground: #f4f1ea;
-  --muted: #131312;
-  --muted-foreground: #a3a099;
-  --accent: #1a1a18;
+  --muted: #2a251d;
+  --muted-foreground: #a39a89;
+  --accent: #2a251d;
   --accent-foreground: #f4f1ea;
-  --destructive: #ff4747;
-  --border: rgba(244, 241, 234, 0.09);
+  --destructive: #ef5a44;
+  --border: rgba(244, 241, 234, 0.12);
   --input: rgba(244, 241, 234, 0.2);
-  --ring: oklch(0.768 0.233 130.85);
-  --chart-1: oklch(0.768 0.233 130.85);
-  --chart-2: #ff5232;
-  --chart-3: #ff9b86;
-  --chart-4: #a3a099;
-  --chart-5: #6d6a63;
-  --sidebar: #0d0d0c;
+  --ring: #43b649;
+  --chart-1: #43b649;
+  --chart-2: #ef5a44;
+  --chart-3: #f5a623;
+  --chart-4: #4f9ef7;
+  --chart-5: #a06ee0;
+  --chart-6: #2d9db3;
+  --chart-7: #e2703a;
+  --chart-8: #d95f95;
+  --chart-9: #6f6aad;
+  --sidebar: #211d17;
   --sidebar-foreground: #f4f1ea;
-  --sidebar-primary: oklch(0.768 0.233 130.85);
-  --sidebar-primary-foreground: oklch(0.274 0.072 132.109);
-  --sidebar-accent: #1a1a18;
+  --sidebar-primary: #43b649;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #2a251d;
   --sidebar-accent-foreground: #f4f1ea;
-  --sidebar-border: rgba(244, 241, 234, 0.09);
-  --sidebar-ring: oklch(0.768 0.233 130.85);
+  --sidebar-border: rgba(244, 241, 234, 0.12);
+  --sidebar-ring: #43b649;
 }
 
 @layer base {
@@ -220,5 +295,293 @@ textarea {
   }
   html {
     @apply font-sans;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Primitives — the app's entire visual language, keyed off each primitive's
+ * `data-slot`. Wrappers keep only layout (heights, padding, flex); everything
+ * you see — borders, fills, radius, shadows, motion — lives here and follows
+ * the tokens. Change a primitive's slot or the tokens above, and the whole
+ * app re-skins.
+ * ------------------------------------------------------------------------- */
+@layer components {
+  /* --- Buttons and select triggers: chunky pills with a hard offset
+       shadow. One skin, so any control sitting next to a button matches. --- */
+  [data-slot="button"],
+  [data-slot="select-trigger"] {
+    border: 2px solid var(--ink);
+    border-radius: var(--control-radius);
+    background: var(--card);
+    color: var(--foreground);
+    box-shadow: var(--shadow-sticker-sm);
+    font-weight: 600;
+    white-space: nowrap;
+    user-select: none;
+    transition:
+      transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1),
+      box-shadow 150ms cubic-bezier(0.34, 1.56, 0.64, 1),
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+
+  [data-slot="button"]:hover:not(:disabled):not([data-pending]):not([aria-disabled="true"]),
+  [data-slot="select-trigger"]:hover:not(:disabled):not([data-pending]):not([aria-disabled="true"]) {
+    transform: translate(-1px, -2px);
+    box-shadow: var(--shadow-sticker);
+  }
+
+  [data-slot="button"]:active:not(:disabled):not([data-pending]),
+  [data-slot="select-trigger"]:active:not(:disabled):not([data-pending]) {
+    transform: translate(1px, 2px);
+    box-shadow: none;
+  }
+
+  [data-slot="button"]:disabled,
+  [data-slot="button"][aria-disabled="true"],
+  [data-slot="button"][data-pending],
+  [data-slot="select-trigger"]:disabled,
+  [data-slot="select-trigger"][aria-disabled="true"],
+  [data-slot="select-trigger"][data-pending] {
+    opacity: 0.55;
+    transform: none;
+    cursor: not-allowed;
+  }
+
+  [data-slot="button"]:focus-visible,
+  [data-slot="select-trigger"]:focus-visible {
+    outline: none;
+    box-shadow:
+      var(--shadow-sticker-sm),
+      0 0 0 3px color-mix(in oklab, var(--ring) 45%, transparent);
+  }
+
+  [data-slot="button"][data-variant="solid"] {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font-weight: 800;
+  }
+
+  [data-slot="button"][data-variant="secondary"] {
+    background: var(--secondary);
+  }
+
+  [data-slot="button"][data-variant="ghost"] {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  [data-slot="button"][data-variant="ghost"]:hover:not(:disabled):not([data-pending]) {
+    background: var(--muted);
+    transform: none;
+    box-shadow: none;
+  }
+
+  [data-slot="button"][data-variant="ghost"]:active {
+    transform: none;
+  }
+
+  [data-slot="button"][data-variant="destructive"] {
+    background: color-mix(in oklab, var(--destructive) 10%, var(--card));
+    border-color: color-mix(in oklab, var(--destructive) 35%, transparent);
+    color: var(--destructive);
+    box-shadow: none;
+  }
+
+  [data-slot="button"][data-variant="link"] {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* --- Text inputs, textareas: soft ink outline, green focus --- */
+  [data-slot="input"],
+  [data-slot="textarea"],
+  [data-slot="combobox-input"],
+  [data-slot="number-input"],
+  [data-slot="password-input"] {
+    border: 2px solid color-mix(in oklab, var(--ink) 18%, transparent);
+    border-radius: calc(var(--radius) * 0.75);
+    background: var(--card);
+    transition:
+      border-color 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  [data-slot="input"]:hover,
+  [data-slot="textarea"]:hover {
+    border-color: color-mix(in oklab, var(--ink) 38%, transparent);
+  }
+
+  [data-slot="input"]:focus-visible,
+  [data-slot="textarea"]:focus-visible,
+  [data-slot="combobox-input"]:focus-visible,
+  [data-slot="number-input"]:focus-visible,
+  [data-slot="password-input"]:focus-visible {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 22%, transparent);
+  }
+
+  [data-slot="input"][aria-invalid],
+  [data-slot="textarea"][aria-invalid],
+  [data-slot="select-trigger"][aria-invalid] {
+    border-color: color-mix(in oklab, var(--destructive) 55%, transparent);
+  }
+
+  /* --- Floating panels: dialogs, selects, popovers, menus --- */
+  [data-slot="dialog-content"],
+  [data-slot="alert-dialog-content"],
+  [data-slot="select-content"],
+  [data-slot="popover-content"],
+  [data-slot="menu-content"],
+  [data-slot="combobox-content"],
+  [data-slot="autocomplete-content"],
+  [data-slot="hover-card-content"] {
+    border: 2px solid var(--ink);
+    border-radius: calc(var(--radius) * 1.1);
+    background: var(--popover);
+    box-shadow:
+      var(--shadow-sticker-lg),
+      0 16px 32px rgb(50 44 36 / 0.14);
+  }
+
+  /* --- Tooltip: ink plate --- */
+  [data-slot="tooltip-content"] {
+    background: var(--ink);
+    color: var(--background);
+    border-radius: calc(var(--radius) * 0.7);
+    font-weight: 700;
+  }
+
+  /* Highlighted rows inside floating panels (select, menu, combobox). */
+  [data-slot="select-item"][data-highlighted],
+  [data-slot="select-item"]:focus,
+  [data-slot="menu-item"][data-highlighted],
+  [data-slot="combobox-item"][data-highlighted],
+  [data-slot="autocomplete-item"][data-highlighted] {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  /* Rows inside floating panels share one shape. The radius nests flush
+     inside the panel skin: outer radius (radius × 1.1) minus its 2px border
+     minus the p-1 (4px) padding, so a highlighted row's corners follow the
+     panel's inner curve instead of poking out of it. */
+  [data-slot="select-item"],
+  [data-slot="menu-item"],
+  [data-slot="combobox-item"],
+  [data-slot="autocomplete-item"] {
+    border-radius: calc(var(--radius) * 1.1 - 6px);
+  }
+
+  /* --- Toggle: circle chip; pressed pops with a green fill --- */
+  [data-slot="toggle"] {
+    border: 2px solid color-mix(in oklab, var(--ink) 15%, transparent);
+    border-radius: var(--control-radius);
+    background: var(--card);
+    transition:
+      transform 220ms cubic-bezier(0.34, 1.8, 0.64, 1),
+      box-shadow 150ms ease,
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+
+  [data-slot="toggle"]:hover {
+    border-color: color-mix(in oklab, var(--ink) 45%, transparent);
+  }
+
+  [data-slot="toggle"]:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 45%, transparent);
+  }
+
+  [data-slot="toggle"]:active {
+    transform: scale(0.85);
+  }
+
+  [data-slot="toggle"][data-pressed],
+  [data-slot="toggle"][aria-pressed="true"] {
+    background: color-mix(in oklab, var(--primary) 14%, var(--card));
+    border-color: color-mix(in oklab, var(--primary) 45%, transparent);
+    color: var(--primary);
+    animation: pop-in 320ms cubic-bezier(0.34, 1.8, 0.64, 1);
+  }
+
+  /* --- Card: sticker panel --- */
+  [data-slot="card"] {
+    border: 2px solid var(--ink);
+    border-radius: calc(var(--radius) * 1.1);
+    background: var(--card);
+    box-shadow: var(--shadow-sticker);
+  }
+
+  /* --- Empty state: dashed sticker --- */
+  [data-slot="empty"] {
+    border: 2px dashed color-mix(in oklab, var(--ink) 28%, transparent);
+    border-radius: calc(var(--radius) * 1.25);
+    background: color-mix(in oklab, var(--card) 65%, transparent);
+  }
+
+  /* --- Badge --- */
+  [data-slot="badge"] {
+    border: 2px solid color-mix(in oklab, var(--ink) 15%, transparent);
+    border-radius: 999px;
+    font-weight: 700;
+  }
+
+  /* --- Separator --- */
+  [data-slot="separator"] {
+    background: var(--border);
+  }
+
+  /* --- Dialog titles get the display face --- */
+  [data-slot="dialog-title"],
+  [data-slot="alert-dialog-title"] {
+    font-weight: 800;
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-3deg);
+  }
+  75% {
+    transform: rotate(3deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="button"],
+  [data-slot="toggle"],
+  [data-slot="card"] {
+    transition: none;
+  }
+
+  [data-slot="toggle"][data-pressed],
+  [data-slot="toggle"][aria-pressed="true"] {
+    animation: none;
   }
 }

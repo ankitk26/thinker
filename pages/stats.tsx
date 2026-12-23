@@ -97,17 +97,22 @@ export default function StatsPage({ games, plays }: Props) {
 
   return (
     <main className="mx-auto w-full max-w-6xl px-4 pb-16">
-      <section className="flex flex-wrap items-baseline justify-between gap-2 pb-6 pt-8 sm:pt-10">
-        <h1 className="font-heading text-3xl font-bold uppercase tracking-tight">Stats</h1>
+      <section className="flex flex-wrap items-baseline justify-between gap-2 pb-2 pt-8 sm:pt-10">
+        <div>
+          <h1 className="font-heading text-4xl font-extrabold tracking-tight">Stats</h1>
+          <p className="mt-0.5 text-sm font-semibold text-muted-foreground">
+            Every month since you started — wins, losses and your best runs. 🏆
+          </p>
+        </div>
       </section>
 
-      <p className="mb-4 text-xs text-muted-foreground">
-        Every month since you started, all-time: wins, losses, games played and the longest run of
-        consecutive days you beat each game.
+      <p className="mb-4 sr-only">
+        All-time: wins, losses, games played and the longest run of consecutive days you beat each
+        game.
       </p>
 
       {rows.length === 0 ? (
-        <Empty className="rounded-xl border border-border px-6 py-14">
+        <Empty className="px-6 py-14">
           <EmptyHeader>
             <EmptyTitle>No games yet</EmptyTitle>
             <EmptyDescription>
@@ -151,7 +156,7 @@ export default function StatsPage({ games, plays }: Props) {
                     <dd
                       className={cn(
                         "mt-1 text-sm font-semibold tabular-nums",
-                        wins > 0 ? "text-foreground" : "text-muted-foreground/40",
+                        wins > 0 ? "text-foreground" : "text-faint",
                       )}
                     >
                       {wins}
@@ -162,7 +167,7 @@ export default function StatsPage({ games, plays }: Props) {
                     <dd
                       className={cn(
                         "mt-1 text-sm font-semibold tabular-nums",
-                        losses > 0 ? "text-foreground/70" : "text-muted-foreground/40",
+                        losses > 0 ? "text-foreground-dim" : "text-faint",
                       )}
                     >
                       {losses}
@@ -173,7 +178,7 @@ export default function StatsPage({ games, plays }: Props) {
                     <dd
                       className={cn(
                         "mt-1 text-sm font-semibold tabular-nums",
-                        bestStreak > 0 ? "text-primary" : "text-muted-foreground/40",
+                        bestStreak > 0 ? "text-primary" : "text-faint",
                       )}
                     >
                       {bestStreak}
@@ -196,7 +201,7 @@ export default function StatsPage({ games, plays }: Props) {
                 <col className="w-28" />
               </colgroup>
               <thead>
-                <tr className="border-b border-border/60 bg-muted/70 text-xs text-muted-foreground">
+                <tr className="border-b border-hairline bg-wash-strong text-xs text-muted-foreground">
                   <th scope="col" className="px-4 py-3 font-medium">
                     Game
                   </th>
@@ -216,7 +221,7 @@ export default function StatsPage({ games, plays }: Props) {
               </thead>
               <tbody>
                 {rows.map(({ game, played, wins, losses, bestStreak }) => (
-                  <tr key={game.id} className="border-b border-border/60 last:border-b-0">
+                  <tr key={game.id} className="border-b border-hairline last:border-b-0">
                     <th scope="row" className="min-w-0 px-4 py-2.5 font-medium">
                       <div className="flex items-center gap-2.5">
                         <GameIcon game={game} />
@@ -241,7 +246,7 @@ export default function StatsPage({ games, plays }: Props) {
                     <td
                       className={cn(
                         "px-4 py-2.5 text-center text-xs font-semibold tabular-nums",
-                        wins > 0 ? "text-foreground" : "text-muted-foreground/40",
+                        wins > 0 ? "text-foreground" : "text-faint",
                       )}
                     >
                       {wins}
@@ -249,7 +254,7 @@ export default function StatsPage({ games, plays }: Props) {
                     <td
                       className={cn(
                         "px-4 py-2.5 text-center text-xs font-semibold tabular-nums",
-                        losses > 0 ? "text-foreground/70" : "text-muted-foreground/40",
+                        losses > 0 ? "text-foreground-dim" : "text-faint",
                       )}
                     >
                       {losses}
@@ -257,7 +262,7 @@ export default function StatsPage({ games, plays }: Props) {
                     <td
                       className={cn(
                         "px-4 py-2.5 text-center text-xs font-semibold tabular-nums",
-                        bestStreak > 0 ? "text-primary" : "text-muted-foreground/40",
+                        bestStreak > 0 ? "text-primary" : "text-faint",
                       )}
                     >
                       {bestStreak}

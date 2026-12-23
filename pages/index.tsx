@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@void/react";
-import { CaretDown, Check, GameController, X } from "@phosphor-icons/react";
+import { Check, GameController, X } from "@phosphor-icons/react";
 import { fetch } from "void/client";
 import { cn } from "cn";
 import { AddGameDialog } from "../src/components/add-game-dialog";
@@ -15,12 +15,11 @@ import {
   Select,
   SelectContent,
   SelectItem,
-  SelectItemIndicator,
   SelectTrigger,
   SelectValue,
-} from "@ui-sdk/react/select";
+} from "@/components/ui/select";
 import { Toggle, ToggleGroup } from "@ui-sdk/react/toggle";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@ui-sdk/react/tooltip";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { GameLink } from "../components/ui/game-link";
@@ -38,8 +37,7 @@ type PlayStatus = "completed" | "played" | null;
 
 type GameRow = Props["games"][number];
 
-const iconButtonClass =
-  "inline-flex size-6 items-center justify-center rounded-full border border-border bg-transparent text-muted-foreground transition-colors outline-none hover:border-foreground/30 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50";
+const iconButtonClass = "size-6 p-0 text-muted-foreground";
 
 const succeededButtonClass = cn(
   iconButtonClass,
@@ -48,11 +46,8 @@ const succeededButtonClass = cn(
 
 const failedButtonClass = cn(
   iconButtonClass,
-  "data-[pressed]:border-destructive/40 data-[pressed]:bg-destructive/15 data-[pressed]:text-destructive data-[pressed]:hover:bg-destructive/20 data-[pressed]:hover:text-destructive",
+  "data-[pressed]:border-hairline-destructive data-[pressed]:bg-tint-destructive data-[pressed]:text-destructive data-[pressed]:hover:bg-tint-destructive-strong data-[pressed]:hover:text-destructive",
 );
-
-const tooltipClass =
-  "rounded-md border border-border bg-accent px-1.5 py-0.5 text-xs leading-tight font-normal text-foreground shadow-lg";
 
 function statusLabel(status: PlayStatus): string {
   if (status === "completed") {
@@ -295,7 +290,12 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
   return (
     <main className="mx-auto w-full max-w-6xl px-4 pb-16">
       <section className="flex flex-col gap-4 pb-6 pt-8 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:pt-10">
-        <h1 className="font-heading text-3xl font-bold uppercase tracking-tight">Puzzle log</h1>
+        <div>
+          <h1 className="font-heading text-4xl font-extrabold tracking-tight">Puzzle log</h1>
+          <p className="mt-0.5 text-sm font-semibold text-muted-foreground">
+            Tap a date, mark your day. Streaks grow themselves. 🌱
+          </p>
+        </div>
         <div className="flex w-full items-center gap-2 sm:w-auto">
           <div className="min-w-0 flex-1 sm:flex-none">
             <Select
@@ -309,22 +309,18 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
             >
               <SelectTrigger
                 aria-label="Select month"
-                className="inline-flex h-9 w-full min-w-0 items-center justify-between gap-2 rounded-lg border border-border bg-background px-2.5 text-sm font-medium text-foreground transition-colors outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 sm:h-8 sm:w-fit sm:min-w-36"
+                className="h-9 w-full min-w-0 justify-between text-sm font-semibold sm:h-8 sm:w-fit sm:min-w-36"
               >
                 <SelectValue />
-                <CaretDown className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
               </SelectTrigger>
-              <SelectContent className="max-w-[calc(100vw-2rem)] min-w-[var(--anchor-width)] rounded-lg border border-border bg-popover p-1 text-sm text-popover-foreground shadow-lg">
+              <SelectContent className="max-w-[calc(100vw-2rem)] min-w-44 p-1 text-sm">
                 {monthOptions.map((option) => (
                   <SelectItem
                     key={option.value}
                     value={option.value}
-                    className="flex cursor-default items-center justify-between gap-2 rounded-md px-2 py-1.5 text-sm outline-none data-[highlighted]:bg-muted data-[selected]:font-medium"
+                    className="flex cursor-default items-center justify-between gap-2 py-1.5 pl-1.5 pr-8 text-sm outline-none data-[selected]:font-semibold"
                   >
                     {option.label}
-                    <SelectItemIndicator>
-                      <Check weight="bold" className="size-3.5 text-primary" aria-hidden="true" />
-                    </SelectItemIndicator>
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -347,7 +343,7 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
       )}
 
       {rows.length === 0 ? (
-        <Empty className="rounded-xl border border-border px-6 py-14">
+        <Empty className="px-6 py-14">
           <EmptyMedia variant="icon">
             <GameController />
           </EmptyMedia>
@@ -392,7 +388,7 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                       <tr>
                         <th
                           scope="col"
-                          className="sticky left-0 z-10 border-r border-b border-border/60 bg-card px-3 py-2.5 text-left text-xs font-medium text-muted-foreground"
+                          className="sticky left-0 z-10 border-r border-b border-hairline bg-card px-3 py-2.5 text-left text-xs font-medium text-muted-foreground"
                         >
                           Game
                         </th>
@@ -405,7 +401,7 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                               todayDay === day ? "date" : editingDay === day ? "true" : undefined
                             }
                             className={cn(
-                              "border-b border-border/60 px-0 py-2.5 text-center text-[10px] font-medium tabular-nums",
+                              "border-b border-hairline px-0 py-2.5 text-center text-[10px] font-medium tabular-nums",
                               day === editingDay
                                 ? "font-semibold text-primary"
                                 : "text-muted-foreground",
@@ -431,19 +427,19 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                         ))}
                         <th
                           scope="col"
-                          className="border-b border-l border-border/60 bg-muted/70 px-1 py-2.5 text-center text-[11px] font-medium text-muted-foreground"
+                          className="border-b border-l border-hairline bg-wash-strong px-1 py-2.5 text-center text-[11px] font-medium text-muted-foreground"
                         >
                           Best streak
                         </th>
                         <th
                           scope="col"
-                          className="border-b border-l border-border/60 bg-muted/70 px-1 py-2.5 text-center text-[11px] font-medium text-muted-foreground"
+                          className="border-b border-l border-hairline bg-wash-strong px-1 py-2.5 text-center text-[11px] font-medium text-muted-foreground"
                         >
                           Wins
                         </th>
                         <th
                           scope="col"
-                          className="border-b border-l border-border/60 bg-muted/70 px-1 py-2.5 text-center text-[11px] font-medium text-muted-foreground"
+                          className="border-b border-l border-hairline bg-wash-strong px-1 py-2.5 text-center text-[11px] font-medium text-muted-foreground"
                         >
                           Losses
                         </th>
@@ -454,16 +450,16 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                         const stats = statsFor(game.id);
 
                         return (
-                          <tr key={game.id} className="border-b border-border/60 last:border-b-0">
+                          <tr key={game.id} className="border-b border-hairline last:border-b-0">
                             <th
                               scope="row"
-                              className="sticky left-0 z-10 border-r border-border/60 bg-card px-3 py-2 text-left text-sm font-medium"
+                              className="sticky left-0 z-10 border-r border-hairline bg-card px-3 py-2 text-left text-sm font-medium"
                             >
                               {game.url ? (
                                 <GameLink
                                   name={game.name}
                                   url={game.url}
-                                  className="inline-flex max-w-full items-center rounded-sm transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                                  className="inline-flex max-w-full items-center rounded-sm transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tint-ring"
                                 >
                                   <span className="line-clamp-2">{game.name}</span>
                                 </GameLink>
@@ -478,7 +474,7 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                                 const dayStatus = statusFor(game.id, day);
 
                                 return (
-                                  <td key={day} className="bg-primary/[0.04] p-0 align-middle">
+                                  <td key={day} className="bg-tint-primary p-0 align-middle">
                                     <ToggleGroup
                                       aria-label={`${game.name} result on ${monthLabel(selectedMonth)} ${day}`}
                                       value={dayStatus ? [dayStatus] : []}
@@ -497,6 +493,7 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                                           render={
                                             <Toggle
                                               value="completed"
+
                                               className={succeededButtonClass}
                                               aria-label={`${game.name}: played and succeeded`}
                                             />
@@ -504,15 +501,14 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                                         >
                                           <Check weight="bold" className="size-3.5" />
                                         </TooltipTrigger>
-                                        <TooltipContent className={tooltipClass}>
-                                          Played &amp; succeeded
-                                        </TooltipContent>
+                                        <TooltipContent>Played &amp; succeeded</TooltipContent>
                                       </Tooltip>
                                       <Tooltip delay={100}>
                                         <TooltipTrigger
                                           render={
                                             <Toggle
                                               value="played"
+
                                               className={failedButtonClass}
                                               aria-label={`${game.name}: played and failed`}
                                             />
@@ -520,9 +516,7 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                                         >
                                           <X weight="bold" className="size-3.5" />
                                         </TooltipTrigger>
-                                        <TooltipContent className={tooltipClass}>
-                                          Played &amp; failed
-                                        </TooltipContent>
+                                        <TooltipContent>Played &amp; failed</TooltipContent>
                                       </Tooltip>
                                     </ToggleGroup>
                                   </td>
@@ -539,7 +533,7 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                                       title={`${game.name}, ${monthLabel(selectedMonth)} ${day}: ${statusLabel(status)}`}
                                       className={cn(
                                         "mx-auto flex size-6 items-center justify-center rounded-md",
-                                        status === "played" && "rounded-full bg-destructive/10",
+                                        status === "played" && "rounded-full bg-tint-destructive-soft",
                                       )}
                                     >
                                       {status === "completed" ? (
@@ -556,7 +550,7 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                                         />
                                       ) : (
                                         <span
-                                          className="block size-1.5 rounded-full bg-muted-foreground/30"
+                                          className="block size-1.5 rounded-full bg-tint-muted-strong"
                                           aria-hidden="true"
                                         />
                                       )}
@@ -572,7 +566,7 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                                     size="icon-xs"
                                     className={cn(
                                       "mx-auto",
-                                      status === "played" && "rounded-full bg-destructive/10",
+                                      status === "played" && "rounded-full bg-tint-destructive-soft",
                                     )}
                                     onClick={() => {
                                       setEditingDay(day);
@@ -594,7 +588,7 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                                       />
                                     ) : (
                                       <span
-                                        className="block size-1.5 rounded-full bg-muted-foreground/30"
+                                        className="block size-1.5 rounded-full bg-tint-muted-strong"
                                         aria-hidden="true"
                                       />
                                     )}
@@ -604,26 +598,26 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                             })}
                             <td
                               className={cn(
-                                "border-l border-border/60 bg-muted/40 px-1 text-center text-xs font-semibold tabular-nums",
-                                stats.bestStreak > 0 ? "text-primary" : "text-muted-foreground/40",
+                                "border-l border-hairline bg-wash-soft px-1 text-center text-xs font-semibold tabular-nums",
+                                stats.bestStreak > 0 ? "text-primary" : "text-faint",
                               )}
                             >
                               {stats.bestStreak}
                             </td>
                             <td
                               className={cn(
-                                "border-l border-border/60 bg-muted/40 px-1 text-center text-xs font-semibold tabular-nums",
-                                stats.wins > 0 ? "text-foreground" : "text-muted-foreground/40",
+                                "border-l border-hairline bg-wash-soft px-1 text-center text-xs font-semibold tabular-nums",
+                                stats.wins > 0 ? "text-foreground" : "text-faint",
                               )}
                             >
                               {stats.wins}
                             </td>
                             <td
                               className={cn(
-                                "border-l border-border/60 bg-muted/40 px-1 text-center text-xs font-semibold tabular-nums",
+                                "border-l border-hairline bg-wash-soft px-1 text-center text-xs font-semibold tabular-nums",
                                 stats.losses > 0
-                                  ? "text-foreground/70"
-                                  : "text-muted-foreground/40",
+                                  ? "text-foreground-dim"
+                                  : "text-faint",
                               )}
                             >
                               {stats.losses}
@@ -695,14 +689,14 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                           ) : status === "played" ? (
                             <X weight="bold" className="size-3.5" aria-hidden="true" />
                           ) : (
-                            <span className="text-muted-foreground/70">{day}</span>
+                            <span className="text-muted-foreground-dim">{day}</span>
                           );
 
                         const circleClass = cn(
                           "flex size-8 items-center justify-center rounded-full text-xs font-semibold tabular-nums",
                           status === "completed" && "bg-primary text-primary-foreground",
-                          status === "played" && "bg-destructive/15 text-destructive",
-                          status === null && "bg-muted-foreground/15",
+                          status === "played" && "bg-tint-destructive text-destructive",
+                          status === null && "bg-tint-muted",
                           today && "ring-1 ring-primary",
                         );
 
@@ -723,7 +717,7 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                             key={day}
                             variant="ghost"
                             size="icon"
-                            className={cn(circleClass, "hover:bg-foreground/5")}
+                            className={cn(circleClass, "hover:bg-tint-foreground")}
                             onClick={() => {
                               cyclePlay(game.id, day);
                             }}

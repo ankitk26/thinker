@@ -17,10 +17,14 @@ export default defineConfig({
     jsPlugins: [
       "./lint/no-null-ternary.js",
       { name: "anti-slop", specifier: "./tools/oxlint/anti-slop/index.ts" },
+      "@shadcn/lint",
     ],
     rules: {
       "thinker/no-null-ternary": "error",
       "oxc/no-accumulating-spread": "error",
+      "shadcn/no-raw-colors": "error",
+      "shadcn/no-restyle": ["error", { allow: ["layout"] }],
+      "shadcn/no-arbitrary-values": ["error", { allow: ["layout"] }],
       "anti-slop/no-array-filter-map": "error",
       "anti-slop/no-reduce-accumulator-copy": "error",
       "anti-slop/no-chained-type-assertions": "error",

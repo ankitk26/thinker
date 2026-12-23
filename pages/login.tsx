@@ -103,8 +103,9 @@ export default function LoginPage() {
   return (
     <div className="flex min-h-svh items-start justify-center bg-background px-4 pb-12 pt-16 text-foreground sm:pt-24">
       <div className="flex w-full max-w-sm flex-col items-center gap-8">
-        <p className="font-heading text-4xl font-bold tracking-tight">
-          Thinker<span className="text-primary">.</span>
+        <p className="font-heading text-5xl font-extrabold tracking-tight transition-transform hover:-rotate-2">
+          Thinker
+          <span className="text-primary">.</span>
         </p>
 
         <Card className="w-full">
@@ -130,16 +131,10 @@ export default function LoginPage() {
               className="w-full"
               aria-label="Authentication mode"
             >
-              <ToggleGroupItem
-                value="signin"
-                className="h-9 flex-1 data-[pressed]:border-primary/40! data-[pressed]:bg-primary/15! data-[pressed]:text-primary! data-[pressed]:hover:bg-primary/20! sm:h-8"
-              >
+              <ToggleGroupItem value="signin" className="h-9 flex-1 font-bold sm:h-8">
                 Sign in
               </ToggleGroupItem>
-              <ToggleGroupItem
-                value="signup"
-                className="h-9 flex-1 data-[pressed]:border-primary/40! data-[pressed]:bg-primary/15! data-[pressed]:text-primary! data-[pressed]:hover:bg-primary/20! sm:h-8"
-              >
+              <ToggleGroupItem value="signup" className="h-9 flex-1 font-bold sm:h-8">
                 Create account
               </ToggleGroupItem>
             </ToggleGroup>
@@ -177,7 +172,7 @@ export default function LoginPage() {
                     required
                     autoComplete={mode === "signin" ? "current-password" : "new-password"}
                     onValueChange={(value) => setPassword(value)}
-                    className="flex h-9 w-full items-center gap-1 rounded-lg border border-input px-2.5 py-1 text-base shadow-xs transition-colors focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 sm:h-8 md:text-sm"
+                    className="flex h-9 w-full items-center gap-1 px-2.5 py-1 text-base sm:h-8 md:text-sm"
                   >
                     <PasswordInputControl
                       placeholder="At least 8 characters"

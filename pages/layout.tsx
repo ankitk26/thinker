@@ -11,7 +11,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-svh bg-background text-foreground">
       <AppOverlays />
-      {user && <Nav userName={user.name} />}
+      {user && <Nav userName={user.name} userEmail={user.email} />}
       {children}
     </div>
   );

@@ -24,9 +24,9 @@ export function GameCard({
   const live = game.inLibrary && !game.deleted;
 
   return (
-    <article className="flex flex-col rounded-lg border border-border bg-card p-4">
+    <article data-slot="card" className="flex flex-col p-4">
       <div className="flex items-start gap-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-md bg-muted">
+        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-muted">
           {iconLink ? (
             <img
               src={game.icon ?? undefined}
@@ -39,7 +39,7 @@ export function GameCard({
           )}
         </span>
         <div className="min-w-0 flex-1">
-          <h3 className="truncate text-sm font-semibold tracking-tight">{game.name}</h3>
+          <h3 className="font-heading truncate text-base font-bold tracking-tight">{game.name}</h3>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{game.description}</p>
         </div>
       </div>
@@ -65,16 +65,21 @@ export function GameCard({
           <span>{live ? "Added" : pending ? "Adding…" : "Add"}</span>
         </Button>
         {game.url && (
-          <a
-            href={game.url}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`Open ${game.name}`}
-            className="inline-flex items-center gap-1 text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+          <Button
+            size="sm"
+            variant="outline"
+            render={
+              <a
+                href={game.url}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Open ${game.name}`}
+              />
+            }
           >
-            Open
             <ArrowUpRight className="size-3" aria-hidden="true" />
-          </a>
+            <span>Open</span>
+          </Button>
         )}
       </div>
     </article>

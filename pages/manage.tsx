@@ -48,8 +48,13 @@ export default function ManagePage({ games }: Props) {
 
   return (
     <main className="mx-auto w-full max-w-6xl px-4 pb-16">
-      <section className="flex flex-wrap items-baseline justify-between gap-2 pb-6 pt-8 sm:pt-10">
-        <h1 className="font-heading text-3xl font-bold uppercase tracking-tight">Manage games</h1>
+      <section className="flex flex-wrap items-baseline justify-between gap-2 pb-2 pt-8 sm:pt-10">
+        <div>
+          <h1 className="font-heading text-4xl font-extrabold tracking-tight">Manage games</h1>
+          <p className="mt-0.5 text-sm font-semibold text-muted-foreground">
+            Tidy up your library. Deleted games keep their progress for 30 days.
+          </p>
+        </div>
       </section>
 
       {error && (
@@ -58,14 +63,14 @@ export default function ManagePage({ games }: Props) {
         </p>
       )}
 
-      <p className="mb-4 text-xs text-muted-foreground">
+      <p className="mb-4 sr-only">
         When you delete a game it leaves your log right away, but its progress is kept for 30 days —
         add it back within that window to restore it. After 30 days, its history is permanently
         deleted.
       </p>
 
       {rows.length === 0 ? (
-        <Empty className="rounded-xl border border-border px-6 py-14">
+        <Empty className="px-6 py-14">
           <EmptyHeader>
             <EmptyTitle>No games yet</EmptyTitle>
             <EmptyDescription>
