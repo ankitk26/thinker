@@ -28,12 +28,7 @@ export function GameCard({
       <div className="flex items-start gap-3">
         <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-muted">
           {iconLink ? (
-            <img
-              src={game.icon ?? undefined}
-              alt=""
-              loading="lazy"
-              className="size-6 rounded-sm"
-            />
+            <img src={game.icon ?? undefined} alt="" loading="lazy" className="size-6 rounded-sm" />
           ) : (
             <GameController className="size-5 text-muted-foreground" aria-hidden="true" />
           )}

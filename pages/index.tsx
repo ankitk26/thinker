@@ -532,7 +532,8 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                                       title={`${game.name}, ${monthLabel(selectedMonth)} ${day}: ${statusLabel(status)}`}
                                       className={cn(
                                         "mx-auto flex size-6 items-center justify-center rounded-md",
-                                        status === "played" && "rounded-full bg-tint-destructive-soft",
+                                        status === "played" &&
+                                          "rounded-full bg-tint-destructive-soft",
                                       )}
                                     >
                                       {status === "completed" ? (
@@ -565,7 +566,8 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                                     size="icon-xs"
                                     className={cn(
                                       "mx-auto",
-                                      status === "played" && "rounded-full bg-tint-destructive-soft",
+                                      status === "played" &&
+                                        "rounded-full bg-tint-destructive-soft",
                                     )}
                                     onClick={() => {
                                       setEditingDay(day);
@@ -614,9 +616,7 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                             <td
                               className={cn(
                                 "border-l border-hairline bg-wash-soft px-1 text-center text-xs font-semibold tabular-nums",
-                                stats.losses > 0
-                                  ? "text-foreground-dim"
-                                  : "text-faint",
+                                stats.losses > 0 ? "text-foreground-dim" : "text-faint",
                               )}
                             >
                               {stats.losses}

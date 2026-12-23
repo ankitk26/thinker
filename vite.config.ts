@@ -115,5 +115,11 @@ export default defineConfig({
       "tools/oxlint/anti-slop/**",
     ],
   },
+  staged: {
+    // Pre-commit: check formatting of staged files only (~0.4s). Mirrors the
+    // fmt.ignorePatterns above so the hook never fails on files CI ignores.
+    // Raw oxfmt (not `vp fmt`) to skip vite-plus boot cost and stay under 1s.
+    "*.{ts,tsx,mts,cts,js,jsx,mjs,cjs,css}": () => "oxfmt --check !**/components/ui/**",
+  },
   plugins: [tailwindcss(), voidPlugin(), voidReact({ react: { compiler: true } })],
 });

@@ -327,7 +327,9 @@ textarea {
   }
 
   [data-slot="button"]:hover:not(:disabled):not([data-pending]):not([aria-disabled="true"]),
-  [data-slot="select-trigger"]:hover:not(:disabled):not([data-pending]):not([aria-disabled="true"]) {
+  [data-slot="select-trigger"]:hover:not(:disabled):not([data-pending]):not(
+      [aria-disabled="true"]
+    ) {
     transform: translate(-1px, -2px);
     box-shadow: var(--shadow-sticker);
   }
