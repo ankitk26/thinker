@@ -129,27 +129,11 @@
 
   /* Playful extras: ink used for sticker borders and hard offset shadows. */
   --ink: #322c24;
+  /* Soft ambient glow behind floating panels, on top of the sticker shadow. */
+  --ambient-shadow: rgb(50 44 36 / 0.14);
   /* Shape shared by every pressable control — buttons, select triggers,
      toggles. 999px gives pills; a squared theme would set e.g. 10px. */
   --control-radius: 999px;
-
-  /* Layering washes — every translucent fill and hairline the app uses,
-     derived from the palette so they re-mix when a theme changes it. */
-  --hairline: color-mix(in oklab, var(--border) 60%, transparent);
-  --wash-strong: color-mix(in oklab, var(--muted) 70%, transparent);
-  --wash-soft: color-mix(in oklab, var(--muted) 40%, transparent);
-  --tint-primary: color-mix(in oklab, var(--primary) 8%, transparent);
-  --tint-ring: color-mix(in oklab, var(--ring) 45%, transparent);
-  --tint-destructive: color-mix(in oklab, var(--destructive) 15%, transparent);
-  --tint-destructive-soft: color-mix(in oklab, var(--destructive) 10%, transparent);
-  --tint-destructive-strong: color-mix(in oklab, var(--destructive) 20%, transparent);
-  --hairline-destructive: color-mix(in oklab, var(--destructive) 40%, transparent);
-  --tint-foreground: color-mix(in oklab, var(--foreground) 5%, transparent);
-  --tint-muted: color-mix(in oklab, var(--muted-foreground) 15%, transparent);
-  --tint-muted-strong: color-mix(in oklab, var(--muted-foreground) 30%, transparent);
-  --foreground-dim: color-mix(in oklab, var(--foreground) 70%, transparent);
-  --muted-foreground-dim: color-mix(in oklab, var(--muted-foreground) 70%, transparent);
-  --faint: color-mix(in oklab, var(--muted-foreground) 40%, transparent);
 
   color-scheme: light;
   color: var(--foreground);
@@ -284,6 +268,50 @@ textarea {
   --sidebar-accent-foreground: #f4f1ea;
   --sidebar-border: rgba(244, 241, 234, 0.12);
   --sidebar-ring: #43b649;
+
+  /* ui-sdk theme — same tokens for the ui-sdk primitives. */
+  --ui-background: #181510;
+  --ui-foreground: #f4f1ea;
+  --ui-muted: #2a251d;
+  --ui-muted-foreground: #a39a89;
+  --ui-border: rgba(244, 241, 234, 0.12);
+  --ui-input: rgba(244, 241, 234, 0.2);
+  --ui-primary: #43b649;
+  --ui-primary-foreground: #ffffff;
+  --ui-destructive: #ef5a44;
+  --ui-ring: #43b649;
+  --ui-ring-border: #43b649;
+  --ui-overlay: rgba(0, 0, 0, 0.55);
+
+  /* Playful extras: ink lifts to a warm mid-tone so sticker borders and
+     offset shadows stay visible on the near-black paper. */
+  --ink: #4f4738;
+  --ambient-shadow: rgb(0 0 0 / 0.4);
+
+  color-scheme: dark;
+}
+
+/* Layering washes — every translucent fill and hairline the app uses.
+   Declared on both roots so they recompute against whichever palette
+   (light or dark) is active on <html>; color-mix captures the vars at
+   :root, so an inherited light value would otherwise leak into dark. */
+:root,
+.dark {
+  --hairline: color-mix(in oklab, var(--border) 60%, transparent);
+  --wash-strong: color-mix(in oklab, var(--muted) 70%, transparent);
+  --wash-soft: color-mix(in oklab, var(--muted) 40%, transparent);
+  --tint-primary: color-mix(in oklab, var(--primary) 8%, transparent);
+  --tint-ring: color-mix(in oklab, var(--ring) 45%, transparent);
+  --tint-destructive: color-mix(in oklab, var(--destructive) 15%, transparent);
+  --tint-destructive-soft: color-mix(in oklab, var(--destructive) 10%, transparent);
+  --tint-destructive-strong: color-mix(in oklab, var(--destructive) 20%, transparent);
+  --hairline-destructive: color-mix(in oklab, var(--destructive) 40%, transparent);
+  --tint-foreground: color-mix(in oklab, var(--foreground) 5%, transparent);
+  --tint-muted: color-mix(in oklab, var(--muted-foreground) 15%, transparent);
+  --tint-muted-strong: color-mix(in oklab, var(--muted-foreground) 30%, transparent);
+  --foreground-dim: color-mix(in oklab, var(--foreground) 70%, transparent);
+  --muted-foreground-dim: color-mix(in oklab, var(--muted-foreground) 70%, transparent);
+  --faint: color-mix(in oklab, var(--muted-foreground) 40%, transparent);
 }
 
 @layer base {
@@ -450,7 +478,7 @@ textarea {
     background: var(--popover);
     box-shadow:
       var(--shadow-sticker-lg),
-      0 16px 32px rgb(50 44 36 / 0.14);
+      0 16px 32px var(--ambient-shadow);
   }
 
   /* --- Tooltip: ink plate --- */

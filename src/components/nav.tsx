@@ -1,6 +1,6 @@
 import { Link, useRouter } from "@void/react";
 import { auth } from "void/client";
-import { SignOut } from "@phosphor-icons/react";
+import { Moon, SignOut, Sun } from "@phosphor-icons/react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -10,10 +10,13 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
+import { toggleTheme, useTheme } from "../lib/theme";
 
 export function Nav({ userName, userEmail }: { userName: string; userEmail: string }) {
   const router = useRouter();
   const initial = userName.trim().charAt(0).toUpperCase() || "?";
+  const theme = useTheme();
+  const dark = theme === "dark";
 
   async function signOut() {
     await auth.signOut();
@@ -79,6 +82,14 @@ export function Nav({ userName, userEmail }: { userName: string; userEmail: stri
                 <span className="truncate text-xs text-muted-foreground">{userEmail}</span>
               </div>
               <DropdownMenuSeparator />
+              <DropdownMenuItem
+                onSelect={() => {
+                  toggleTheme();
+                }}
+              >
+                {dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
+                {dark ? "Light mode" : "Dark mode"}
+              </DropdownMenuItem>
               <DropdownMenuItem
                 className="text-destructive data-highlighted:bg-tint-destructive-soft data-highlighted:text-destructive"
                 onSelect={() => {
