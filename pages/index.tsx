@@ -490,18 +490,21 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
               return (
                 <Card key={game.id}>
                   <CardContent className="flex flex-col gap-3">
-                    <div className="flex items-baseline justify-between gap-2">
-                      {game.url ? (
-                        <GameLink
-                          name={game.name}
-                          url={game.url}
-                          className="min-w-0 truncate text-sm font-medium hover:text-primary"
-                        >
-                          {game.name}
-                        </GameLink>
-                      ) : (
-                        <span className="min-w-0 truncate text-sm font-medium">{game.name}</span>
-                      )}
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex min-w-0 items-center gap-2">
+                        <GameIcon icon={game.icon} />
+                        {game.url ? (
+                          <GameLink
+                            name={game.name}
+                            url={game.url}
+                            className="min-w-0 truncate text-sm font-medium hover:text-primary"
+                          >
+                            {game.name}
+                          </GameLink>
+                        ) : (
+                          <span className="min-w-0 truncate text-sm font-medium">{game.name}</span>
+                        )}
+                      </span>
                       {(stats.wins > 0 || stats.losses > 0) && (
                         <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
                           {stats.wins}W {stats.losses}L best {stats.bestStreak}

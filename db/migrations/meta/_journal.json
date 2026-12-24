@@ -50,6 +50,13 @@
       "when": 1797933600000,
       "tag": "20261222093000_catalog_categories",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1798189200000,
+      "tag": "20261225090000_spelling_bee_url",
+      "breakpoints": true
     }
   ]
 }

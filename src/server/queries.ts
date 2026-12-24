@@ -2,7 +2,7 @@ import { requireAuth } from "void/auth";
 import { and, asc, db, eq, inArray, isNotNull, isNull, lt, sql } from "void/db";
 import { userTable } from "@auth-schema";
 import { catalogGames, games, plays } from "@schema";
-import { localDay, shiftDay, shiftMonthPrefix } from "../lib/days";
+import { localDay, shiftMonthPrefix } from "../lib/days";
 
 type RequestContext = Parameters<typeof requireAuth>[0];
 
@@ -65,15 +65,6 @@ export async function earliestEditableDay(userId: string): Promise<string> {
 
   return `${shiftMonthPrefix(startMonth, -1)}-01`;
 }
-
-const devGames = [
-  { name: "Wordle", url: "https://www.nytimes.com/games/wordle/index.html" },
-  { name: "Spelling Bee", url: "https://www.nytimes.com/games/spellingbee/" },
-  { name: "Connections", url: "https://www.nytimes.com/games/connections" },
-  { name: "The Mini", url: "https://www.nytimes.com/crosswords/game/mini" },
-];
-
-const devGameNames = new Set(devGames.map((game) => game.name));
 
 function selectGames(userId: string) {
   return gameRows()
@@ -140,86 +131,10 @@ export async function purgeAllExpiredDeletedGames() {
   await db.delete(games).where(inArray(games.id, ids));
 }
 
-function devPlayStatus(offset: number, gameIndex: number): "completed" | "played" {
-  return (offset + gameIndex) % 4 === 0 ? "played" : "completed";
-}
-
-async function ensureDevData(userId: string) {
-  if (!import.meta.env.DEV) {
-    return;
-  }
-
-  // Dev games come from the curated catalog when it has them.
-  const curated = await db
-    .select({ id: catalogGames.id, name: catalogGames.name })
-    .from(catalogGames)
-    .where(eq(catalogGames.curated, true));
-
-  const curatedByName = new Map(curated.map((row) => [row.name, row.id]));
-
-  const existing = await selectGames(userId);
-  const existingNames = new Set(existing.map((game) => game.name));
-
-  const missing = devGames.filter(
-    (game) => curatedByName.has(game.name) && !existingNames.has(game.name),
-  );
-
-  if (missing.length > 0) {
-    await db
-      .insert(games)
-      .values(
-        missing.map((game, index) => ({
-          id: crypto.randomUUID(),
-          userId,
-          catalogGameId: curatedByName.get(game.name) ?? "",
-          name: "",
-          sortOrder: existing.length + index + 1,
-        })),
-      )
-      .onConflictDoNothing();
-  }
-
-  const today = localDay();
-
-  const [existingPastPlay] = await db
-    .select({ id: plays.id })
-    .from(plays)
-    .where(and(eq(plays.userId, userId), lt(plays.day, today)))
-    .limit(1);
-
-  if (existingPastPlay) {
-    return;
-  }
-
-  const allGames = await selectGames(userId);
-  const dummyGames = allGames.filter((game) => devGameNames.has(game.name));
-  const maxOffset = 14;
-
-  const devPlays = dummyGames.flatMap((game, gameIndex) =>
-    Array.from({ length: maxOffset }, (_, index) => index + 1)
-      .filter((offset) => (offset + gameIndex * 2) % 6 !== 0)
-      .map((offset) => ({
-        id: crypto.randomUUID(),
-        userId,
-        gameId: game.id,
-        day: shiftDay(today, -offset),
-        status: devPlayStatus(offset, gameIndex),
-      })),
-  );
-
-  for (let index = 0; index < devPlays.length; index += 10) {
-    await db
-      .insert(plays)
-      .values(devPlays.slice(index, index + 10))
-      .onConflictDoNothing();
-  }
-}
-
 /** Loads the games and all play history for the single home page. */
 export async function loadHomeData(c: RequestContext) {
   const user = requireAuth(c, { throwRedirect: "/login" });
   await purgeExpiredDeletedGames(user.id);
-  await ensureDevData(user.id);
 
   const [allGames, allPlays] = await Promise.all([selectGames(user.id), selectPlays(user.id)]);
 
@@ -234,7 +149,6 @@ export async function loadHomeData(c: RequestContext) {
 export async function loadStatsData(c: RequestContext) {
   const user = requireAuth(c, { throwRedirect: "/login" });
   await purgeExpiredDeletedGames(user.id);
-  await ensureDevData(user.id);
 
   return { games: await selectGames(user.id), plays: await selectPlays(user.id) };
 }
@@ -243,7 +157,6 @@ export async function loadStatsData(c: RequestContext) {
 export async function loadManageData(c: RequestContext) {
   const user = requireAuth(c, { throwRedirect: "/login" });
   await purgeExpiredDeletedGames(user.id);
-  await ensureDevData(user.id);
 
   return { games: await selectGames(user.id) };
 }
