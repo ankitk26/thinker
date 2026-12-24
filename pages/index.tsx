@@ -21,6 +21,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { GameLink } from "../components/ui/game-link";
+import { GameIcon } from "../src/components/game-icon";
 import {
   Empty,
   EmptyDescription,
@@ -344,19 +345,22 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                               scope="row"
                               className="sticky left-0 z-10 border-r border-hairline bg-card px-3 py-2 text-left text-sm font-medium"
                             >
-                              {game.url ? (
-                                <GameLink
-                                  name={game.name}
-                                  url={game.url}
-                                  className="inline-flex max-w-full items-center rounded-sm transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tint-ring"
-                                >
-                                  <span className="line-clamp-2">{game.name}</span>
-                                </GameLink>
-                              ) : (
-                                <span className="block line-clamp-2" title={game.name}>
-                                  {game.name}
-                                </span>
-                              )}
+                              <span className="flex items-center gap-2">
+                                <GameIcon icon={game.icon} />
+                                {game.url ? (
+                                  <GameLink
+                                    name={game.name}
+                                    url={game.url}
+                                    className="inline-flex min-w-0 max-w-full items-center rounded-sm transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tint-ring"
+                                  >
+                                    <span className="line-clamp-2">{game.name}</span>
+                                  </GameLink>
+                                ) : (
+                                  <span className="block min-w-0 line-clamp-2" title={game.name}>
+                                    {game.name}
+                                  </span>
+                                )}
+                              </span>
                             </th>
                             {days.map((day) => {
                               const status = statusFor(game.id, day);

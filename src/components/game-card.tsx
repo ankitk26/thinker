@@ -1,5 +1,6 @@
-import { ArrowUpRight, Check, CircleNotch, GameController, Plus } from "@phosphor-icons/react";
+import { ArrowUpRight, Check, CircleNotch, Plus } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
+import { GameIcon } from "./game-icon";
 import type { Props } from "../../pages/discover.server";
 
 type CatalogGame = Props["games"][number];
@@ -14,25 +15,12 @@ export function GameCard({
   pending: boolean;
   onAdd: (game: CatalogGame) => Promise<void>;
 }) {
-  const iconUrl = game.icon ?? "";
-
-  // Reject protocol-relative URLs ("//host/x.svg"), which would inherit the
-  // page scheme and can point anywhere.
-  const iconLink =
-    /^https?:\/\//i.test(iconUrl) || (iconUrl.startsWith("/") && !iconUrl.startsWith("//"));
-
   const live = game.inLibrary && !game.deleted;
 
   return (
     <article data-slot="card" className="flex flex-col p-4">
       <div className="flex items-start gap-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-muted">
-          {iconLink ? (
-            <img src={game.icon ?? undefined} alt="" loading="lazy" className="size-6 rounded-sm" />
-          ) : (
-            <GameController className="size-5 text-muted-foreground" aria-hidden="true" />
-          )}
-        </span>
+        <GameIcon icon={game.icon} size="lg" />
         <div className="min-w-0 flex-1">
           <h3 className="font-heading truncate text-base font-bold tracking-tight">{game.name}</h3>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{game.description}</p>
