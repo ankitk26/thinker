@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Link } from "@void/react";
 import { Check, GameController, X } from "@phosphor-icons/react";
 import { fetch } from "void/client";
@@ -18,9 +18,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { ToggleGroup } from "@ui-sdk/react/toggle";
-import { Toggle } from "@/components/ui/toggle";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { GameLink } from "../components/ui/game-link";
@@ -37,18 +34,6 @@ import { localDay, monthYear, shiftMonthPrefix } from "../src/lib/days";
 type PlayStatus = "completed" | "played" | null;
 
 type GameRow = Props["games"][number];
-
-const iconButtonClass = "text-muted-foreground";
-
-const succeededButtonClass = cn(
-  iconButtonClass,
-  "data-[pressed]:border-primary data-[pressed]:bg-primary data-[pressed]:text-primary-foreground data-[pressed]:hover:bg-primary data-[pressed]:hover:text-primary-foreground",
-);
-
-const failedButtonClass = cn(
-  iconButtonClass,
-  "data-[pressed]:border-hairline-destructive data-[pressed]:bg-tint-destructive data-[pressed]:text-destructive data-[pressed]:hover:bg-tint-destructive-strong data-[pressed]:hover:text-destructive",
-);
 
 function statusLabel(status: PlayStatus): string {
   if (status === "completed") {
@@ -100,7 +85,6 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
 
   const [rows, setRows] = useState(games);
   const [selectedMonth, setSelectedMonth] = useState(currentMonth);
-  const [editingDay, setEditingDay] = useState<number | null>(todayDayNumber);
 
   const [statuses, setStatuses] = useState(() => {
     const map = new Map<string, "completed" | "played">();
@@ -113,7 +97,6 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
   });
 
   const [saveError, setSaveError] = useState(false);
-  const tableRef = useRef<HTMLTableElement>(null);
 
   const [year, month] = selectedMonth.split("-").map(Number);
   const isCurrentMonth = selectedMonth === currentMonth;
@@ -122,75 +105,6 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
   const todayDay = isCurrentMonth ? todayDayNumber : null;
   const dayCount = isCurrentMonth ? todayDayNumber : new Date(year, month, 0).getDate();
   const days = Array.from({ length: dayCount }, (_, index) => index + 1);
-
-  useEffect(() => {
-    const table = tableRef.current;
-
-    if (!table) {
-      return;
-    }
-
-    const viewport = table.closest('[data-slot="scroll-area-viewport"]');
-
-    if (!viewport) {
-      return;
-    }
-
-    if (editingDay === null) {
-      viewport.scrollTo({ left: 0 });
-
-      return;
-    }
-
-    const column = table.querySelector(`[data-editing-column="${editingDay}"]`);
-
-    if (!column) {
-      return;
-    }
-
-    const stickyCell = table.querySelector("thead th");
-
-    const stickyWidth = stickyCell ? stickyCell.getBoundingClientRect().width : 0;
-
-    const columnRect = column.getBoundingClientRect();
-    const viewportRect = viewport.getBoundingClientRect();
-
-    if (columnRect.right > viewportRect.right) {
-      viewport.scrollTo({
-        left: viewport.scrollLeft + columnRect.right - viewportRect.right + 8,
-        behavior: "smooth",
-      });
-    } else if (columnRect.left < viewportRect.left + stickyWidth) {
-      viewport.scrollTo({
-        left: Math.max(
-          0,
-          viewport.scrollLeft - (viewportRect.left + stickyWidth - columnRect.left) - 8,
-        ),
-        behavior: "smooth",
-      });
-    }
-  }, [editingDay, selectedMonth]);
-
-  // Collapse the editing column when a press lands anywhere outside the table.
-  useEffect(() => {
-    if (editingDay === null) {
-      return;
-    }
-
-    function handlePointerDown(event: PointerEvent) {
-      if (tableRef.current && event.composedPath().includes(tableRef.current)) {
-        return;
-      }
-
-      setEditingDay(null);
-    }
-
-    document.addEventListener("pointerdown", handlePointerDown);
-
-    return () => {
-      document.removeEventListener("pointerdown", handlePointerDown);
-    };
-  }, [editingDay]);
 
   function dayDate(day: number): string {
     return `${selectedMonth}-${String(day).padStart(2, "0")}`;
@@ -232,10 +146,9 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
 
   function selectMonth(value: string) {
     setSelectedMonth(value);
-    setEditingDay(value === currentMonth ? todayDayNumber : null);
   }
 
-  /** Mobile: tap a day circle to cycle not done → won → failed. */
+  /** Tap a day cell (desktop or mobile) to cycle not done → won → failed. */
   function cyclePlay(gameId: string, day: number) {
     const current = statusFor(gameId, day);
     const next = current === null ? "completed" : current === "completed" ? "played" : null;
@@ -365,17 +278,14 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                 className="w-full"
               >
                 <ScrollAreaContent className="p-0">
-                  <table
-                    ref={tableRef}
-                    className="w-full min-w-[992px] table-fixed border-collapse"
-                  >
+                  <table className="w-full min-w-[992px] table-fixed border-collapse">
                     <caption className="sr-only">
                       {monthLabel(selectedMonth)} daily game results
                     </caption>
                     <colgroup>
                       <col className="w-40 sm:w-56" />
                       {days.map((day) => (
-                        <col key={day} className={day === editingDay ? "w-14" : undefined} />
+                        <col key={day} />
                       ))}
                       <col className="w-[72px]" />
                       <col className="w-[52px]" />
@@ -393,33 +303,15 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                           <th
                             key={day}
                             scope="col"
-                            data-editing-column={day === editingDay ? day : undefined}
-                            aria-current={
-                              todayDay === day ? "date" : editingDay === day ? "true" : undefined
-                            }
+                            aria-current={todayDay === day ? "date" : undefined}
                             className={cn(
                               "border-b border-hairline px-0 py-2.5 text-center text-xs font-medium tabular-nums",
-                              day === editingDay
+                              todayDay === day
                                 ? "font-semibold text-primary"
                                 : "text-muted-foreground",
                             )}
                           >
-                            {canEditDay(day) ? (
-                              <Button
-                                variant="ghost"
-                                size="icon-xs"
-                                className="mx-auto text-xs"
-                                onClick={() => {
-                                  setEditingDay((current) => (current === day ? null : day));
-                                }}
-                                aria-label={`Edit results on ${monthLabel(selectedMonth)} ${day}`}
-                                title={`Edit results on ${monthLabel(selectedMonth)} ${day}`}
-                              >
-                                {day}
-                              </Button>
-                            ) : (
-                              day
-                            )}
+                            {day}
                           </th>
                         ))}
                         <th
@@ -467,61 +359,6 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                               )}
                             </th>
                             {days.map((day) => {
-                              if (day === editingDay) {
-                                const dayStatus = statusFor(game.id, day);
-
-                                return (
-                                  <td key={day} className="bg-tint-primary p-0 align-middle">
-                                    <ToggleGroup
-                                      aria-label={`${game.name} result on ${monthLabel(selectedMonth)} ${day}`}
-                                      value={dayStatus ? [dayStatus] : []}
-                                      onValueChange={(value) => {
-                                        const next =
-                                          value[0] === "completed" || value[0] === "played"
-                                            ? value[0]
-                                            : null;
-
-                                        void setPlay(game.id, day, next);
-                                      }}
-                                      className="flex items-center justify-center gap-1"
-                                    >
-                                      <Tooltip delay={100}>
-                                        <TooltipTrigger
-                                          render={
-                                            <Toggle
-                                              value="completed"
-
-                                              size="icon"
-                                              className={succeededButtonClass}
-                                              aria-label={`${game.name}: played and succeeded`}
-                                            />
-                                          }
-                                        >
-                                          <Check weight="bold" className="size-3.5" />
-                                        </TooltipTrigger>
-                                        <TooltipContent>Played &amp; succeeded</TooltipContent>
-                                      </Tooltip>
-                                      <Tooltip delay={100}>
-                                        <TooltipTrigger
-                                          render={
-                                            <Toggle
-                                              value="played"
-
-                                              size="icon"
-                                              className={failedButtonClass}
-                                              aria-label={`${game.name}: played and failed`}
-                                            />
-                                          }
-                                        >
-                                          <X weight="bold" className="size-3.5" />
-                                        </TooltipTrigger>
-                                        <TooltipContent>Played &amp; failed</TooltipContent>
-                                      </Tooltip>
-                                    </ToggleGroup>
-                                  </td>
-                                );
-                              }
-
                               const status = statusFor(game.id, day);
 
                               if (!canEditDay(day)) {
@@ -570,10 +407,10 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                                         "rounded-full bg-tint-destructive-soft",
                                     )}
                                     onClick={() => {
-                                      setEditingDay(day);
+                                      cyclePlay(game.id, day);
                                     }}
-                                    aria-label={`Edit ${game.name} on ${monthLabel(selectedMonth)} ${day}`}
-                                    title={`${game.name}, ${monthLabel(selectedMonth)} ${day}: ${statusLabel(status)} — click to edit`}
+                                    aria-label={`${game.name} on ${monthLabel(selectedMonth)} ${day}: ${statusLabel(status)} — click to change`}
+                                    title={`${game.name}, ${monthLabel(selectedMonth)} ${day}: ${statusLabel(status)} — click to change`}
                                   >
                                     {status === "completed" ? (
                                       <Check
