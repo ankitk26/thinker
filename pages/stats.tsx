@@ -18,7 +18,7 @@ type GameStats = {
   bestStreak: number;
 };
 
-/** Icon tile for a game: its catalog SVG icon, or a fallback glyph. */
+/** Icon for a game: its catalog icon, or a fallback glyph on a muted tile. */
 function GameIcon({ game }: { game: GameRow }) {
   const iconUrl = game.icon ?? "";
 
@@ -27,13 +27,20 @@ function GameIcon({ game }: { game: GameRow }) {
   const iconLink =
     /^https?:\/\//i.test(iconUrl) || (iconUrl.startsWith("/") && !iconUrl.startsWith("//"));
 
+  if (iconLink) {
+    return (
+      <img
+        src={game.icon ?? undefined}
+        alt=""
+        loading="lazy"
+        className="size-8 shrink-0 rounded-md"
+      />
+    );
+  }
+
   return (
     <span className="grid size-8 shrink-0 place-items-center rounded-md bg-muted">
-      {iconLink ? (
-        <img src={game.icon ?? undefined} alt="" loading="lazy" className="size-5 rounded-sm" />
-      ) : (
-        <GameController className="size-4 text-muted-foreground" aria-hidden="true" />
-      )}
+      <GameController className="size-4 text-muted-foreground" aria-hidden="true" />
     </span>
   );
 }
