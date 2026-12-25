@@ -29,7 +29,7 @@ export function Nav({ userName, userEmail }: { userName: string; userEmail: stri
         <Link
           href="/"
           prefetch="hover"
-          className="font-heading text-xl font-extrabold tracking-tight transition-transform duration-150 hover:-rotate-2 sm:text-2xl"
+          className="font-heading text-xl font-semibold tracking-tight sm:text-2xl"
         >
           Thinker
         </Link>

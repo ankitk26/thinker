@@ -20,7 +20,7 @@ export default function ManagePage({ games }: Props) {
     const ok = await confirm({
       title: `Delete ${game.name}?`,
       description:
-        "It disappears from your puzzle log right away, but its history is kept for 30 days. Add it back within 30 days and the history returns — after that, all its progress is permanently deleted.",
+        "It disappears from your puzzle log right away, but its history is kept for 30 days. Add it back within 30 days and the history returns. After that, all its progress is permanently deleted.",
       confirmLabel: "Delete",
       cancelLabel: "Cancel",
     });
@@ -50,9 +50,9 @@ export default function ManagePage({ games }: Props) {
     <main className="mx-auto w-full max-w-6xl px-4 pb-16">
       <section className="flex flex-wrap items-baseline justify-between gap-2 pb-2 pt-8 sm:pt-10">
         <div>
-          <h1 className="font-heading text-4xl font-extrabold tracking-tight">Manage games</h1>
-          <p className="mt-0.5 text-sm font-semibold text-muted-foreground">
-            Tidy up your library. Deleted games keep their progress for 30 days.
+          <h1 className="font-heading text-4xl font-semibold tracking-tight">Manage games</h1>
+          <p className="mt-0.5 text-sm text-muted-foreground">
+            Deleted games keep their progress for 30 days.
           </p>
         </div>
       </section>
@@ -62,12 +62,6 @@ export default function ManagePage({ games }: Props) {
           {error}
         </p>
       )}
-
-      <p className="mb-4 sr-only">
-        When you delete a game it leaves your log right away, but its progress is kept for 30 days —
-        add it back within that window to restore it. After 30 days, its history is permanently
-        deleted.
-      </p>
 
       {rows.length === 0 ? (
         <Empty className="px-6 py-14">

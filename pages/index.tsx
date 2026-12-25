@@ -205,12 +205,7 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
   return (
     <main className="mx-auto w-full max-w-6xl px-4 pb-16">
       <section className="flex flex-col gap-4 pb-6 pt-8 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:pt-10">
-        <div>
-          <h1 className="font-heading text-4xl font-extrabold tracking-tight">Puzzle log</h1>
-          <p className="mt-0.5 text-sm font-semibold text-muted-foreground">
-            Tap a date, mark your day. Streaks grow themselves. 🌱
-          </p>
-        </div>
+        <h1 className="font-heading text-4xl font-semibold tracking-tight">Puzzle log</h1>
         <div className="flex w-full items-center gap-2 sm:w-auto">
           <div className="min-w-0 flex-1 sm:flex-none">
             <Select
@@ -261,11 +256,11 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
           <EmptyHeader>
             <EmptyTitle>Nothing to play yet</EmptyTitle>
             <EmptyDescription>
-              Use Add game to add the games you play — or pick popular ones from{" "}
+              Use Add game to add the games you play, or pick popular ones from{" "}
               <Link href="/discover" prefetch="hover">
                 Discover
-              </Link>{" "}
-              — then come back each day and mark them.
+              </Link>
+              , then come back each day and mark them.
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
@@ -413,8 +408,8 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                                     onClick={() => {
                                       cyclePlay(game.id, day);
                                     }}
-                                    aria-label={`${game.name} on ${monthLabel(selectedMonth)} ${day}: ${statusLabel(status)} — click to change`}
-                                    title={`${game.name}, ${monthLabel(selectedMonth)} ${day}: ${statusLabel(status)} — click to change`}
+                                    aria-label={`${game.name} on ${monthLabel(selectedMonth)} ${day}: ${statusLabel(status)}, click to change`}
+                                    title={`${game.name}, ${monthLabel(selectedMonth)} ${day}: ${statusLabel(status)}, click to change`}
                                   >
                                     {status === "completed" ? (
                                       <Check
@@ -564,7 +559,7 @@ export default function HomePage({ games, plays, earliestEditableDay }: Props) {
                             onClick={() => {
                               cyclePlay(game.id, day);
                             }}
-                            aria-label={`${game.name} on ${monthLabel(selectedMonth)} ${day}: ${statusLabel(status)} — tap to change`}
+                            aria-label={`${game.name} on ${monthLabel(selectedMonth)} ${day}: ${statusLabel(status)}, tap to change`}
                           >
                             {glyph}
                           </Button>

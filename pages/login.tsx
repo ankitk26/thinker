@@ -103,17 +103,13 @@ export default function LoginPage() {
   return (
     <div className="flex min-h-svh items-start justify-center bg-background px-4 pb-12 pt-16 text-foreground sm:pt-24">
       <div className="flex w-full max-w-sm flex-col items-center gap-8">
-        <p className="font-heading text-5xl font-extrabold tracking-tight transition-transform hover:-rotate-2">
-          Thinker
-        </p>
+        <p className="font-heading text-5xl font-semibold tracking-tight">Thinker</p>
 
         <Card className="w-full">
           <CardHeader>
             <CardTitle>{mode === "signin" ? "Welcome back" : "Start your log"}</CardTitle>
             <CardDescription>
-              {mode === "signin"
-                ? "Sign in to keep your streak honest."
-                : "Create your daily puzzle log."}
+              {mode === "signin" ? "Sign in to your puzzle log." : "Create your daily puzzle log."}
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-6">
@@ -226,7 +222,7 @@ function friendly(error: AuthError): string {
   }
 
   if (/already (exists|registered|an account)/i.test(message) || code === "USER_ALREADY_EXISTS") {
-    return "That email already has an account — sign in instead.";
+    return "That email already has an account. Sign in instead.";
   }
 
   if (/password/i.test(message) && /(8|short|length)/i.test(message)) {

@@ -116,12 +116,7 @@ export default function DiscoverPage({ games }: Props) {
   return (
     <main className="mx-auto w-full max-w-6xl px-4 pb-16">
       <section className="flex flex-wrap items-baseline justify-between gap-2 pb-2 pt-8 sm:pt-10">
-        <div>
-          <h1 className="font-heading text-4xl font-extrabold tracking-tight">Discover</h1>
-          <p className="mt-0.5 text-sm font-semibold text-muted-foreground">
-            Popular daily puzzles, ready to add. Your streaks live in your library.
-          </p>
-        </div>
+        <h1 className="font-heading text-4xl font-semibold tracking-tight">Discover</h1>
       </section>
 
       {error && (

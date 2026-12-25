@@ -99,17 +99,10 @@ export default function StatsPage({ games, plays }: Props) {
     <main className="mx-auto w-full max-w-6xl px-4 pb-16">
       <section className="flex flex-wrap items-baseline justify-between gap-2 pb-2 pt-8 sm:pt-10">
         <div>
-          <h1 className="font-heading text-4xl font-extrabold tracking-tight">Stats</h1>
-          <p className="mt-0.5 text-sm font-semibold text-muted-foreground">
-            Every month since you started — wins, losses and your best runs. 🏆
-          </p>
+          <h1 className="font-heading text-4xl font-semibold tracking-tight">Stats</h1>
+          <p className="mt-0.5 text-sm text-muted-foreground">All-time, since your first log.</p>
         </div>
       </section>
-
-      <p className="mb-4 sr-only">
-        All-time: wins, losses, games played and the longest run of consecutive days you beat each
-        game.
-      </p>
 
       {rows.length === 0 ? (
         <Empty className="px-6 py-14">
