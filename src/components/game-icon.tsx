@@ -3,8 +3,8 @@ import { cn } from "cn";
 
 /** Icon sizes, from the compact table row to the Discover card. */
 const SIZES = {
-  sm: { tile: "size-7 rounded-lg", glyph: "size-4" },
-  lg: { tile: "size-10 rounded-xl", glyph: "size-5" },
+  sm: { icon: "size-7", tile: "size-7 rounded-lg", glyph: "size-4" },
+  lg: { icon: "size-10", tile: "size-10 rounded-xl", glyph: "size-5" },
 } as const;
 
 /**
@@ -35,7 +35,7 @@ export function GameIcon({
         src={icon}
         alt=""
         loading="lazy"
-        className={cn("block shrink-0", sizes.tile, className)}
+        className={cn("block shrink-0", sizes.icon, className)}
       />
     );
   }

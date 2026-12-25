@@ -28,14 +28,7 @@ function GameIcon({ game }: { game: GameRow }) {
     /^https?:\/\//i.test(iconUrl) || (iconUrl.startsWith("/") && !iconUrl.startsWith("//"));
 
   if (iconLink) {
-    return (
-      <img
-        src={game.icon ?? undefined}
-        alt=""
-        loading="lazy"
-        className="size-8 shrink-0 rounded-md"
-      />
-    );
+    return <img src={game.icon ?? undefined} alt="" loading="lazy" className="size-8 shrink-0" />;
   }
 
   return (
