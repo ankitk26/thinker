@@ -64,6 +64,13 @@
       "when": 1798275600000,
       "tag": "20261226000000_catalog_proximity",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1798848000000,
+      "tag": "20270102000000_catalog_wiki_game",
+      "breakpoints": true
     }
   ]
 }
