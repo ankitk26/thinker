@@ -4,7 +4,7 @@ A daily log for the puzzles you play. Thinker tracks which games you play each d
 
 ## Features
 
-- **Daily log** — record one of three states per game per day: *played and succeeded*, *played and failed*, or *did not play*. Days are resolved in your local timezone.
+- **Daily log** — record one of three states per game per day: _played and succeeded_, _played and failed_, or _did not play_. Days are resolved in your local timezone.
 - **Discover** — a curated catalog of daily puzzle games with descriptions and icons. Pick games to add to your library, or bring your own by adding a name and link.
 - **Personal library** — rename or edit the link of any game you follow; overrides stay per-user while the shared catalog entry (name, URL, icon) stays canonical.
 - **Stats** — played/won/lost counts and best win streaks per game, plus month-over-month history.
@@ -32,16 +32,16 @@ This starts the dev server with server-rendered pages, typed API routes, and a l
 
 ### Available scripts
 
-| Script              | Description                                              |
-| ------------------- | -------------------------------------------------------- |
-| `pnpm dev`          | Start the dev server                                     |
-| `pnpm build`        | Production build                                         |
-| `pnpm preview`      | Preview the production build                             |
-| `pnpm check`        | Type checking and tests                                  |
-| `pnpm lint`         | Lint, including the shadcn design-system rules           |
-| `pnpm format`       | Format with oxfmt                                        |
-| `pnpm deploy`       | Deploy to Cloudflare (with migrations)                   |
-| `pnpm deploy:fast`  | Deploy to Cloudflare, skipping migrations                |
+| Script             | Description                                    |
+| ------------------ | ---------------------------------------------- |
+| `pnpm dev`         | Start the dev server                           |
+| `pnpm build`       | Production build                               |
+| `pnpm preview`     | Preview the production build                   |
+| `pnpm check`       | Type checking and tests                        |
+| `pnpm lint`        | Lint, including the shadcn design-system rules |
+| `pnpm format`      | Format with oxfmt                              |
+| `pnpm deploy`      | Deploy to Cloudflare (with migrations)         |
+| `pnpm deploy:fast` | Deploy to Cloudflare, skipping migrations      |
 
 ## Project structure
 
@@ -54,7 +54,6 @@ crons/          Scheduled jobs — retention purge for deleted games
 middleware/     Auth middleware
 src/            Shared components and helpers (theme, dates, queries)
 components/     shadcn/ui components
-tests/          Integration tests against a test environment
 ```
 
 ## Security
