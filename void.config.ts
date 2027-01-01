@@ -8,15 +8,16 @@ export default defineConfig({
     meta: [
       { charset: "utf8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "theme-color", content: "#faf6ee" },
+      { name: "theme-color", content: "#0f0f0e" },
       { name: "description", content: "A daily log for the puzzles you play." },
     ],
     // Apply the theme before first paint: a stored choice wins, otherwise
-    // follow the OS. Void stamps its CSP nonce on head scripts, so this
-    // runs under the strict policy. Kept in sync with src/lib/theme.ts.
+    // default to Polar dark (the app's primary look). Void stamps its CSP
+    // nonce on head scripts, so this runs under the strict policy. Kept in
+    // sync with src/lib/theme.ts.
     script: [
       {
-        innerHTML: `try{var t=localStorage.getItem("theme");var d=t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);if(d)document.querySelector('meta[name="theme-color"]').setAttribute("content","#181510")}catch(e){}`,
+        innerHTML: `try{var t=localStorage.getItem("theme");var d=t?t==="dark":true;document.documentElement.classList.toggle("dark",d);document.querySelector('meta[name="theme-color"]').setAttribute("content",d?"#0f0f0e":"#fbfbfa")}catch(e){}`,
       },
     ],
   },
