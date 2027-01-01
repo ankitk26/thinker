@@ -10,7 +10,7 @@ const THEME_EVENT = "themechange";
 
 /** Browser-tab chrome color per theme, matching the palettes in
  *  pages/style.css. Kept in sync with void.config.ts. */
-const THEME_COLORS = { light: "#fbfbfa", dark: "#0f0f0e" } as const;
+const THEME_COLORS = { light: "#faf6ee", dark: "#181510" } as const;
 
 export type Theme = keyof typeof THEME_COLORS;
 
@@ -62,9 +62,9 @@ function subscribe(onChange: () => void) {
   return () => window.removeEventListener(THEME_EVENT, onChange);
 }
 
-/** React hook for the current theme. Server snapshot is "dark" to match
- *  the dark-first default; the early theme script has already set the real
- *  class by the time this hydrates. */
+/** React hook for the current theme. Server snapshot is "light" to match
+ *  SSR markup; the early theme script has already set the real class by
+ *  the time this hydrates. */
 export function useTheme(): Theme {
-  return useSyncExternalStore(subscribe, getTheme, () => "dark" as const);
+  return useSyncExternalStore(subscribe, getTheme, () => "light" as const);
 }

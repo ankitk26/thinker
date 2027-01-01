@@ -2,23 +2,57 @@
 
 /* Self-hosted fonts (SIL OFL 1.1) — see OFL-*.txt next to the files. */
 
-/* Geist — Polar-style neo-grotesque for display and body (variable,
-   100–900). Stand-in for Polar's PP Neue Montreal, which is not a
-   freely licensable font. */
+/* Baloo 2 — chunky rounded display for headings (variable, 400–800). */
 @font-face {
-  font-family: "Geist";
-  src: url("/fonts/Geist-Variable-latin.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "Baloo 2";
+  src: url("/fonts/Baloo2-Variable-latin.woff2") format("woff2");
+  font-weight: 400 800;
   font-style: normal;
   font-display: swap;
 }
 
-/* GeistMono — the mono face the Polar design reference itself uses
-   (variable, 100–900). */
+/* Nunito — soft friendly body (variable, 200–1000). */
 @font-face {
-  font-family: "GeistMono";
-  src: url("/fonts/GeistMono-Variable-latin.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "Nunito";
+  src: url("/fonts/Nunito-Variable-latin.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* OpenMono (SIL OFL 1.1) — kept for occasional numeric/code accents. */
+@font-face {
+  font-family: "OpenMono";
+  src: url("/fonts/OpenMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-stretch: 100%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OpenMono";
+  src: url("/fonts/OpenMono-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-stretch: 100%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OpenMono";
+  src: url("/fonts/OpenMono-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-stretch: 100%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OpenMono";
+  src: url("/fonts/OpenMono-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-stretch: 100%;
   font-style: normal;
   font-display: swap;
 }
@@ -31,85 +65,80 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* ---------------------------------------------------------------------------
- * Polar design tokens (designmd.co/d/polar-sh).
- * Dark theme: page #0f0f0e, surface #181818, border #212121, muted #717171,
- * text/primary #ffffff, success #2e7d57, danger #e01e2c.
- * Light theme: page #fbfbfa with the same monochrome component palette,
- * inverted primary (near-black buttons).
- * ------------------------------------------------------------------------- */
 :root {
   /* Fonts */
-  --font-geist: "Geist", system-ui, sans-serif;
-  --font-geist-mono: "GeistMono", ui-monospace, monospace;
+  --font-display: "Baloo 2", "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-body: "Nunito", ui-rounded, system-ui, sans-serif;
 
-  /* ui-sdk theme — Polar light */
-  --ui-background: #fbfbfa;
-  --ui-foreground: #111110;
-  --ui-muted: #f7f7f7;
-  --ui-muted-foreground: #717171;
-  --ui-border: #212121;
-  --ui-input: #212121;
-  --ui-primary: #111110;
+  /* ui-sdk theme — warm paper, chunky and playful */
+  --ui-background: #faf6ee;
+  --ui-foreground: #322c24;
+  --ui-muted: #f2ecdf;
+  --ui-muted-foreground: #8d8371;
+  --ui-border: #e6dcc8;
+  --ui-input: #d9cdb5;
+  --ui-primary: #43b649;
   --ui-primary-foreground: #ffffff;
-  --ui-destructive: #e01e2c;
-  --ui-ring: #111110;
-  --ui-ring-border: #111110;
-  --ui-overlay: rgba(17, 17, 16, 0.45);
-  --ui-radius: 10px;
+  --ui-destructive: #ef5a44;
+  --ui-ring: #43b649;
+  --ui-ring-border: #43b649;
+  --ui-overlay: rgba(50, 44, 36, 0.45);
+  --ui-radius: 14px;
   --ui-spacing: 4px;
-  --ui-font-size: 15px;
-  --ui-line-height: 1.5;
-  --ui-font-sans: "Geist", system-ui, sans-serif;
+  --ui-font-size: 15.5px;
+  --ui-line-height: 1.55;
+  --ui-font-sans: "Nunito", ui-rounded, system-ui, sans-serif;
 
   /* shadcn design tokens */
-  --background: #fbfbfa;
-  --foreground: #111110;
-  --card: #ffffff;
-  --card-foreground: #111110;
-  --popover: #ffffff;
-  --popover-foreground: #111110;
-  --primary: #111110;
+  --background: #faf6ee;
+  --foreground: #322c24;
+  --card: #fffdf8;
+  --card-foreground: #322c24;
+  --popover: #fffdf8;
+  --popover-foreground: #322c24;
+  --primary: #43b649;
   --primary-foreground: #ffffff;
-  --secondary: #ffffff;
-  --secondary-foreground: #111110;
-  --muted: #f7f7f7;
-  --muted-foreground: #717171;
-  --accent: #f7f7f7;
-  --accent-foreground: #111110;
-  --destructive: #e01e2c;
-  --border: #212121;
-  --input: #212121;
-  --ring: #111110;
-  --chart-1: #111110;
-  --chart-2: #717171;
-  --chart-3: #2e7d57;
-  --chart-4: #e01e2c;
-  --chart-5: color-mix(in oklab, var(--foreground) 60%, transparent);
-  --chart-6: color-mix(in oklab, var(--foreground) 40%, transparent);
-  --chart-7: color-mix(in oklab, var(--foreground) 25%, transparent);
-  --chart-8: color-mix(in oklab, var(--muted-foreground) 60%, transparent);
-  --chart-9: color-mix(in oklab, var(--muted-foreground) 35%, transparent);
-  --radius: 10px;
-  --sidebar: #ffffff;
-  --sidebar-foreground: #111110;
-  --sidebar-primary: #111110;
+  --secondary: #f2ecdf;
+  --secondary-foreground: #322c24;
+  --muted: #f2ecdf;
+  --muted-foreground: #8d8371;
+  --accent: #f6efe0;
+  --accent-foreground: #322c24;
+  --destructive: #ef5a44;
+  --border: #e6dcc8;
+  --input: #d9cdb5;
+  --ring: #43b649;
+  --chart-1: #43b649;
+  --chart-2: #ef5a44;
+  --chart-3: #f5a623;
+  --chart-4: #4f9ef7;
+  --chart-5: #a06ee0;
+  --chart-6: #2d9db3;
+  --chart-7: #e2703a;
+  --chart-8: #d95f95;
+  --chart-9: #6f6aad;
+  --radius: 16px;
+  --sidebar: #fffdf8;
+  --sidebar-foreground: #322c24;
+  --sidebar-primary: #43b649;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f7f7f7;
-  --sidebar-accent-foreground: #111110;
-  --sidebar-border: #212121;
-  --sidebar-ring: #111110;
+  --sidebar-accent: #f6efe0;
+  --sidebar-accent-foreground: #322c24;
+  --sidebar-border: #e6dcc8;
+  --sidebar-ring: #43b649;
 
-  /* Shared shape for every pressable control — buttons, select triggers,
-     toggles. Polar uses one small radius, not pills. */
-  --control-radius: var(--radius);
-  /* Soft elevation behind floating panels. */
-  --ambient-shadow: rgb(17 17 16 / 0.1);
+  /* Playful extras: ink used for sticker borders and hard offset shadows. */
+  --ink: #322c24;
+  /* Soft ambient glow behind floating panels, on top of the sticker shadow. */
+  --ambient-shadow: rgb(50 44 36 / 0.14);
+  /* Shape shared by every pressable control — buttons, select triggers,
+     toggles. 999px gives pills; a squared theme would set e.g. 10px. */
+  --control-radius: 999px;
 
   color-scheme: light;
   color: var(--foreground);
   background: var(--background);
-  font-family: var(--font-geist);
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -128,7 +157,7 @@ html {
 }
 
 ::selection {
-  background: color-mix(in oklab, var(--primary) 18%, transparent);
+  background: color-mix(in oklab, var(--primary) 28%, transparent);
   color: var(--foreground);
 }
 
@@ -138,12 +167,12 @@ textarea {
 }
 
 @theme inline {
-  --font-heading: var(--font-geist);
-  --font-sans: var(--font-geist);
-  --font-mono: var(--font-geist-mono);
-  --shadow-sticker: none;
-  --shadow-sticker-lg: none;
-  --shadow-sticker-sm: none;
+  --font-heading: var(--font-display);
+  --font-sans: var(--font-body);
+  --color-ink: var(--ink);
+  --shadow-sticker: 0 3px 0 0 var(--ink);
+  --shadow-sticker-lg: 0 4px 0 0 var(--ink);
+  --shadow-sticker-sm: 0 2px 0 0 var(--ink);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -204,58 +233,60 @@ textarea {
 }
 
 .dark {
-  --background: #0f0f0e;
-  --foreground: #ffffff;
-  --card: #181818;
-  --card-foreground: #ffffff;
-  --popover: #181818;
-  --popover-foreground: #ffffff;
-  --primary: #ffffff;
-  --primary-foreground: #111110;
-  --secondary: #181818;
-  --secondary-foreground: #ffffff;
-  --muted: #181818;
-  --muted-foreground: #717171;
-  --accent: #212121;
-  --accent-foreground: #ffffff;
-  --destructive: #e01e2c;
-  --border: #212121;
-  --input: #212121;
-  --ring: #ffffff;
-  --chart-1: #ffffff;
-  --chart-2: #717171;
-  --chart-3: #2e7d57;
-  --chart-4: #e01e2c;
-  --chart-5: color-mix(in oklab, var(--foreground) 60%, transparent);
-  --chart-6: color-mix(in oklab, var(--foreground) 40%, transparent);
-  --chart-7: color-mix(in oklab, var(--foreground) 25%, transparent);
-  --chart-8: color-mix(in oklab, var(--muted-foreground) 60%, transparent);
-  --chart-9: color-mix(in oklab, var(--muted-foreground) 35%, transparent);
-  --sidebar: #181818;
-  --sidebar-foreground: #ffffff;
-  --sidebar-primary: #ffffff;
-  --sidebar-primary-foreground: #111110;
-  --sidebar-accent: #212121;
-  --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #212121;
-  --sidebar-ring: #ffffff;
+  --background: #181510;
+  --foreground: #f4f1ea;
+  --card: #211d17;
+  --card-foreground: #f4f1ea;
+  --popover: #211d17;
+  --popover-foreground: #f4f1ea;
+  --primary: #43b649;
+  --primary-foreground: #ffffff;
+  --secondary: #2a251d;
+  --secondary-foreground: #f4f1ea;
+  --muted: #2a251d;
+  --muted-foreground: #a39a89;
+  --accent: #2a251d;
+  --accent-foreground: #f4f1ea;
+  --destructive: #ef5a44;
+  --border: rgba(244, 241, 234, 0.12);
+  --input: rgba(244, 241, 234, 0.2);
+  --ring: #43b649;
+  --chart-1: #43b649;
+  --chart-2: #ef5a44;
+  --chart-3: #f5a623;
+  --chart-4: #4f9ef7;
+  --chart-5: #a06ee0;
+  --chart-6: #2d9db3;
+  --chart-7: #e2703a;
+  --chart-8: #d95f95;
+  --chart-9: #6f6aad;
+  --sidebar: #211d17;
+  --sidebar-foreground: #f4f1ea;
+  --sidebar-primary: #43b649;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #2a251d;
+  --sidebar-accent-foreground: #f4f1ea;
+  --sidebar-border: rgba(244, 241, 234, 0.12);
+  --sidebar-ring: #43b649;
 
   /* ui-sdk theme — same tokens for the ui-sdk primitives. */
-  --ui-background: #0f0f0e;
-  --ui-foreground: #ffffff;
-  --ui-muted: #181818;
-  --ui-muted-foreground: #717171;
-  --ui-border: #212121;
-  --ui-input: #212121;
-  --ui-primary: #ffffff;
-  --ui-primary-foreground: #111110;
-  --ui-destructive: #e01e2c;
-  --ui-ring: #ffffff;
-  --ui-ring-border: #ffffff;
-  --ui-overlay: rgba(0, 0, 0, 0.6);
+  --ui-background: #181510;
+  --ui-foreground: #f4f1ea;
+  --ui-muted: #2a251d;
+  --ui-muted-foreground: #a39a89;
+  --ui-border: rgba(244, 241, 234, 0.12);
+  --ui-input: rgba(244, 241, 234, 0.2);
+  --ui-primary: #43b649;
+  --ui-primary-foreground: #ffffff;
+  --ui-destructive: #ef5a44;
+  --ui-ring: #43b649;
+  --ui-ring-border: #43b649;
+  --ui-overlay: rgba(0, 0, 0, 0.55);
 
-  /* Elevation lifts on the near-black page. */
-  --ambient-shadow: rgb(0 0 0 / 0.5);
+  /* Playful extras: ink lifts to a warm mid-tone so sticker borders and
+     offset shadows stay visible on the near-black paper. */
+  --ink: #4f4738;
+  --ambient-shadow: rgb(0 0 0 / 0.4);
 
   color-scheme: dark;
 }
@@ -301,40 +332,40 @@ textarea {
  * you see — borders, fills, radius, shadows, motion — lives here and follows
  * the tokens. Change a primitive's slot or the tokens above, and the whole
  * app re-skins.
- *
- * Polar skin: flat surfaces with hairline #212121 borders, one small radius,
- * no offset shadows or motion bounce. Primary controls are inverted plates
- * (#ffffff on dark, near-black on light); hover is a quiet surface shift.
  * ------------------------------------------------------------------------- */
 @layer components {
-  /* --- Buttons and select triggers: flat bordered plates. One skin, so
-        any control sitting next to a button matches. --- */
+  /* --- Buttons and select triggers: chunky pills with a hard offset
+       shadow. One skin, so any control sitting next to a button matches. --- */
   [data-slot="button"],
   [data-slot="select-trigger"] {
-    border: 1px solid var(--border);
+    border: 2px solid var(--ink);
     border-radius: var(--control-radius);
-    background: var(--secondary);
+    background: var(--card);
     color: var(--foreground);
-    font-weight: 500;
+    box-shadow: var(--shadow-sticker-sm);
+    font-weight: 600;
     white-space: nowrap;
     user-select: none;
     transition:
+      transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1),
+      box-shadow 150ms cubic-bezier(0.34, 1.56, 0.64, 1),
       background-color 150ms ease,
       border-color 150ms ease,
-      color 150ms ease,
-      box-shadow 150ms ease;
+      color 150ms ease;
   }
 
   [data-slot="button"]:hover:not(:disabled):not([data-pending]):not([aria-disabled="true"]),
   [data-slot="select-trigger"]:hover:not(:disabled):not([data-pending]):not(
       [aria-disabled="true"]
     ) {
-    background: var(--accent);
+    transform: translate(-1px, -2px);
+    box-shadow: var(--shadow-sticker);
   }
 
   [data-slot="button"]:active:not(:disabled):not([data-pending]),
   [data-slot="select-trigger"]:active:not(:disabled):not([data-pending]) {
-    background: color-mix(in oklab, var(--accent) 70%, var(--border));
+    transform: translate(1px, 2px);
+    box-shadow: none;
   }
 
   [data-slot="button"]:disabled,
@@ -343,29 +374,23 @@ textarea {
   [data-slot="select-trigger"]:disabled,
   [data-slot="select-trigger"][aria-disabled="true"],
   [data-slot="select-trigger"][data-pending] {
-    opacity: 0.5;
+    opacity: 0.55;
+    transform: none;
     cursor: not-allowed;
   }
 
   [data-slot="button"]:focus-visible,
   [data-slot="select-trigger"]:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 35%, transparent);
+    box-shadow:
+      var(--shadow-sticker-sm),
+      0 0 0 3px color-mix(in oklab, var(--ring) 45%, transparent);
   }
 
-  /* Primary action: the inverted plate — white on dark, near-black on light. */
   [data-slot="button"][data-variant="solid"] {
     background: var(--primary);
     color: var(--primary-foreground);
-    border-color: var(--primary);
-    font-weight: 600;
-  }
-
-  [data-slot="button"][data-variant="solid"]:hover:not(:disabled):not([data-pending]):not(
-      [aria-disabled="true"]
-    ) {
-    background: color-mix(in oklab, var(--primary) 88%, var(--background));
-    border-color: var(--primary);
+    font-weight: 800;
   }
 
   [data-slot="button"][data-variant="secondary"] {
@@ -375,47 +400,44 @@ textarea {
   [data-slot="button"][data-variant="ghost"] {
     background: transparent;
     border-color: transparent;
+    box-shadow: none;
   }
 
   [data-slot="button"][data-variant="ghost"]:hover:not(:disabled):not([data-pending]) {
-    background: var(--accent);
+    background: var(--muted);
+    transform: none;
+    box-shadow: none;
   }
 
   [data-slot="button"][data-variant="ghost"]:active {
-    background: color-mix(in oklab, var(--accent) 70%, var(--border));
+    transform: none;
   }
 
   [data-slot="button"][data-variant="destructive"] {
-    background: var(--destructive);
-    border-color: var(--destructive);
-    color: #ffffff;
-    font-weight: 600;
-  }
-
-  [data-slot="button"][data-variant="destructive"]:hover:not(:disabled):not([data-pending]):not(
-      [aria-disabled="true"]
-    ) {
-    background: color-mix(in oklab, var(--destructive) 88%, #000000);
+    background: color-mix(in oklab, var(--destructive) 10%, var(--card));
+    border-color: color-mix(in oklab, var(--destructive) 35%, transparent);
+    color: var(--destructive);
+    box-shadow: none;
   }
 
   [data-slot="button"][data-variant="link"] {
     background: transparent;
     border-color: transparent;
+    box-shadow: none;
     color: var(--primary);
-    font-weight: 500;
     text-decoration: underline;
     text-underline-offset: 4px;
   }
 
-  /* --- Text inputs, textareas: hairline outline, inverted focus --- */
+  /* --- Text inputs, textareas: soft ink outline, green focus --- */
   [data-slot="input"],
   [data-slot="textarea"],
   [data-slot="combobox-input"],
   [data-slot="number-input"],
   [data-slot="password-input"] {
-    border: 1px solid var(--input);
-    border-radius: var(--control-radius);
-    background: transparent;
+    border: 2px solid color-mix(in oklab, var(--ink) 18%, transparent);
+    border-radius: calc(var(--radius) * 0.75);
+    background: var(--card);
     transition:
       border-color 150ms ease,
       box-shadow 150ms ease;
@@ -423,7 +445,7 @@ textarea {
 
   [data-slot="input"]:hover,
   [data-slot="textarea"]:hover {
-    border-color: color-mix(in oklab, var(--input) 60%, var(--foreground));
+    border-color: color-mix(in oklab, var(--ink) 38%, transparent);
   }
 
   [data-slot="input"]:focus-visible,
@@ -432,8 +454,8 @@ textarea {
   [data-slot="number-input"]:focus-visible,
   [data-slot="password-input"]:focus-visible {
     outline: none;
-    border-color: var(--ring);
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 30%, transparent);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 22%, transparent);
   }
 
   [data-slot="input"][aria-invalid],
@@ -451,18 +473,20 @@ textarea {
   [data-slot="combobox-content"],
   [data-slot="autocomplete-content"],
   [data-slot="hover-card-content"] {
-    border: 1px solid var(--border);
+    border: 2px solid var(--ink);
     border-radius: calc(var(--radius) * 1.1);
     background: var(--popover);
-    box-shadow: 0 16px 32px var(--ambient-shadow);
+    box-shadow:
+      var(--shadow-sticker-lg),
+      0 16px 32px var(--ambient-shadow);
   }
 
-  /* --- Tooltip: inverted plate --- */
+  /* --- Tooltip: ink plate --- */
   [data-slot="tooltip-content"] {
-    background: var(--primary);
-    color: var(--primary-foreground);
-    border-radius: var(--radius-sm);
-    font-weight: 500;
+    background: var(--ink);
+    color: var(--background);
+    border-radius: calc(var(--radius) * 0.7);
+    font-weight: 700;
   }
 
   /* Highlighted rows inside floating panels (select, menu, combobox). */
@@ -476,14 +500,14 @@ textarea {
   }
 
   /* Rows inside floating panels share one shape. The radius nests flush
-     inside the panel skin: outer radius (radius × 1.1) minus its 1px border
+     inside the panel skin: outer radius (radius × 1.1) minus its 2px border
      minus the p-1 (4px) padding, so a highlighted row's corners follow the
      panel's inner curve instead of poking out of it. */
   [data-slot="select-item"],
   [data-slot="menu-item"],
   [data-slot="combobox-item"],
   [data-slot="autocomplete-item"] {
-    border-radius: calc(var(--radius) * 1.1 - 5px);
+    border-radius: calc(var(--radius) * 1.1 - 6px);
   }
 
   /* The selected row reads as chosen, not just highlighted. */
@@ -491,52 +515,60 @@ textarea {
     font-weight: 600;
   }
 
-  /* --- Toggle: quiet chip; pressed fills with the inverted plate --- */
+  /* --- Toggle: circle chip; pressed pops with a green fill --- */
   [data-slot="toggle"] {
-    border: 1px solid var(--hairline);
+    border: 2px solid color-mix(in oklab, var(--ink) 15%, transparent);
     border-radius: var(--control-radius);
-    background: var(--secondary);
+    background: var(--card);
     transition:
+      transform 220ms cubic-bezier(0.34, 1.8, 0.64, 1),
+      box-shadow 150ms ease,
       background-color 150ms ease,
       border-color 150ms ease,
       color 150ms ease;
   }
 
   [data-slot="toggle"]:hover {
-    border-color: color-mix(in oklab, var(--border) 70%, var(--foreground));
+    border-color: color-mix(in oklab, var(--ink) 45%, transparent);
   }
 
   [data-slot="toggle"]:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 35%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 45%, transparent);
+  }
+
+  [data-slot="toggle"]:active {
+    transform: scale(0.85);
   }
 
   [data-slot="toggle"][data-pressed],
   [data-slot="toggle"][aria-pressed="true"] {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: var(--primary-foreground);
+    background: color-mix(in oklab, var(--primary) 14%, var(--card));
+    border-color: color-mix(in oklab, var(--primary) 45%, transparent);
+    color: var(--primary);
+    animation: pop-in 320ms cubic-bezier(0.34, 1.8, 0.64, 1);
   }
 
-  /* --- Card: flat bordered surface --- */
+  /* --- Card: sticker panel --- */
   [data-slot="card"] {
-    border: 1px solid var(--border);
+    border: 2px solid var(--ink);
     border-radius: calc(var(--radius) * 1.1);
     background: var(--card);
+    box-shadow: var(--shadow-sticker);
   }
 
-  /* --- Empty state: hairline panel --- */
+  /* --- Empty state: dashed sticker --- */
   [data-slot="empty"] {
-    border: 1px solid var(--hairline);
+    border: 2px dashed color-mix(in oklab, var(--ink) 28%, transparent);
     border-radius: calc(var(--radius) * 1.25);
-    background: color-mix(in oklab, var(--card) 60%, transparent);
+    background: color-mix(in oklab, var(--card) 65%, transparent);
   }
 
-  /* --- Badge: hairline pill --- */
+  /* --- Badge --- */
   [data-slot="badge"] {
-    border: 1px solid var(--border);
+    border: 2px solid color-mix(in oklab, var(--ink) 15%, transparent);
     border-radius: 999px;
-    font-weight: 500;
+    font-weight: 700;
   }
 
   /* --- Separator --- */
@@ -544,18 +576,47 @@ textarea {
     background: var(--border);
   }
 
-  /* --- Display headings carry Polar's tight grotesque tracking --- */
+  /* --- Dialog titles get the display face --- */
   [data-slot="dialog-title"],
-  [data-slot="alert-dialog-title"],
-  .font-heading {
-    letter-spacing: -0.02em;
+  [data-slot="alert-dialog-title"] {
+    font-weight: 800;
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-3deg);
+  }
+  75% {
+    transform: rotate(3deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   [data-slot="button"],
-  [data-slot="select-trigger"],
-  [data-slot="toggle"] {
+  [data-slot="toggle"],
+  [data-slot="card"] {
     transition: none;
+  }
+
+  [data-slot="toggle"][data-pressed],
+  [data-slot="toggle"][aria-pressed="true"] {
+    animation: none;
   }
 }
